@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Introduction Aviatrix release 6.0 introduced Firewall Instances Health Check Enhancement. This enhancement checks a firewall instance’s health by pinging its LAN interface from the connecting Aviatrix FireNet gateway. An alternative option to check health through firewall’s management interface. ICM">
+  <meta name="description" content="Introduction Aviatrix release 6.0 introduced Firewall Instances Health Check Enhancement. This enhancement checks a firewall instance’s health by pinging its LAN interface from the connecting Aviatrix FireNet gateway. It is an alternative option to checking health through the firewall’s management interface. ICM">
   <title>Check Point CloudGuard IaaS in AWS with Quick Failover · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/check-point-cloudguard-iaas-in-aws-with-quick-failover/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Check Point CloudGuard IaaS in AWS with Quick Failover">
-  <meta property="og:description" content="Introduction Aviatrix release 6.0 introduced Firewall Instances Health Check Enhancement. This enhancement checks a firewall instance’s health by pinging its LAN interface from the connecting Aviatrix FireNet gateway. An alternative option to check health through firewall’s management interface. ICM">
+  <meta property="og:description" content="Introduction Aviatrix release 6.0 introduced Firewall Instances Health Check Enhancement. This enhancement checks a firewall instance’s health by pinging its LAN interface from the connecting Aviatrix FireNet gateway. It is an alternative option to checking health through the firewall’s management interface. ICM">
   <meta property="og:url" content="https://netjoints.com/blog/check-point-cloudguard-iaas-in-aws-with-quick-failover/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,11 +90,11 @@
 
       <div class="blog-content">
         <h2>Introduction</h2>
-<p><a href="https://docs.aviatrix.com/HowTos/UCC_Release_Notes.html#firewall-network-firenet">Aviatrix release 6.0</a> introduced <strong><a href="https://docs.aviatrix.com/HowTos/UCC_Release_Notes.html#firewall-network-firenet">Firewall Instances Health Check Enhancement</a></strong>. This enhancement checks a firewall instance’s health by pinging its LAN interface from the connecting Aviatrix FireNet gateway. An alternative option to check health through firewall’s management interface. ICMP health check to the Firewall LAN interface improves firewall failure detection time and detection accuracy.</p>
+<p><a href="https://docs.aviatrix.com/HowTos/UCC_Release_Notes.html#firewall-network-firenet">Aviatrix release 6.0</a> introduced <strong><a href="https://docs.aviatrix.com/HowTos/UCC_Release_Notes.html#firewall-network-firenet">Firewall Instances Health Check Enhancement</a></strong>. This enhancement checks a firewall instance’s health by pinging its LAN interface from the connecting Aviatrix FireNet gateway. It is an alternative option to checking health through the firewall’s management interface. The ICMP health check to the Firewall LAN interface improves firewall failure detection time and detection accuracy.</p>
 <p>This enhancement is available for Aviatrix FireNet deployment with Aviatrix Multi-Cloud Global Transit both in AWS and Azure. This enhancement is also available for AWS-TGW based designs as well.</p>
-<p>In this article we will take a look at this enhancement in details with Check Point CloudGuard Firewall.</p>
-<h2>Aviatrix Transit FireNet Design Pattern and Toplogy</h2>
-<p>Following is the Aviatrix Transit FireNet design pattern used to demonstrate the functionality.</p>
+<p>In this article, we will take a look at this enhancement in detail with Check Point CloudGuard Firewall.</p>
+<h2>Aviatrix Transit FireNet Design Pattern and Topology</h2>
+<p>The following is the Aviatrix Transit FireNet design pattern used to demonstrate the functionality.</p>
 <ul>
 <li>Aviatrix Controller – version 6.0</li>
 <li>Check Point CloudGuard Security Manager deployed using <a href="https://supportcenter.checkpoint.com/supportcenter/portal?eventSubmit_doGoviewsolutiondetails=&amp;solutionid=sk111013">Cloud Formation template in AWS – version R8040</a></li>
@@ -104,26 +104,26 @@
 </ul>
 <p><img alt="" src="/blog/images/check-point-cloudguard-iaas-in-aws-with-quick-failover/547.png" /></p>
 <h2>Aviatrix Controller Controls and Manages the Life Cycle of Firewall Instances</h2>
-<p>Aviatrix controller manages the complete life cycle of Check Point firewall from infrastructure perspective. Aviatrix controller</p>
+<p>The Aviatrix controller manages the complete life cycle of Check Point firewalls from an infrastructure perspective. The Aviatrix controller:</p>
 <ul>
-<li>Deploy/Delete firewall instances</li>
-<li>Inspect and sync routes with the Firewall instances</li>
-<li>Propagates and install the routes in Check Point CloudGuard IaaS firewalls.</li>
-<li>Enable/Disable Fail Open or Fail Close policy</li>
-<li>Enable/Disable inspection</li>
-<li>Enable/Disable Egress traffic via Firewall instances</li>
-<li>Here you can see option to enable or disable the Health Check option for firewalls</li>
-<li>Excludes certain subnets/CIDS from firewall inspection</li>
-<li>Enable/Disable LAN side ICMP Health Check</li>
+<li>Deploys/Deletes firewall instances</li>
+<li>Inspects and syncs routes with the Firewall instances</li>
+<li>Propagates and installs the routes in Check Point CloudGuard IaaS firewalls.</li>
+<li>Enables/Disables Fail Open or Fail Close policy</li>
+<li>Enables/Disables inspection</li>
+<li>Enables/Disables Egress traffic via Firewall instances</li>
+<li>Here you can see the option to enable or disable the Health Check option for firewalls</li>
+<li>Excludes certain subnets/CIDRs from firewall inspection</li>
+<li>Enables/Disables LAN side ICMP Health Check</li>
 </ul>
 <h3>Enable LAN Side ICMP Health Check in Aviatrix Controller</h3>
-<p>Following screen shots shows how to enable the LAN side ICMP health Check.</p>
+<p>The following screenshots show how to enable the LAN-side ICMP health check.</p>
 <p>Firewall Network –&gt; Advance –&gt; Click the 3 vertical dots</p>
 <p><img alt="" src="/blog/images/check-point-cloudguard-iaas-in-aws-with-quick-failover/547.png" /></p>
-<p>The expanded view shows the firewall deployed by the Aviatrix controller and towards the end of screen shot, one can enable/disable LAN side Health Check.</p>
+<p>The expanded view shows the firewall deployed by the Aviatrix controller and towards the end of the screenshot, one can enable/disable the LAN-side Health Check.</p>
 <p><img alt="" src="/blog/images/check-point-cloudguard-iaas-in-aws-with-quick-failover/547.png" /></p>
 <h2>Verify LAN Side ICMP Health Check via Smart Console</h2>
-<p>From Check Point logs and Monitoring section, notice that the ICMP health check is initiated every 5 second from the Aviatrix Transit FireNet gateways. The 5 second setting is the default and cannot be changed.</p>
+<p>From the Check Point logs and Monitoring section, notice that the ICMP health check is initiated every 5 seconds from the Aviatrix Transit FireNet gateways. The 5-second setting is the default and cannot be changed.</p>
 <p><img alt="" src="/blog/images/check-point-cloudguard-iaas-in-aws-with-quick-failover/547.png" /></p>
       </div>
 

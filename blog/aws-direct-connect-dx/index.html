@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AWS Direct Connect (DX) is a networking service that provides private network connections between customer facilities and AWS. It can reduce costs, increase bandwidth, and consistent performance, and provide an SLA for network connectivity that is not available over the Internet. Customers have a ch">
+  <meta name="description" content="AWS Direct Connect (DX) is a networking service that provides private network connections between customer facilities and AWS. It can reduce costs, increase bandwidth, deliver consistent performance, and provide an SLA for network connectivity that is not available over the Internet. Customers have a ch">
   <title>AWS Direct Connect (DX) · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/aws-direct-connect-dx/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="AWS Direct Connect (DX)">
-  <meta property="og:description" content="AWS Direct Connect (DX) is a networking service that provides private network connections between customer facilities and AWS. It can reduce costs, increase bandwidth, and consistent performance, and provide an SLA for network connectivity that is not available over the Internet. Customers have a ch">
+  <meta property="og:description" content="AWS Direct Connect (DX) is a networking service that provides private network connections between customer facilities and AWS. It can reduce costs, increase bandwidth, deliver consistent performance, and provide an SLA for network connectivity that is not available over the Internet. Customers have a ch">
   <meta property="og:url" content="https://netjoints.com/blog/aws-direct-connect-dx/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,16 +89,16 @@
       
 
       <div class="blog-content">
-        <p>AWS Direct Connect (DX) is a networking service that provides private network connections between customer facilities and AWS. It can reduce costs, increase bandwidth, and consistent performance, and provide an SLA for network connectivity that is not available over the Internet.</p>
+        <p>AWS Direct Connect (DX) is a networking service that provides private network connections between customer facilities and AWS. It can reduce costs, increase bandwidth, deliver consistent performance, and provide an SLA for network connectivity that is not available over the Internet.</p>
 <p>Customers have a choice to procure dedicated or hosted DX connections. A dedicated connection is made through a 1 Gbps, 10 Gbps, or 100 Gbps Ethernet port dedicated to a single customer. Hosted connections are sourced from an AWS Direct Connect Partner that has a network link between themselves and AWS from which they carve bandwidth for their customers.</p>
 <p>AWS has a concept of VIFs (Virtual Interfaces) that help customers use Direct Connect to connect to AWS public (S3) or private services (VPC, Transit Gateway).</p>
 <p>A virtual interface (VIF) is deployed on dedicated/hosted connections to access AWS services and is either public, private, or transit.</p>
 <ul>
 <li>A public VIF enables access to public services, such as Amazon S3.</li>
-<li>A private VIF enables access to customer VPC.</li>
+<li>A private VIF enables access to a customer VPC.</li>
 <li>A transit VIF enables connectivity to the AWS Transit Gateway.</li>
 </ul>
-<p>AWS also supports the SiteLink feature on AWS Private/Transit VIF, this feature aims to replace Global MPLS providers and compete with equivalent Azure/GCP services, by providing customer’s access to AWS Global backbone.</p>
+<p>AWS also supports the SiteLink feature on AWS Private/Transit VIF. This feature aims to replace Global MPLS providers and compete with equivalent Azure/GCP services, by providing customers access to AWS Global backbone.</p>
 <h3>DX Design Limitations</h3>
 <ul>
 <li>Customers struggle with <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/limits.html">AWS DX limits</a>, with 100 inbound route limits and 50 Private VIF limits being the significant drivers for customers to make a change.</li>
@@ -110,7 +110,7 @@
 </li>
 <li>Customers like Aviatrix Transit and Aviatrix Edge/CloudN to achieve line-rate (up to 10G) end-to-end encryption to meet compliance/cyber requirements.</li>
 </ul>
-<p>AWS DX limits have been a primary customer concern, AWS TGW helps with overcoming some of these limits but it limits customer choice and also adds cost to AWS DX bound traffic.</p>
+<p>AWS DX limits have been a primary customer concern. AWS TGW helps with overcoming some of these limits, but it limits customer choice and also adds cost to AWS DX bound traffic.</p>
 <p>AWS is being pushed by customers to provide more visibility into partial failures, such as failures between AWS DX and AWS Region.</p>
       </div>
 

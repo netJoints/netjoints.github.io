@@ -135,13 +135,13 @@
 <h2>Another Way to Look at it</h2>
 <p>BigQuery with constraints refers to the use of primary key and foreign key constraints within BigQuery tables, primarily for query optimization. While BigQuery traditionally focused on schema-on-read and did not strictly enforce data integrity through constraints like traditional relational databases, the introduction of unenforced primary and foreign key constraints allows users to declare these relationships.</p>
 <p>Key aspects of BigQuery with constraints:</p>
-<p><strong>Other Constraints:</strong>BigQuery also supports other types of constraints like <code>NOT NULL</code> (which is enforced) and allows for custom organization policies to enforce constraints on BigQuery resources at an organizational level.</p>
-<p><strong>Unenforced Nature:</strong>BigQuery constraints (primary and foreign keys) are unenforced. This means BigQuery does not prevent data that violates these constraints from being loaded into the table.</p>
-<p><strong>Query Optimization:</strong>The primary benefit of defining these constraints is to provide hints to BigQuery’s query optimizer. By understanding the relationships between tables and the uniqueness/referential integrity implied by the keys, the optimizer can create more efficient query plans, leading to:</p>
+<p><strong>Other Constraints:</strong> BigQuery also supports other types of constraints like <code>NOT NULL</code> (which is enforced) and allows for custom organization policies to enforce constraints on BigQuery resources at an organizational level.</p>
+<p><strong>Unenforced Nature:</strong> BigQuery constraints (primary and foreign keys) are unenforced. This means BigQuery does not prevent data that violates these constraints from being loaded into the table.</p>
+<p><strong>Query Optimization:</strong> The primary benefit of defining these constraints is to provide hints to BigQuery’s query optimizer. By understanding the relationships between tables and the uniqueness/referential integrity implied by the keys, the optimizer can create more efficient query plans, leading to:</p>
 <p><strong>Faster query execution:</strong> Optimizations like join elimination can significantly reduce the amount of data processed.</p>
 <p><strong>Resource savings:</strong> Less data processing translates to lower slot usage and potentially lower costs.</p>
-<p><strong>Declaration:</strong>Users can define primary and foreign key constraints when creating a new table or add them to an existing table using DDL statements like <code>CREATE TABLE</code> or <code>ALTER TABLE</code>.</p>
-<p><strong>Validation:</strong>While not enforced during data loading, users can explicitly <code>VALIDATE CONSTRAINT</code> to check if existing data conforms to the defined constraints. This is useful after bulk loading or data cleaning operations.</p>
+<p><strong>Declaration:</strong> Users can define primary and foreign key constraints when creating a new table or add them to an existing table using DDL statements like <code>CREATE TABLE</code> or <code>ALTER TABLE</code>.</p>
+<p><strong>Validation:</strong> While not enforced during data loading, users can explicitly <code>VALIDATE CONSTRAINT</code> to check if existing data conforms to the defined constraints. This is useful after bulk loading or data cleaning operations.</p>
       </div>
 
       

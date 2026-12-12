@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Introduction Quorum is an enterprise blockchain platform. Quorum is a privacy-centric fork of Ethereum client “geth” with several protocol level enhancements to support enterprise business needs. Quorum is an open-source project. The very nature of blockchain or distrubuted ledger provides a secure,">
+  <meta name="description" content="Introduction Quorum is an enterprise blockchain platform. Quorum is a privacy-centric fork of the Ethereum client “geth” with several protocol-level enhancements to support enterprise business needs. Quorum is an open-source project. The very nature of blockchain or distributed ledger provides a secure,">
   <title>Deploying BlockChain Quorum on AWS EC2 Instance · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/install-blockchain-quroum-on-aws-ec2-instance/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Deploying BlockChain Quorum on AWS EC2 Instance">
-  <meta property="og:description" content="Introduction Quorum is an enterprise blockchain platform. Quorum is a privacy-centric fork of Ethereum client “geth” with several protocol level enhancements to support enterprise business needs. Quorum is an open-source project. The very nature of blockchain or distrubuted ledger provides a secure,">
+  <meta property="og:description" content="Introduction Quorum is an enterprise blockchain platform. Quorum is a privacy-centric fork of the Ethereum client “geth” with several protocol-level enhancements to support enterprise business needs. Quorum is an open-source project. The very nature of blockchain or distributed ledger provides a secure,">
   <meta property="og:url" content="https://netjoints.com/blog/install-blockchain-quroum-on-aws-ec2-instance/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,22 +90,22 @@
 
       <div class="blog-content">
         <h2>Introduction</h2>
-<p>Quorum is an enterprise blockchain platform. Quorum is a privacy-centric fork of Ethereum client “geth” with several protocol level enhancements to support enterprise business needs. Quorum is an open-source project. The very nature of blockchain or distrubuted ledger provides a secure, shardd platform for decentralized applications (DAPPs) and data. It is cryptographically secure, auditable and immutable.</p>
+<p>Quorum is an enterprise blockchain platform. Quorum is a privacy-centric fork of the Ethereum client “geth” with several protocol-level enhancements to support enterprise business needs. Quorum is an open-source project. The very nature of blockchain or distributed ledger provides a secure, shared platform for decentralized applications (DAPPs) and data. It is cryptographically secure, auditable and immutable.</p>
 <h3>Quorum Architecture</h3>
 <p>Quorum provides several enterprise features such as</p>
 <ul>
-<li>Transaction Privatcy</li>
-<li>Multiple pluggable consensus mechanism suitable for enterprise use-cases</li>
-<li>Enterprise grade permission management (access control) for network nodes and participants</li>
-<li>Enterprise grade performance</li>
+<li>Transaction Privacy</li>
+<li>Multiple pluggable consensus mechanisms suitable for enterprise use-cases</li>
+<li>Enterprise-grade permission management (access control) for network nodes and participants</li>
+<li>Enterprise-grade performance</li>
 </ul>
 <p><img alt="Quorum - A blockchain Platform for the Enterprise" src="https://static.blockgeeks.com/wp-content/uploads/2020/05/image14.jpg" /></p>
-<p>Quorum node is a lightweight fork of geth. For more details check the resources provided by JPMorgan Blockchain Center of Excellence and ConSensys. Notice that JPMorgan’s BlockChain platform Quorum is now acquired by ConsenSys.</p>
-<p>This article assume that readers would have basic understanding of how BlockChain works. The main purpose of this article to teach how to deploy the Quorum on AWS EC2 instance for testing purposes.</p>
+<p>A Quorum node is a lightweight fork of geth. For more details, check the resources provided by JPMorgan Blockchain Center of Excellence and ConsenSys. Notice that JPMorgan’s BlockChain platform Quorum is now acquired by ConsenSys.</p>
+<p>This article assumes that readers would have a basic understanding of how BlockChain works. The main purpose of this article is to teach how to deploy Quorum on an AWS EC2 instance for testing purposes.</p>
 <h2>Technical Pre-Requisite</h2>
 <ul>
-<li>The Quroum needs Java version 11</li>
-<li>Requires Amazon Linux VM 2 (at least t3.xarge – blockchain requires this much)</li>
+<li>Quorum needs Java version 11</li>
+<li>Requires Amazon Linux VM 2 (at least t3.xlarge – blockchain requires this much)</li>
 </ul>
 <h3>Java Version Mapping</h3>
 <p>49 = Java 5<br />
@@ -120,9 +120,9 @@
 58 = Java 14</p>
 <h2>Block Chain Installation Steps on AWS EC2 Instance</h2>
 <ol>
-<li>Deploy AWS EC2 instance</li>
+<li>Deploy an AWS EC2 instance</li>
 <li>Must use at least Linux VM 2 (to get amazon-linux-extras)</li>
-<li>Size must be at least t3.xlarge for BlockChain proper operations</li>
+<li>Size must be at least t3.xlarge for proper BlockChain operations</li>
 <li><a href="https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/setting-up-node-on-ec2-instance.html">Install node-js</a> on the EC2 instance</li>
 <li>$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash</li>
 <li>$ . ~/.nvm/nvm.sh</li>
@@ -136,7 +136,7 @@
 <li>$ quorum-wizard -q -v</li>
 </ol>
 <h2>BlockChain Quorum Installation Output</h2>
-<p>The Quorum wizard automatically created 3-node raft network with tessera and cakeshop on a single EC2 instance. Following is the output</p>
+<p>The Quorum wizard automatically created a 3-node raft network with tessera and cakeshop on a single EC2 instance. The following is the output</p>
 <pre><code>[ec2-user@ip-10-101-76-122 ~]$ quorum-wizard -v
 debug: Showing debug logs
 ?
@@ -157,7 +157,7 @@ Simple Network
 Custom Network
 Exit
 </code></pre>
-<p>I used the command with -q parameter which created the Quickstart setup in one go.</p>
+<p>I used the command with the -q parameter which created the Quickstart setup in one go.</p>
 <pre><code>[ec2-user@ip-10-101-76-122 ~]$ quorum-wizard -q -v
 debug: Showing debug logs
 Downloading dependencies…
@@ -239,7 +239,7 @@ Tessera Node 3 public key:
 [ec2-user@ip-10-101-76-122 3-nodes-quickstart]$
 </code></pre>
 <h2>Cakeshop Validation</h2>
-<p>I installed the CLI brower called Lynx with the following command on the same EC2 instance for quick validation</p>
+<p>I installed the CLI browser called Lynx with the following command on the same EC2 instance for quick validation</p>
 <pre><code>[ec2-user@ip-10-101-76-122 ~]$ sudo yum install lynx
 Loaded plugins: extras_suggestions, langpacks, priorities, update-motd
 amzn2-core | 3.7 kB 00:00:00
@@ -286,21 +286,21 @@ Complete!
 [ec2-user@ip-10-101-76-122 ~]$
 [ec2-user@ip-10-101-76-122 ~]$ lynx http://localhost:8999
 </code></pre>
-<p>Following is the output from the successful cakeshop installation</p>
+<p>The following is the output from the successful cakeshop installation</p>
 <p><img alt="" src="/blog/images/install-blockchain-quroum-on-aws-ec2-instance/image-9.png" /></p>
-<h2>Quorum Screen Shots</h2>
+<h2>Quorum Screenshots</h2>
 <p><img alt="" src="/blog/images/install-blockchain-quroum-on-aws-ec2-instance/Screen-Shot-2020-10-25-at-4.30.44-PM-1024x456.png" /></p>
-<h2>Interacting with BlockChain Quorum Netowrk</h2>
+<h2>Interacting with BlockChain Quorum Network</h2>
 <p>After following the instructions here, you should have a fully generated local Quorum network. Here are some ways you can interact with the network to try out the features of Quorum.</p>
 <p><a href="https://docs.goquorum.consensys.net/en/latest/HowTo/GetStarted/Wizard/GettingStarted/">Instructions are mentioned here in the official Getting Started guide</a></p>
 <h2>Troubleshooting</h2>
 <h2>JNI Error</h2>
-<p>During this process I encountered various errors some were very obvious. Following is the message that was not very clear. If you are getting this error then it means tha JRE or Java version is not correct and you need to upgrade it to latest version. In my case the the error was gone once I upgraded it to Java version 11.</p>
+<p>During this process, I encountered various errors; some were very obvious. The following is the message that was not very clear. If you are getting this error, then it means the JRE or Java version is not correct and you need to upgrade it to the latest version. In my case, the error was gone once I upgraded it to Java version 11.</p>
 <pre><code>Error: A JNI error has occurred, please check your installation and try again
 Exception in thread &quot;main&quot; java.lang.UnsupportedClassVersionError: com/quorum/tessera/launcher/Main has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0
 </code></pre>
-<h2>strat.sh Killed Error</h2>
-<p>If you are receiving following error then most likely it is because the instance size is too small. Increase the instance size</p>
+<h2>start.sh Killed Error</h2>
+<p>If you are receiving the following error, then most likely it is because the instance size is too small. Increase the instance size.</p>
 <pre><code>Cakeshop is not yet listening on http
 ./start.sh: line 84: 14715 Killed java -Xms128M -Xmx128M -jar $BIN_TESSERA -configfile qdata/c2/tessera-config-09-2.json &gt;&gt; qdata/logs/tessera2.log 2&gt;&amp;1
 ./start.sh: line 84: 14898 Killed PRIVATE_CONFIG=qdata/c1/tm.ipc nohup $BIN_GETH --datadir qdata/dd1 --nodiscover --rpc --rpccorsdomain=* --rpcvhosts=* --rpcaddr 0.0.0.0 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft,quorumPermission --ws --wsaddr 0.0.0.0 --wsorigins=* --emitcheckpoints --unlock 0 --password qdata/dd1/keystore/password.txt --allow-insecure-unlock --graphql --graphql.port 24000 --graphql.corsdomain=* --graphql.addr 0.0.0.0 --raft --raftport 50401 --permissioned --verbosity 5 --networkid 10 --rpcport 22000 --wsport 23000 --port 21000 2&gt;&gt; qdata/logs/1.log

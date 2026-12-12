@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="What is GCP Shared VPC? GCP shared VPC allows an organization to share or extend its vpc-network (you can also call it subnet) from one projects (called host) to another project (called service/tenant). When you use Shared VPC, you designate a project as a host project and attach one or more other s">
+  <meta name="description" content="What is GCP Shared VPC? GCP shared VPC allows an organization to share or extend its vpc-network (you can also call it subnet) from one project (called host) to another project (called service/tenant). When you use Shared VPC, you designate a project as a host project and attach one or more other s">
   <title>Aviatrix Transit Network Design Options for GCP Shared VPC · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-shared-vpc-network-with-aviatrix-transit-hub-spoke-architecture/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aviatrix Transit Network Design Options for GCP Shared VPC">
-  <meta property="og:description" content="What is GCP Shared VPC? GCP shared VPC allows an organization to share or extend its vpc-network (you can also call it subnet) from one projects (called host) to another project (called service/tenant). When you use Shared VPC, you designate a project as a host project and attach one or more other s">
+  <meta property="og:description" content="What is GCP Shared VPC? GCP shared VPC allows an organization to share or extend its vpc-network (you can also call it subnet) from one project (called host) to another project (called service/tenant). When you use Shared VPC, you designate a project as a host project and attach one or more other s">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-shared-vpc-network-with-aviatrix-transit-hub-spoke-architecture/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,23 +90,23 @@
 
       <div class="blog-content">
         <h2>What is GCP Shared VPC?</h2>
-<p>GCP shared VPC allows an <a href="https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy">organization</a> to share or extend its vpc-network (you can also call it subnet) from one projects (called host) to another project (called service/tenant).</p>
+<p>GCP shared VPC allows an <a href="https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy">organization</a> to share or extend its vpc-network (you can also call it subnet) from one project (called host) to another project (called service/tenant).</p>
 <p>When you use Shared VPC, you designate a project as a <em>host project</em> and attach one or more other <em>service projects</em> to it. The VPC networks in the host project are called <em>Shared VPC networks</em>. <a href="https://cloud.google.com/vpc/docs/shared-vpc#resources_that_can_be_attached_to_shared_vpc_networks_from_a_service_project">Eligible resources</a> from service projects can use subnets in the Shared VPC network.</p>
-<h2>Is Shared VPC a replacement of Transit (Hub-Spoke) Network?</h2>
-<p>Shared VPC is not for transit networking. It does not provide any enterprise grade routing or traffic engineering capabilities. Shared VPC lets <a href="https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#organizations">organization administrators</a> delegate administrative responsibilities, such as creating and managing instances, to <a href="https://cloud.google.com/vpc/docs/shared-vpc#iam_in_shared_vpc">Service Project Admins</a> while maintaining centralized control over network resources like subnets, routes, and firewalls.</p>
+<h2>Is Shared VPC a replacement for Transit (Hub-Spoke) Network?</h2>
+<p>Shared VPC is not for transit networking. It does not provide any enterprise-grade routing or traffic engineering capabilities. Shared VPC lets <a href="https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#organizations">organization administrators</a> delegate administrative responsibilities, such as creating and managing instances, to <a href="https://cloud.google.com/vpc/docs/shared-vpc#iam_in_shared_vpc">Service Project Admins</a> while maintaining centralized control over network resources like subnets, routes, and firewalls.</p>
 <h2>Aviatrix Transit Network Design Patterns with GCP Shared VPC</h2>
-<p>Aviatrix supports the GCP Shared VPC model and build the cloud and multi-cloud transit networking architecture to provide enterprise grade routing, service insertion, hybrid connectivity and traffic engineering for the workload VMs. There are number of different deployment model possible but we will focus on two designs with GCP Shared VPC network.</p>
+<p>Aviatrix supports the GCP Shared VPC model and builds the cloud and multi-cloud transit networking architecture to provide enterprise-grade routing, service insertion, hybrid connectivity and traffic engineering for the workload VMs. There are a number of different deployment models possible, but we will focus on two designs with the GCP Shared VPC network.</p>
 <h4>Design Pattern#1 – Aviatrix Spoke and Workload VMs in the Shared VPC Network</h4>
-<p>This is suited for small, PoC or lab deployments where the networking is kept very simple</p>
+<p>This is suited for small, PoC or lab deployments where the networking is kept very simple.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-network-with-aviatrix-transit-hub-spoke-architecture/image-58.png" /></p>
 <pre><code>Deployment details for this design pattern are discussed here
 </code></pre>
 <h4>Design Pattern #2 – Aviatrix Transit in Host Project and Workload VMs in Shared VPC Network</h4>
 <ul>
-<li>This is the recommended model for the enterprises</li>
-<li>The Aviatrix Transit and Spoke GWs are deployed inside the host-project in their respective vpc network</li>
+<li>This is the recommended model for enterprises</li>
+<li>The Aviatrix Transit and Spoke GWs are deployed inside the host-project in their respective vpc networks</li>
 <li>These vpc networks are not shared but stay local to the host project</li>
-<li>The workloads vpc networks are created inside the host project and shared with the service/tenant VPCs using the GCP shared VPC network</li>
+<li>The workload vpc networks are created inside the host project and shared with the service/tenant VPCs using the GCP shared VPC network</li>
 </ul>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-network-with-aviatrix-transit-hub-spoke-architecture/image-55.png" /></p>
 <pre><code>Deployment details for this design pattern is discussed here

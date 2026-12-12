@@ -256,13 +256,13 @@ Anything beyond that is clearly labeled as “suggested implementation guidance.
 <p><strong>Suggested guidance (implementation):</strong></p>
 <ul>
 <li>Use consistent naming (<code>gcp-ro-&lt;customer-project&gt;</code>).</li>
-<li>Keep profile permissions minimal, add only what the agent truly needs.</li>
+<li>Keep profile permissions minimal; add only what the agent truly needs.</li>
 </ul>
 <hr />
-<h2>6) Allow the Agent to Checkout Profiles via API/CLI</h2>
-<p><strong>Goal:</strong> agent can request access programmatically in a controlled manner.</p>
+<h2>6) Allow the Agent to Check Out Profiles via API/CLI</h2>
+<p><strong>Goal:</strong> the agent can request access programmatically in a controlled manner.</p>
 <ul>
-<li>Agent calls Britive API (or CLI wrapper like <code>pybritive</code>) to checkout the Profile.</li>
+<li>Agent calls Britive API (or a CLI wrapper like <code>pybritive</code>) to check out the Profile.</li>
 <li>Access is granted to the <strong>VM service account principal</strong> for a short period.</li>
 </ul>
 <p><strong>Suggested guidance (implementation):</strong></p>
@@ -291,7 +291,7 @@ Anything beyond that is clearly labeled as “suggested implementation guidance.
 <li>Which agent identity checked out which profile</li>
 <li>For which target project</li>
 <li>When access started/ended</li>
-<li>Alert on anomalous behavior (unexpected targets, high frequency checkouts)</li>
+<li>Alert on anomalous behavior (unexpected targets, high-frequency checkouts)</li>
 </ul>
 <p>Britive’s platform overview emphasizes visibility/audit and just-in-time ephemeral permissions as part of the “no proxy / no agent / outbound-only” operational model.</p>
 <hr />
@@ -329,7 +329,7 @@ Anything beyond that is clearly labeled as “suggested implementation guidance.
 </ol>
 <h2>Demo Ideas (Optional)</h2>
 <ul>
-<li>Checkout RO profile → tail logs from a target project → check-in/expire</li>
+<li>Check out RO profile → tail logs from a target project → check-in/expire</li>
 <li>Show audit trail mapping agent → project → profile → timeframe</li>
 </ul>
 <h2>Key Takeaways Slide</h2>

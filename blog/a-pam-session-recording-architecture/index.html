@@ -94,8 +94,8 @@
 <p>Customers lack control over these recordings. Often, customers are not allowed to download or save recordings to their own storage, whether in the cloud or on-premises.</p>
 <h1>Modern PAM Session Recording Approach</h1>
 <p>Britive’s session recording implementation through Apache Guacamole utilizes a modern stateless architecture. It grants customers full control over their recordings while being cost-effective. The recorded sessions operate without a persistent server state, which facilitates horizontal scaling and minimizes the attack surface.</p>
-<p>Recording policies allow for selective session recording. For instance enabling the recording of admin sessions while excluding developer sessions. This enhances operational flexibility and reduces unnecessary data retention.</p>
-<p>To reduce cost, meet compliance and data sovereignty requirements, Britive allows customers to define their own storage locations. This ensures data remains within chosen jurisdictions and aligns with governance policies.</p>
+<p>Recording policies allow for selective session recording, for instance, enabling the recording of admin sessions while excluding developer sessions. This enhances operational flexibility and reduces unnecessary data retention.</p>
+<p>To reduce cost and meet compliance and data sovereignty requirements, Britive allows customers to define their own storage locations. This ensures data remains within chosen jurisdictions and aligns with governance policies.</p>
 <p>The modular architecture ensures secure, adaptable, and compliant session recording that meets specific enterprise access control and audit requirements.</p>
 <h1>Architectural Details</h1>
 <p>The Britive session recording architecture and communication flow consists of two parts:</p>
@@ -104,7 +104,7 @@
 <li>The data plane.</li>
 </ol>
 <h3>Control Plane (Britive SaaS + Britive Access Broker + Target Machine)</h3>
-<p>Following is the control plane communication from an RDP example. Same flow is applicable to the SSH session.</p>
+<p>The following is the control plane communication from an RDP example. The same flow is applicable to the SSH session.</p>
 <ul>
 <li>A user performs a profile checkout to RDP into a Windows host via the Britive UI.</li>
 <li>The Britive Access Broker runs a PowerShell script on the target Windows host.</li>
@@ -116,18 +116,18 @@
 <li>Generates a secure password.</li>
 <li>Prepares a Guacamole-compatible JSON with RDP connection details.</li>
 <li>Signs and encrypts the JSON to produce a secure token.</li>
-<li>Returns a Guacamole access URL embedded with the token to Britive UI</li>
+<li>Returns a Guacamole access URL embedded with the token to the Britive UI.</li>
 </ul>
 <p><img alt="" src="/blog/images/a-pam-session-recording-architecture/image-17.png" /></p>
 <h2>Data Plane (User + Guacamole + Target Machine)</h2>
-<p>Following is the data plane communication from an RDP example. Same flow is applicable to the SSH session.</p>
+<p>The following is the data plane communication from an RDP example. The same flow is applicable to the SSH session.</p>
 <ul>
-<li>The user clicks the URL in Britive UI, which opens a new browser tab.</li>
+<li>The user clicks the URL in the Britive UI, which opens a new browser tab.</li>
 <li>The tab connects to the Guacamole server, which uses the token to:</li>
 <li>Decrypt the session details.</li>
 <li>Establish an RDP session to the target Windows host using the temporary credentials.</li>
 <li>The user is now inside the RDP session via the browser, with no need for local RDP/SSH clients.</li>
-<li>Guacamole records the session capturing keystrokes, mouse movements, screen activity, and optionally clipboard.</li>
+<li>Guacamole records the session, capturing keystrokes, mouse movements, screen activity, and optionally clipboard.</li>
 <li>Recordings are stored either locally on the Guacamole server (/home/guacd/recordings), or in a customer-defined storage location (e.g., S3, NAS, etc.) based on compliance needs.</li>
 </ul>
 <p><img alt="" src="/blog/images/a-pam-session-recording-architecture/image-16.png" /></p>
@@ -138,7 +138,7 @@
 <p>2- Apache Guacamole Server</p>
 <h2><strong>1- Britive Access Broker</strong></h2>
 <p>Britive offers a clean, lightweight process. The access broker operates solely from the control plane, facilitating connections without being part of the data plane. Once the system provides an encrypted session to the end user, they connect directly to the destination system.</p>
-<p>The Britive Access Broker requires only an outbound connection to the Britive tenant. This method enhances security compared to legacy solutions that necessitate inbound/outbound connections on multiple ports, reliance on vendor-hosted proxies or recording servers. With Britive, organizations maintain full control, simplifying compliance and audits.</p>
+<p>The Britive Access Broker requires only an outbound connection to the Britive tenant. This method enhances security compared to legacy solutions that necessitate inbound/outbound connections on multiple ports or reliance on vendor-hosted proxies or recording servers. With Britive, organizations maintain full control, simplifying compliance and audits.</p>
 <p>To enable communication between the Britive Access Broker and the Britive SaaS platform, you need to allow:</p>
 <p>Protocol: HTTPS<br />
 Port: TCP 443<br />
@@ -167,7 +167,7 @@ Destination:<code>Following four destinations</code></p>
 </ul>
 <h1>Summary</h1>
 <p>Britive&rsquo;s session recording uses Apache Guacamole with a stateless architecture that separates control and data planes for enhanced security and scalability. The system supports selective recording policies and flexible storage options to meet compliance requirements.</p>
-<p>The Britive Access Broker creates encrypted tokens containing connection details, which Guacamole decrypts to establish browser-based RDP/SSH sessions. All session activity including keystrokes, mouse movements, and screen activity is recorded without requiring local clients.</p>
+<p>The Britive Access Broker creates encrypted tokens containing connection details, which Guacamole decrypts to establish browser-based RDP/SSH sessions. All session activity, including keystrokes, mouse movements, and screen activity, is recorded without requiring local clients.</p>
 <p>The Britive Access Broker only needs outbound HTTPS connectivity. Guacamole requires standard ports and protocols. This modular approach delivers secure, scalable session recording tailored to enterprise access control and audit needs.</p>
       </div>
 

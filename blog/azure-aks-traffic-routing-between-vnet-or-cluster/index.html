@@ -93,8 +93,8 @@
 <ul>
 <li>Traffic leaves the VNET where the cluster is deployed</li>
 <li>Traffic is visible for inter-cluster communication as long as there’s no overlay and as long as they are on different VNETs</li>
-<li>In AKS when pods communicate with services outside the local VNET, everything is SNAT’ed to worker IP, even Azure CNI. This is a common issue with any NAT solution and well understood</li>
-<li>AKS programs the kube-proxy rule in a way that only excludes local VNET CIDR</li>
+<li>In AKS, when pods communicate with services outside the local VNET, everything is SNAT’ed to the worker IP, even with Azure CNI. This is a common issue with any NAT solution and well understood</li>
+<li>AKS programs the kube-proxy rule in a way that only excludes the local VNET CIDR</li>
 </ul>
 <p><a href="https://learn.microsoft.com/en-us/azure/aks/configure-azure-cni#frequently-asked-questions">https://learn.microsoft.com/en-us/azure/aks/configure-azure-cni#frequently-asked-questions</a></p>
 <p>Q: What source IP do external systems see for traffic that originates in an Azure CNI-enabled pod?</p>

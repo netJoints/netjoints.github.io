@@ -91,7 +91,7 @@
       <div class="blog-content">
         <h2>TL;DR</h2>
 <ul>
-<li>In Kubernetes Access typically exists as static, hardcoded OIDC/JWT tokens with bundled authentication and authorization information for the cluster. These tokens are at risk of exploitation for unauthorized access and permissions in their corresponding clusters.</li>
+<li>In Kubernetes, access typically exists as static, hardcoded OIDC/JWT tokens with bundled authentication and authorization information for the cluster. These tokens are at risk of exploitation for unauthorized access and permissions in their corresponding clusters.</li>
 <li>OIDC/JWT service tokens can grant access to all the clusters and namespaces a user is entitled to access, rather than the cluster they currently need access to.</li>
 <li>End-users can share static tokens to circumvent slow access request and provisioning processes, leading to over-provisioned users and lack of visibility into who has access to what.</li>
 <li>Legacy IdPs and PAM solutions that create OIDC for cluster access and authorization often provide end-users with access to all the groups and role bindings that their ID has authorization for.</li>
@@ -110,7 +110,7 @@
    * Audit logs are fragmented or missing context.</li>
 <li><strong>Manual Credential Distribution</strong>
    * JSON files are manually shared, stored locally, or embedded in code.
-   * This increases the attack surface and violates least privilege principles.</li>
+   * This increases the attack surface and violates least-privilege principles.</li>
 <li><strong>No Role-Based Access for K8s Namespaces</strong>
    * Developers may have cluster-wide access when they only need namespace-level permissions.</li>
 </ol>
@@ -197,9 +197,9 @@
 <li><strong>Use short-lived, audience-scoped tokens.</strong>
    * Set –service-account-issuer and –service-account-signing-key-file in the API server.
    * Use BoundServiceAccountTokenVolume for rotating tokens automatically.</li>
-<li><strong>Integrate with a Just-In-Time (JIT) access broker</strong> like <strong>Britive</strong> (😉), <strong>Teleport</strong>, or <strong>AWS IAM Roles Anywhere</strong>, which issues temporary JWTs dynamically.</li>
+<li><strong>Integrate with a Just-In-Time (JIT) access broker</strong> like <strong>Britive</strong> (😉), <strong>Teleport</strong>, or <strong>AWS IAM Roles Anywhere</strong>, which issue temporary JWTs dynamically.</li>
 <li><strong>Avoid static service account tokens in kubeconfig.</strong>
-   * Use kubectl oidc-login or similar plugin for human access.
+   * Use kubectl oidc-login or a similar plugin for human access.
    * Rotate and scope machine tokens.</li>
 </ol>
 <p><strong>🧩 Summary Diagram</strong></p>
@@ -374,7 +374,7 @@ users:
 <h3><strong>Evidence from K8s Reality</strong></h3>
 <ul>
 <li><strong>CNCF Survey (2024)</strong>: 68% of orgs still use <strong>static ServiceAccount tokens</strong>.</li>
-<li><strong>Kubernetes SIG-Auth</strong>: OIDC tokens recommended with <strong>short TTLs</strong> (15min), but adoption &lt;20%.</li>
+<li><strong>Kubernetes SIG-Auth</strong>: OIDC tokens are recommended with <strong>short TTLs</strong> (15min), but adoption &lt;20%.</li>
 <li><strong>GitHub Issues</strong>: [kubernetes/kubernetes#800xx] “OIDC tokens too broad” → open since 2021.</li>
 </ul>
 <p><strong>Verdict</strong>: The statement is <strong>100% accurate</strong> and reflects the <strong>current state of K8s access management</strong> in most enterprises. Static tokens remain the default, and JIT solutions like Britive solve real, painful problems.</p>

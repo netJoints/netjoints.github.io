@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cloud Armor – A service that sits before a native Load Balancer to protect against DDoS attacks. In GKE, the target for Cloud Armor service is GKE Ingress LB Load Balancer Options There are different load balancer options in GCP based on specific requirement Load Balancer Traffic Type Global/Regiona">
+  <meta name="description" content="Cloud Armor – A service that sits before a native Load Balancer to protect against DDoS attacks. In GKE, the target for the Cloud Armor service is GKE Ingress LB Load Balancer Options There are different load balancer options in GCP based on specific requirements Load Balancer Traffic Type Global/Regiona">
   <title>GCP Networking Concepts and Best Practices · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-native-networking-concepts-cheat-sheet/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GCP Networking Concepts and Best Practices">
-  <meta property="og:description" content="Cloud Armor – A service that sits before a native Load Balancer to protect against DDoS attacks. In GKE, the target for Cloud Armor service is GKE Ingress LB Load Balancer Options There are different load balancer options in GCP based on specific requirement Load Balancer Traffic Type Global/Regiona">
+  <meta property="og:description" content="Cloud Armor – A service that sits before a native Load Balancer to protect against DDoS attacks. In GKE, the target for the Cloud Armor service is GKE Ingress LB Load Balancer Options There are different load balancer options in GCP based on specific requirements Load Balancer Traffic Type Global/Regiona">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-native-networking-concepts-cheat-sheet/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -91,12 +91,12 @@
       <div class="blog-content">
         <ul>
 <li>
-<p>Cloud Armor – A service that sits before a native Load Balancer to protect against DDoS attacks. In GKE, the target for Cloud Armor service is GKE Ingress LB</p>
+<p>Cloud Armor – A service that sits before a native Load Balancer to protect against DDoS attacks. In GKE, the target for the Cloud Armor service is GKE Ingress LB</p>
 </li>
 <li>
 <p>Load Balancer Options</p>
 </li>
-<li>There are different load balancer options in GCP based on specific requirement</li>
+<li>There are different load balancer options in GCP based on specific requirements</li>
 </ul>
 <table>
 <thead>
@@ -154,7 +154,7 @@
 </tbody>
 </table>
 <ul>
-<li>As a network and security admin, it is important to know about at least following <a href="https://cloud.google.com/compute/docs/access/iam">roles and their permission details</a></li>
+<li>As a network and security admin, it is important to know about at least the following <a href="https://cloud.google.com/compute/docs/access/iam">roles and their permission details</a></li>
 <li><code>roles/compute.admin</code></li>
 <li><code>roles/compute.loadBalancerAdmin</code></li>
 <li><code>roles/compute.networkAdmin</code></li>
@@ -172,18 +172,18 @@
 <p>Google Cloud recommends that the Shared VPC Admin be the owner of the shared VPC host project. The Shared VPC Admin is responsible for granting the Compute Network User role (<code>roles/compute.networkUser</code>) to service owners, and the shared VPC host project owner controls the project itself. Managing the project is easier if a single principal (individual or group) can fulfill both roles.</p>
 </li>
 <li>
-<p>GCP does not log the deny request for the firewall log, unless a rule is hit. Best practice is to create a deny all firewall rule with priority 65500 to deny all traffic and then enable logs</p>
+<p>GCP does not log the deny request for the firewall log, unless a rule is hit. Best practice is to create a deny-all firewall rule with priority 65500 to deny all traffic and then enable logs</p>
 </li>
 <li>
-<p>Shared VPC is the place where one terminate the Cloud Interconnect private connection and enable the VLAN</p>
+<p>Shared VPC is the place where one terminates the Cloud Interconnect private connection and enable the VLAN</p>
 </li>
 <li>Best practice is to disable the auto subnet creation</li>
-<li>Auto subnet creation can cause overlapping IP between VPCs</li>
-<li>The best practice is to create multiple VPCs in GCP. Having just one or few global VPCs will not allow you to segment the traffic and workload in future</li>
-<li>It is also a good idea to stay away from GCP Shared VPC concept. Shared VPC concept is not to create network boundary of hub-spoke architecture. Shared VPC is just an administrative concept so that Network and Sec. admin can assing subnet and firewall rules to Service or Client VPCs</li>
+<li>Auto subnet creation can cause overlapping IPs between VPCs</li>
+<li>The best practice is to create multiple VPCs in GCP. Having just one or a few global VPCs will not allow you to segment the traffic and workload in the future</li>
+<li>It is also a good idea to stay away from GCP Shared VPC concept. The Shared VPC concept is not to create a network boundary of hub-spoke architecture. Shared VPC is just an administrative concept so that Network and Sec. admins can assign subnets and firewall rules to Service or Client VPCs</li>
 </ul>
 <h2>On-Premise to GCP Connectivity (Hybrid) Options</h2>
-<p><a href="https://cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview#connectivity-type">Following table shows the options</a></p>
+<p><a href="https://cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview#connectivity-type">The following table shows the options</a></p>
 <table>
 <thead>
 <tr>
@@ -201,7 +201,7 @@
 <tr>
 <td><strong>Layer3</strong></td>
 <td>Direct Peering</td>
-<td>Career Peering</td>
+<td>Carrier Peering</td>
 </tr>
 <tr>
 <td><strong>Layer2</strong></td>
@@ -212,30 +212,30 @@
 </table>
 <ul>
 <li>For layer 2 connections, traffic just passes through the service provider’s network.</li>
-<li>Service Provider Network acts as L2 only.</li>
+<li>The Service Provider Network acts as L2 only.</li>
 <li>It means for layer 2 connections, you must configure and establish a BGP session between your Cloud Routers and on-premises routers.</li>
 <li>For layer 3 connections, your service provider establishes a BGP session between GCP Cloud Routers and their edge routers.</li>
 <li>You don’t need to configure BGP on your on-premises router.</li>
 <li>Google and your service provider automatically set the correct configurations.</li>
 </ul>
 <h2>GKE Cluster IP Address Scheme</h2>
-<p>3 different types of IP ranges are required</p>
+<p>3 different types of IP ranges are required:</p>
 <ul>
 <li>Node</li>
-<li>Primary CIDR is assigned to the node</li>
+<li>The primary CIDR is assigned to the node</li>
 <li>Pod</li>
-<li>Secondary or Alias IP is assgined to the Pods</li>
-<li>default network size is /24. This cannot be smaller than this.</li>
-<li>Pod IPs are assigned on per Node basis</li>
-<li>Pod IPs are always the dobule the requirement because these PODs are created and destryoed all the time. Or when you update or do antyhing then first the new POD is deployed and then old is deleted</li>
+<li>A Secondary or Alias IP is assigned to the Pods</li>
+<li>The default network size is /24. It cannot be smaller than this.</li>
+<li>Pod IPs are assigned on a per-Node basis</li>
+<li>Pod IPs are always double the requirement because these PODs are created and destroyed all the time. Or when you update or do anything, first the new POD is deployed and then the old one is deleted</li>
 <li>Services:</li>
-<li>Secondary or Alias IP is used by the Services as well</li>
+<li>A Secondary or Alias IP is used by the Services as well</li>
 </ul>
 <h3>Example:</h3>
-<p>If a GKE cluster is of 2 nodes then it means at minimum you would need two /24 networks for Pod IP assignment.</p>
+<p>If a GKE cluster has 2 nodes, then it means at minimum you would need two /24 networks for Pod IP assignment.</p>
 <h2>Auto-scaling and VPC Dependencies</h2>
-<p>Unmanaged Instance Group only resides in a single zone, VPC network and subnet. It is not a good idea to use the unmanaged Instance Group (UIG). UIG cannot do autoscaling as well.</p>
-<p>Autoscaling only works with zonal and regional managed instance groups (MIGs). It means autoscaling cannot cross region boundaries. So it means if you use a single VPC with autoscaling, you are limited to only one region. So in essence your VPC is not really global from application perspective. So why should you restrict your design to single VPC? Using single VPC is not a good idea for many reasons, and this is just one of them.</p>
+<p>An Unmanaged Instance Group only resides in a single zone, VPC network and subnet. It is not a good idea to use the unmanaged Instance Group (UIG). UIG cannot do autoscaling either.</p>
+<p>Autoscaling only works with zonal and regional managed instance groups (MIGs). It means autoscaling cannot cross region boundaries. So it means if you use a single VPC with autoscaling, you are limited to only one region. So in essence your VPC is not really global from an application perspective. So why should you restrict your design to a single VPC? Using a single VPC is not a good idea for many reasons, and this is just one of them.</p>
 <p><a href="https://cloud.google.com/compute/docs/autoscaler" title="https://cloud.google.com/compute/docs/autoscaler">https://cloud.google.com/compute/docs/autoscaler</a></p>
 <p><a href="https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-unmanaged-instances">https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-unmanaged-instances</a></p>
       </div>

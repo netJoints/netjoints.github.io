@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aviatrix ThreatIQ/ThreatGuard is enabled by default on all Aviatrix gateways. These gateways can front-end the Load Balancers to protect AWS/Azure/GCP/etc. infrastructure. They provide visibility and control as well as a repeatable ingress design. Azure Design #1 Design Notes">
+  <meta name="description" content="Aviatrix ThreatIQ/ThreatGuard is enabled by default on all Aviatrix gateways. These gateways can front-end the load balancers to protect AWS/Azure/GCP/etc. infrastructure. They provide visibility and control as well as a repeatable ingress design. Azure Design #1 Design Notes">
   <title>Aviatrix ThreatGuard Design Patterns for Internet Ingress Traffic · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/aviatrix-threatguard-design-patterns-for-internet-ingress-traffic/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aviatrix ThreatGuard Design Patterns for Internet Ingress Traffic">
-  <meta property="og:description" content="Aviatrix ThreatIQ/ThreatGuard is enabled by default on all Aviatrix gateways. These gateways can front-end the Load Balancers to protect AWS/Azure/GCP/etc. infrastructure. They provide visibility and control as well as a repeatable ingress design. Azure Design #1 Design Notes">
+  <meta property="og:description" content="Aviatrix ThreatIQ/ThreatGuard is enabled by default on all Aviatrix gateways. These gateways can front-end the load balancers to protect AWS/Azure/GCP/etc. infrastructure. They provide visibility and control as well as a repeatable ingress design. Azure Design #1 Design Notes">
   <meta property="og:url" content="https://netjoints.com/blog/aviatrix-threatguard-design-patterns-for-internet-ingress-traffic/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,14 +89,14 @@
       
 
       <div class="blog-content">
-        <p>Aviatrix ThreatIQ/ThreatGuard is enabled by default on all Aviatrix gateways. These gateways can front-end the Load Balancers to protect AWS/Azure/GCP/etc. infrastructure. They provide visibility and control as well as a repeatable ingress design.</p>
+        <p>Aviatrix ThreatIQ/ThreatGuard is enabled by default on all Aviatrix gateways. These gateways can front-end the load balancers to protect AWS/Azure/GCP/etc. infrastructure. They provide visibility and control as well as a repeatable ingress design.</p>
 <h2><strong>Azure Design #1</strong></h2>
 <h3><strong>Design Notes</strong></h3>
 <ul>
-<li>There is no need to deploy AWS GuardDuty which is costly and not available in other clouds. Aviatrix has the only multi-cloud native solution.</li>
-<li>We need to NAT to keep flow affinity because the Azure PLB/ILB don’t support NAT only AppGWY does and this customer uses SFTP as part of their app in addition to 80/443 which is not supported on AppGWY.</li>
-<li>We need to NAT because Azure LB is not a reverse proxy (unlike AWS), it is a traffic multiplexer, it receives traffic on a certain public IP address (An Azure LB supports up to 600 public IP addresses) and port, and sends it to the specified backend and port, it does nothing with the TCP stream, hence client IP is preserved. If we don’t NAT then return traffic would skip Aviatrix NATGWs if we don’t apply UDRs.</li>
-<li>We are using customized SNAT/DNAT with unique rules per gateway to maintain the symmetry hence, the sync HA option was unchecked.</li>
+<li>There is no need to deploy AWS GuardDuty, which is costly and not available in other clouds. Aviatrix has the only multi-cloud native solution.</li>
+<li>We need to NAT to keep flow affinity because the Azure PLB/ILB don’t support NAT; only AppGWY does, and this customer uses SFTP as part of their app in addition to 80/443, which is not supported on AppGWY.</li>
+<li>We need to NAT because Azure LB is not a reverse proxy (unlike AWS); it is a traffic multiplexer. It receives traffic on a certain public IP address (an Azure LB supports up to 600 public IP addresses) and port and sends it to the specified backend and port; it does nothing with the TCP stream, hence the client IP is preserved. If we don’t NAT, then return traffic would skip Aviatrix NATGWs if we don’t apply UDRs.</li>
+<li>We are using customized SNAT/DNAT with unique rules per gateway to maintain the symmetry; hence, the sync HA option was unchecked.</li>
 </ul>
       </div>
 

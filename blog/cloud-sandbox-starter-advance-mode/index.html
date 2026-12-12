@@ -98,19 +98,19 @@
 <h4>Notes</h4>
 <ul>
 <li>Be sure to subscribe to the AWS marketplace offerings mentioned in the <a href="/t/g9hx9jh/aviatrix-sandbox-starter-tool-spin-up-cloud-networks-in-minutes#before-you-begin">Before You Begin</a> section above and set up your account to generate the Controller License required as input.</li>
-<li>In the future, we might add the option to launch Controller in other Clouds</li>
+<li>In the future, we might add the option to launch the Controller in other clouds</li>
 </ul>
 <h3>Launch Global Transit (Hub) and two Spokes in AWS</h3>
 <p>Launch Aviatrix Global Transit (Hub) and two Spokes in the AWS region as per your requirement.</p>
 <p><img alt="" src="/blog/images/cloud-sandbox-starter-advance-mode/547.png" />​ <img alt="" src="blob:https://netjoints.com/9be19d57-0be1-4c88-a623-6101b0f6fc70" /></p>
 <p><img alt="" src="/blog/images/cloud-sandbox-starter-advance-mode/547.png" />​ <img alt="" src="blob:https://netjoints.com/dec448e3-0e16-4c59-a297-e564a43a1738" /></p>
 <h3>Launch Test EC2 instances</h3>
-<p>Test EC2 (Amazon Linux VMs) will be launched in their respective Spoke VPCs</p>
+<p>Test EC2 instances (Amazon Linux VMs) will be launched in their respective Spoke VPCs.</p>
 <p><img alt="" src="/blog/images/cloud-sandbox-starter-advance-mode/547.png" />​ <img alt="" src="blob:https://netjoints.com/46c0983f-fecb-42d2-b9ee-4cc74ad4c566" /></p>
 <p><strong>Provide an Existing Key Pair Name</strong></p>
-<p>This must be configured in your AWS account in <strong>us-east-2</strong> (Ohio) region as per-requisite. You will need this Key Pair to login to test EC2 instances to verify the end-to-end connectivity.</p>
+<p>This must be configured in your AWS account in the <strong>us-east-2</strong> (Ohio) region as a prerequisite. You will need this Key Pair to log in to the test EC2 instances to verify the end-to-end connectivity.</p>
 <p><img alt="" src="/blog/images/cloud-sandbox-starter-advance-mode/547.png" />​ <img alt="" src="blob:https://netjoints.com/20739449-3c34-4b30-9e9a-0bdb244f9977" /></p>
-<p>This concludes the deployment in AWS. Optionally you can also deploy Aviatrix Transit network in Azure and provide connectivity between AWS and Azure clouds.</p>
+<p>This concludes the deployment in AWS. Optionally, you can also deploy an Aviatrix Transit network in Azure and provide connectivity between AWS and Azure clouds.</p>
 <h3>Launch Aviatrix Transit in Azure</h3>
 <p><img alt="" src="/blog/images/cloud-sandbox-starter-advance-mode/547.png" />​ <img alt="" src="blob:https://netjoints.com/90dcb763-b1b5-4d4c-b94b-933c1130c1ad" /></p>
 <p><img alt="" src="/blog/images/cloud-sandbox-starter-advance-mode/547.png" />​ <img alt="" src="blob:https://netjoints.com/7dd6993d-bf4e-46c8-8e19-888d92760391" /></p>
@@ -123,9 +123,9 @@
 <h2>Lock Inbound Access to Controller</h2>
 <p>After the Controller is deployed, you must do the following to lock the inbound access so that no one has access to it.</p>
 <p>1- Enable the <a href="https://docs.aviatrix.com/HowTos/FAQ.html#enable-controller-security-group-management">security group management feature</a> so all of the gateways’ IP addresses are allowed to reach the controller on HTTPS/port 443</p>
-<p>2- Lock all inbound access to Controller except your IP address ​</p>
+<p>2- Lock all inbound access to the Controller except your IP address ​</p>
 <p>​</p>
-<h2>Destroy / Delete the entire Sanbox LAB</h2>
+<h2>Destroy / Delete the entire Sandbox LAB</h2>
 <p>Once you are done testing and validating Cloud Networks, you may destroy or delete the entire lab. First, turn off AWS access security on the controller by logging into the controller and clicking on “Settings” in the left-hand nav. Click on “Controller,” then “Access Security” in the top tabs. Under “Controller Security Group Management,” click “Disable”.</p>
 <p><img alt="" src="/blog/images/cloud-sandbox-starter-advance-mode/547.png" />​ <img alt="" src="blob:https://netjoints.com/b2484db3-9a35-40bc-b52f-1134155b60cd" /></p>
 <p>Back in the sandbox starter, use the “Destroy” option on the top right of the browser UI.</p>
@@ -137,10 +137,10 @@
 <li>Terminate the Controller EC2 instance</li>
 <li>Remove the SSH keypair</li>
 <li>Delete the Security Groups</li>
-<li>Delete the VPC where the Gateways and Controller was deployed</li>
+<li>Delete the VPC where the Gateways and Controller were deployed</li>
 <li>Delete the IAM Roles and Policies starting with ‘aviatrix’</li>
 </ol>
-<p>Note that if you deployed CoPilot, it must be deleted manually by logging into AWS/Azure Console.</p>
+<p>Note that if you deployed CoPilot, it must be deleted manually by logging into the AWS/Azure Console.</p>
 <h2>Support Model</h2>
 <p>This community-based and open-source tool is <strong>NOT</strong> supported by the Aviatrix Enterprise support team. For any questions or issues related to this tool, please use the Aviatrix Community platform.</p>
 <h3>Open Source</h3>

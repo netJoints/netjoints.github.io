@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="If you are building a new or re-architecting a User-VPN (aka SSL VPN or Client to Site VPN) based solution, then you should consider at least following design ingredients in your solution Built on OpenVPN® and is compatible with all OpenVPN® client software Provide certificate based SSL VPN user aut">
+  <meta name="description" content="If you are building a new or re-architecting a User-VPN (aka SSL VPN or Client to Site VPN) based solution, then you should consider at least the following design ingredients in your solution Built on OpenVPN® and compatible with all OpenVPN® client software Provide certificate-based SSL VPN user aut">
   <title>Design and Feature Requirement for a User-VPN Solution · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/design-and-feature-requirement-for-a-user-vpn-solution/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Design and Feature Requirement for a User-VPN Solution">
-  <meta property="og:description" content="If you are building a new or re-architecting a User-VPN (aka SSL VPN or Client to Site VPN) based solution, then you should consider at least following design ingredients in your solution Built on OpenVPN® and is compatible with all OpenVPN® client software Provide certificate based SSL VPN user aut">
+  <meta property="og:description" content="If you are building a new or re-architecting a User-VPN (aka SSL VPN or Client to Site VPN) based solution, then you should consider at least the following design ingredients in your solution Built on OpenVPN® and compatible with all OpenVPN® client software Provide certificate-based SSL VPN user aut">
   <meta property="og:url" content="https://netjoints.com/blog/design-and-feature-requirement-for-a-user-vpn-solution/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,19 +89,19 @@
       
 
       <div class="blog-content">
-        <p>If you are building a new or re-architecting a User-VPN (aka SSL VPN or Client to Site VPN) based solution, then you should consider at least following design ingredients in your solution</p>
+        <p>If you are building a new or re-architecting a User-VPN (aka SSL VPN or Client to Site VPN) based solution, then you should consider at least the following design ingredients in your solution:</p>
 <ul>
-<li><a href="https://docs.aviatrix.com/HowTos/uservpn.html">Built on OpenVPN® and is compatible with all OpenVPN® client software</a></li>
-<li>Provide certificate based SSL VPN user authentication</li>
+<li><a href="https://docs.aviatrix.com/HowTos/uservpn.html">Built on OpenVPN® and compatible with all OpenVPN® client software</a></li>
+<li>Provide certificate-based SSL VPN user authentication</li>
 <li>LDAP/AD Integration</li>
-<li>Support multi factor authentication (MFA) methods such as Google, DUO, Okta, SAML and LDAP</li>
-<li>You should also be able to combine various authentication and authorization components to add extra level of security for the interaction. For instance the solution first authenticate from a corporate LDAP entity and then consult with DUO for MFA</li>
+<li>Support multi-factor authentication (MFA) methods such as Google, DUO, Okta, SAML and LDAP</li>
+<li>You should also be able to combine various authentication and authorization components to add an extra level of security for the interaction. For instance, the solution first authenticates from a corporate LDAP entity and then consults with DUO for MFA</li>
 <li>Authenticate a VPN user directly from the VPN client to any IDP via SAML protocol. The SAML protocol and a client with SAML support must be the key requirement</li>
 <li><a href="https://docs.aviatrix.com/HowTos/External_PKI_for_OpenVPN_Certificates.html">Supports external PKI for OpenVPN Certificates</a></li>
-<li>The solution must provide a <a href="https://docs.aviatrix.com/HowTos/openvpn_features.html">Profile Based Access Control</a> so that beyond the authentication and autharization that was discussed above, one should also control the access right at the IP Address, CIDR or Subnet level (aka Profile Based Network Segmentation)</li>
+<li>The solution must provide a <a href="https://docs.aviatrix.com/HowTos/openvpn_features.html">Profile Based Access Control</a> so that beyond the authentication and authorization that was discussed above, one should also control the access right at the IP Address, CIDR or Subnet level (aka Profile Based Network Segmentation)</li>
 </ul>
-<p>The Aviatrix solution has all the above mentioned design ingredients. On top of that it has features such as Geo-Location based connectivity to the closest VPN GW (or Concentrator) with support for both TCP and UDP based load-balancing</p>
-<p>Look at this Clara customer case-study (Clara is part of SoFI now) for reference</p>
+<p>The Aviatrix solution has all the above-mentioned design ingredients. On top of that, it has features such as Geo-Location based connectivity to the closest VPN GW (or Concentrator) with support for both TCP and UDP based load-balancing</p>
+<p>Look at this Clara customer case study (Clara is part of SoFI now) for reference</p>
 <p><a href="https://www.aviatrix.com/customers/case-study-clara.php">https://www.aviatrix.com/customers/case-study-clara.php</a></p>
       </div>
 

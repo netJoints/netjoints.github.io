@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="I wanted to share some resources that detail the implementation and design aspects of Britive K8S support. Britive uses unified PyBritive CLI that serves end users, admins, and developers alike. You can access it here:  https://britive.github.io/python-cli This CLI offers numerous options and comman">
+  <meta name="description" content="I wanted to share some resources that detail the implementation and design aspects of Britive K8S support. Britive uses the unified PyBritive CLI that serves end users, admins, and developers alike. You can access it here:  https://britive.github.io/python-cli This CLI offers numerous options and comman">
   <title>Cloud PAM Kubernetes JIT RBAC Implementation · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/cloud-pam-kubernetes-jit-rbac-implementation/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Cloud PAM Kubernetes JIT RBAC Implementation">
-  <meta property="og:description" content="I wanted to share some resources that detail the implementation and design aspects of Britive K8S support. Britive uses unified PyBritive CLI that serves end users, admins, and developers alike. You can access it here:  https://britive.github.io/python-cli This CLI offers numerous options and comman">
+  <meta property="og:description" content="I wanted to share some resources that detail the implementation and design aspects of Britive K8S support. Britive uses the unified PyBritive CLI that serves end users, admins, and developers alike. You can access it here:  https://britive.github.io/python-cli This CLI offers numerous options and comman">
   <meta property="og:url" content="https://netjoints.com/blog/cloud-pam-kubernetes-jit-rbac-implementation/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,7 +90,7 @@
 
       <div class="blog-content">
         <p>I wanted to share some resources that detail the implementation and design aspects of Britive K8S support.</p>
-<p>Britive uses unified PyBritive CLI that serves end users, admins, and developers alike. You can access it here:</p>
+<p>Britive uses the unified PyBritive CLI that serves end users, admins, and developers alike. You can access it here:</p>
 <p><a href="https://britive.github.io/python-cli">https://britive.github.io/python-cli</a></p>
 <p>This CLI offers numerous options and commands, including but not limited to:</p>
 <p>– api: Exposes the Britive Python SDK methods to the CLI.<br />
@@ -108,22 +108,22 @@
 <p>***<code>pybritive cache kubeconfig***</code> command.</p>
 <p>Additionally, for an in-depth understanding of the engineering behind our K8S implementation, you can refer to Britive’s technical documentation:</p>
 <p><a href="https://docs.britive.com/docs/kubernetes-onboarding-guide">https://docs.britive.com/docs/kubernetes-onboarding-guide</a></p>
-<p>Britive approach is platform independent so any flavor of Kuberenest implementation can be achieved with Britive solution. Weather you use Tanzu, EKS, GKE, AKS, its all standard based approach by connecting to Kubernetes API server. No need for any proxy or side-car or any code required.</p>
+<p>Britive’s approach is platform independent, so any flavor of Kubernetes implementation can be achieved with the Britive solution. Whether you use Tanzu, EKS, GKE, or AKS, it’s all a standards-based approach by connecting to the Kubernetes API server. There is no need for any proxy or side-car, or any code.</p>
 <p><a href="https://docs.britive.com/docs/kubernetes-onboarding-guide">https://docs.britive.com/docs/kubernetes-onboarding-guide</a></p>
 <p><img alt="" src="/blog/images/cloud-pam-kubernetes-jit-rbac-implementation/image.png" /><img alt="" src="/blog/images/cloud-pam-kubernetes-jit-rbac-implementation/image-1.png" /><img alt="" src="/blog/images/cloud-pam-kubernetes-jit-rbac-implementation/image-2.png" /></p>
 <p><strong>Private Kubernetes Implementations and Unique/Corner Use-Cases</strong></p>
-<p>If the organization finds group-based management restrictive or requires more detailed control over roles and permissions, Kubernetes Access Broker recipes allows for dynamic and granular role management. It provides flexibility to create custom role bindings on demand, catering to unique access requirements that cannot be addressed by the native implementation. Kubernetes Access Broker is particularly useful for scenarios where granular, role-based access control (RBAC) is needed, or when existing group-based management does not meet specific requirements.</p>
+<p>If the organization finds group-based management restrictive or requires more detailed control over roles and permissions, Kubernetes Access Broker recipes allow for dynamic and granular role management. It provides flexibility to create custom role bindings on demand, catering to unique access requirements that cannot be addressed by the native implementation. Kubernetes Access Broker is particularly useful for scenarios where granular, role-based access control (RBAC) is needed, or when existing group-based management does not meet specific requirements.</p>
 <p><strong>Misc. References</strong></p>
-<p>Since we natively support any flavor of K8S, thats the reason you will not see each and every flavor listed on our website. Because it follows the same references architecture without any proporitery config or changes.</p>
-<p>Some other reference are good too</p>
+<p>Since we natively support any flavor of K8S, that’s the reason you will not see each and every flavor listed on our website. This is because it follows the same reference architecture without any proprietary config or changes.</p>
+<p>Some other references are good too</p>
 <p><a href="https://www.britive.com/resource/blog/rbac-jit-access-kubernetes">https://www.britive.com/resource/blog/rbac-jit-access-kubernetes</a><br />
 <a href="https://www.britive.com/resource/blog/automate-jit-access-to-gke-clusters">https://www.britive.com/resource/blog/automate-jit-access-to-gke-clusters</a><br />
 <a href="https://www.britive.com/resource/blog/automate-just-in-time-access-to-azure-aks-clusters">https://www.britive.com/resource/blog/automate-just-in-time-access-to-azure-aks-clusters</a><br />
 <a href="https://docs.britive.com/apidocs">https://docs.britive.com/apidocs</a></p>
 <h2>Summary</h2>
 <ul>
-<li>Use Britive native K8S connector integration when role-binding already exist. In this case, Britive will provide temp token for JIT access to Kubernetes cluster/namespace.</li>
-<li>Use Access Broker based integration option when role-biding does not exist or deeper/granular control is required.</li>
+<li>Use the Britive native K8S connector integration when role-bindings already exist. In this case, Britive will provide a temp token for JIT access to the Kubernetes cluster/namespace.</li>
+<li>Use the Access Broker-based integration option when role-binding does not exist or deeper/granular control is required.</li>
 </ul>
       </div>
 

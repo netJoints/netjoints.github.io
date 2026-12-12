@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="To get Britive to deliver audit logs to DataDog via a webhook, we must use the Custom Log Intake Endpoint on DataDog. Once configured, Britive will stream Audit logs to the DataDog webhook endpoint. Britive also allows filters to be created when forwarding such audit events, allowing customers to se">
+  <meta name="description" content="To get Britive to deliver audit logs to DataDog via a webhook, we must use the Custom Log Intake Endpoint on DataDog. Once configured, Britive will stream audit logs to the DataDog webhook endpoint. Britive also allows filters to be created when forwarding such audit events, allowing customers to se">
   <title>Britive Datadog (SIEM) Integration Steps · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/britive-datadog-siem-integration-steps/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Britive Datadog (SIEM) Integration Steps">
-  <meta property="og:description" content="To get Britive to deliver audit logs to DataDog via a webhook, we must use the Custom Log Intake Endpoint on DataDog. Once configured, Britive will stream Audit logs to the DataDog webhook endpoint. Britive also allows filters to be created when forwarding such audit events, allowing customers to se">
+  <meta property="og:description" content="To get Britive to deliver audit logs to DataDog via a webhook, we must use the Custom Log Intake Endpoint on DataDog. Once configured, Britive will stream audit logs to the DataDog webhook endpoint. Britive also allows filters to be created when forwarding such audit events, allowing customers to se">
   <meta property="og:url" content="https://netjoints.com/blog/britive-datadog-siem-integration-steps/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,12 +89,12 @@
       
 
       <div class="blog-content">
-        <p>To get Britive to deliver audit logs to DataDog via a webhook, we must use the Custom Log Intake Endpoint on DataDog. Once configured, Britive will stream Audit logs to the DataDog webhook endpoint. Britive also allows filters to be created when forwarding such audit events, allowing customers to send different events to different end-point if required.</p>
-<p>Once a DataDog intake endpoint is provisioned, an URL can be configured in Britive. An example CURL command to test this is below:</p>
+        <p>To get Britive to deliver audit logs to DataDog via a webhook, we must use the Custom Log Intake Endpoint on DataDog. Once configured, Britive will stream audit logs to the DataDog webhook endpoint. Britive also allows filters to be created when forwarding such audit events, allowing customers to send different events to different end-points if required.</p>
+<p>Once a DataDog intake endpoint is provisioned, a URL can be configured in Britive. An example CURL command to test this is below:</p>
 <pre><code>curl -X POST -H 'Content-Type: application/json' -d '{&quot;test&quot;:&quot;test&quot;}' https://http-intake.logs.us5.datadoghq.com/api/v2/logs?dd-api-key=&lt;apikey&gt;&amp;ddsource=demo&amp;service=britive
 </code></pre>
 <blockquote>
-<p>Note: You may need to change the <code>us5</code> part based on your DataDog deployment, as well as provide an API Key for your environment. The ddsource and service parameters are fully configurable. Enter whatever values apply in your environment. Once CURL is working you can take the URL and create a notification medium in Britive.</p>
+<p>Note: You may need to change the <code>us5</code> part based on your DataDog deployment, as well as provide an API Key for your environment. The ddsource and service parameters are fully configurable. Enter whatever values apply in your environment. Once CURL is working, you can take the URL and create a notification medium in Britive.</p>
 </blockquote>
       </div>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI governance and compliance mapping is becoming critical as organizations scale their AI deployments. Let me help you understand how to ingest AWS data natively without proxies. Once we understand the AWS, we can extend the same logic to other clouds, SaaS and hybrid AI apps. AWS Native Data Ingest">
+  <meta name="description" content="AI governance and compliance mapping is becoming critical as organizations scale their AI deployments. Let me help you understand how to ingest AWS data natively without proxies. Once we understand AWS, we can extend the same logic to other clouds, SaaS and hybrid AI apps. AWS Native Data Ingest">
   <title>AI Governance and Compliance · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/ai-governance-and-compliance/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="AI Governance and Compliance">
-  <meta property="og:description" content="AI governance and compliance mapping is becoming critical as organizations scale their AI deployments. Let me help you understand how to ingest AWS data natively without proxies. Once we understand the AWS, we can extend the same logic to other clouds, SaaS and hybrid AI apps. AWS Native Data Ingest">
+  <meta property="og:description" content="AI governance and compliance mapping is becoming critical as organizations scale their AI deployments. Let me help you understand how to ingest AWS data natively without proxies. Once we understand AWS, we can extend the same logic to other clouds, SaaS and hybrid AI apps. AWS Native Data Ingest">
   <meta property="og:url" content="https://netjoints.com/blog/ai-governance-and-compliance/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,12 +89,12 @@
       
 
       <div class="blog-content">
-        <p>AI governance and compliance mapping is becoming critical as organizations scale their AI deployments. Let me help you understand how to ingest AWS data natively without proxies. Once we understand the AWS, we can extend the same logic to other clouds, SaaS and hybrid AI apps.</p>
+        <p>AI governance and compliance mapping is becoming critical as organizations scale their AI deployments. Let me help you understand how to ingest AWS data natively without proxies. Once we understand AWS, we can extend the same logic to other clouds, SaaS and hybrid AI apps.</p>
 <h2>AWS Native Data Ingestion Approaches</h2>
-<p>AWS provide various <strong>AI/ML Service Logs</strong>. These logs are dispersed.</p>
+<p>AWS provides various <strong>AI/ML Service Logs</strong>. These logs are dispersed.</p>
 <ul>
 <li><strong>CloudTrail</strong> – Your primary source for API activity</li>
-<li>Captures all AWS API calls including SageMaker, Bedrock, Comprehend, Rekognition</li>
+<li>Captures all AWS API calls, including SageMaker, Bedrock, Comprehend, Rekognition</li>
 <li>Shows who created models, accessed data, deployed endpoints</li>
 <li>Can stream to S3, CloudWatch Logs, or EventBridge</li>
 <li>
@@ -104,7 +104,7 @@
 <p><strong>CloudWatch Logs</strong> – For runtime and inference logs</p>
 </li>
 <li>SageMaker endpoints log all inference requests/responses</li>
-<li>Bedrock logs prompt/response data (if logging enabled)</li>
+<li>Bedrock logs prompt/response data (if logging is enabled)</li>
 <li>Can export to S3 or stream via Kinesis Data Firehose</li>
 <li>
 <p>Set up log subscriptions with filters for specific events</p>
@@ -133,7 +133,7 @@
 <p><img alt="" src="/blog/images/ai-governance-and-compliance/Screenshot-2025-12-17-at-5.40.31-PM.png" /></p>
 <p><strong>For Bedrock specifically:</strong></p>
 <ul>
-<li>Enable model invocation logging in Bedrock console</li>
+<li>Enable model invocation logging in the Bedrock console</li>
 <li>Logs go to CloudWatch Logs or S3</li>
 <li>Captures prompts, responses, tokens, metadata</li>
 <li>Use CloudWatch Logs Insights for querying or stream to your system</li>

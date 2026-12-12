@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Problem Statement The AWS recommended and native solution to access S3 buckets (via Direct Connect (DX) from on-prem location) is to use Public VIF Accessing S3 bucket over DX Public VIF can pose serious security threats to enterprises AWS advertises the entire S3 Public subnet range (one or all the">
+  <meta name="description" content="Problem Statement The AWS recommended and native solution to access S3 buckets (via Direct Connect (DX) from an on-prem location) is to use a Public VIF Accessing an S3 bucket over DX Public VIF can pose serious security threats to enterprises AWS advertises the entire S3 Public subnet range (one or all the">
   <title>Secure S3 Bucket Access Over Direct Connect Private VIF · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/secure-s3-bucket-access-over-direct-connect-private-vif/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Secure S3 Bucket Access Over Direct Connect Private VIF">
-  <meta property="og:description" content="Problem Statement The AWS recommended and native solution to access S3 buckets (via Direct Connect (DX) from on-prem location) is to use Public VIF Accessing S3 bucket over DX Public VIF can pose serious security threats to enterprises AWS advertises the entire S3 Public subnet range (one or all the">
+  <meta property="og:description" content="Problem Statement The AWS recommended and native solution to access S3 buckets (via Direct Connect (DX) from an on-prem location) is to use a Public VIF Accessing an S3 bucket over DX Public VIF can pose serious security threats to enterprises AWS advertises the entire S3 Public subnet range (one or all the">
   <meta property="og:url" content="https://netjoints.com/blog/secure-s3-bucket-access-over-direct-connect-private-vif/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -91,53 +91,53 @@
       <div class="blog-content">
         <h2>Problem Statement</h2>
 <ul>
-<li>The AWS recommended and native solution to access S3 buckets (via Direct Connect (DX) from on-prem location) is to use Public VIF</li>
-<li>Accessing S3 bucket over DX Public VIF can pose serious security threats to enterprises</li>
-<li>AWS advertises the entire S3 Public subnet range (one or all the regions) to on-prem which implies that …</li>
+<li>The AWS recommended and native solution to access S3 buckets (via Direct Connect (DX) from an on-prem location) is to use a Public VIF</li>
+<li>Accessing an S3 bucket over DX Public VIF can pose serious security threats to enterprises</li>
+<li>AWS advertises the entire S3 Public subnet range (one or all the regions) to on-prem, which implies that …</li>
 <li>All on-prem users can upload to any S3 bucket, including to their personal S3 buckets on their own personal accounts, leading to confidential data leakage</li>
-<li>Potentially higher utilization of DX circuit (non-compliant data) that could choke the DX and may incur higher charges ($$$)</li>
+<li>Potentially higher utilization of the DX circuit (non-compliant data) that could choke the DX and may incur higher charges ($$$)</li>
 </ul>
 <h2>Solution</h2>
-<p>The solution proposed here not only works for the traffic coming from on-prem location but also allows secure connectivity to S3 traffic coming from other AWS VPCs or other public clouds as well (Multi-Cloud scenario)</p>
-<p>Following are the high level steps to implement this solution</p>
+<p>The solution proposed here not only works for the traffic coming from an on-prem location but also allows secure connectivity to S3 traffic coming from other AWS VPCs or other public clouds as well (Multi-Cloud scenario).</p>
+<p>The following are the high-level steps to implement this solution:</p>
 <ul>
 <li>Create a dedicated S3 VPC (as spoke)</li>
-<li>Create S3 end-point in the S3 VPC</li>
+<li>Create an S3 end-point in the S3 VPC</li>
 <li>Deploy Aviatrix Global Transit and attach the S3 VPC (as spoke) to it</li>
-<li>Deploy Aviatrix S3 Gateway in dedicated S3 VPC</li>
-<li>Enable private S3 feature in Aviatrix Controller</li>
-<li>The Controller automatically configures the AWS NLB and load balances multiple AVX S3 GW for high availability, redundancy and performance</li>
-<li>Apply the security policy to allow S3 access from specific CIDRS</li>
-<li>Controller enforce zero-trust S3 security policy</li>
+<li>Deploy the Aviatrix S3 Gateway in the dedicated S3 VPC</li>
+<li>Enable the private S3 feature in the Aviatrix Controller</li>
+<li>The Controller automatically configures the AWS NLB and load balances multiple AVX S3 GWs for high availability, redundancy and performance</li>
+<li>Apply the security policy to allow S3 access from specific CIDRs</li>
+<li>The Controller enforces a zero-trust S3 security policy</li>
 <li>The CIDRs specified in the policy are allowed to access S3 (rest are blocked by default)</li>
-<li>Create on-prem DNS private zone to point the S3 bucket FQDN to private IP</li>
+<li>Create an on-prem DNS private zone to point the S3 bucket FQDN to a private IP</li>
 </ul>
 <h2>Production Topology</h2>
-<p>Following is the enterprise topology to solve the this business challenge</p>
+<p>The following is the enterprise topology to solve this business challenge</p>
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-8-840x1024.png" /></p>
 <h3>Traffic Flow</h3>
 <ul>
-<li>Business requirement is that on-prem corporate resources, such as laptop/desktop, can access the S3 Bucket in AWS</li>
-<li>This access must be encrypted over DX link at line rate</li>
-<li>The encryption should allow maximum utilization of 10G DX cuircuit</li>
+<li>The business requirement is that on-prem corporate resources, such as laptop/desktop, can access the S3 Bucket in AWS</li>
+<li>This access must be encrypted over the DX link at line rate</li>
+<li>The encryption should allow maximum utilization of the 10G DX circuit</li>
 <li>There is an optional Aviatrix CloudN hardware appliance in the topology</li>
-<li>CloudN HPE (High Performance Encryption appliance) provide end-to-end and line-rate encryption of all the traffic crossing over the AWS DX link</li>
-<li>The traffic over DX link is not encrypted by default device that is why it is important to use CloudN appliance without compromising the throughput (Cloud Native IPSec encyrption is limited to 1.25 Gbps only)</li>
-<li>S3 bucket traffic goes from on-prem DX link to Aviatrix Transit GW (AVX-TR-GW)</li>
-<li>This is possible because the on-prem DNS server is configured to send S3 bucket traffic towards S3 VPC</li>
+<li>CloudN HPE (High Performance Encryption appliance) provides end-to-end and line-rate encryption of all the traffic crossing over the AWS DX link</li>
+<li>The traffic over the DX link is not encrypted by default; that is why it is important to use the CloudN appliance without compromising the throughput (Cloud Native IPSec encryption is limited to 1.25 Gbps only)</li>
+<li>S3 bucket traffic goes from the on-prem DX link to the Aviatrix Transit GW (AVX-TR-GW)</li>
+<li>This is possible because the on-prem DNS server is configured to send S3 bucket traffic towards the S3 VPC</li>
 <li>The S3 VPC (AVX-SPK-GW) is attached to AVX-TR-GW as a spoke</li>
 <li>S3 bucket traffic goes to AVX-S3-GW (AVX-SPK-GW)</li>
-<li>AVX-S3-GW inspect the traffic and if the policy allows it, then it forwards the traffic to S3 end-point configured inside the S3 VPC</li>
+<li>AVX-S3-GW inspects the traffic, and if the policy allows it, then it forwards the traffic to the S3 end-point configured inside the S3 VPC</li>
 </ul>
 <h2>Deployment Details</h2>
-<p>In this deployment</p>
+<p>In this deployment:</p>
 <ul>
 <li>Aviatrix Transit and Spoke gateways are already deployed in their respective VPCs</li>
 <li>Aviatrix Transit and Spoke peering is already configured</li>
 <li>On-Prem to direct connect connectivity is already established</li>
 </ul>
 <blockquote>
-<p>Tip: You can test this solution even if you do not have a DX circuit. What you can do is to deploy another Aviatrix Transit GW in another Cloud or region. This second Transit could be treated as on-prem location. Now peer both Aviatrix Transit gateways together to establish connectivity.</p>
+<p>Tip: You can test this solution even if you do not have a DX circuit. What you can do is to deploy another Aviatrix Transit GW in another Cloud or region. This second Transit could be treated as an on-prem location. Now peer both Aviatrix Transit gateways together to establish connectivity.</p>
 </blockquote>
 <h3>1 – Create AWS S3 Endpoint</h3>
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-7.png" /></p>
@@ -146,28 +146,28 @@
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-8.png" /></p>
 <p>AWS S3 Endpoint details</p>
 <h3>2- Deploy Aviatrix S3 Gateway</h3>
-<p>Deploy two Aviatrix generic or standard gateway from the “Gateway” left navigation tab in the S3-Spoke-VPC.</p>
+<p>Deploy two Aviatrix generic or standard gateways from the “Gateway” left navigation tab in the S3-Spoke-VPC.</p>
 <p><img alt="S3 Gateways" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-12-1024x393.png" /></p>
 <p>Aviatrix GWs designated for s3 traffic</p>
 <h3>3- Configure S3 Bucket Access Parameter</h3>
 <p>Under Security –&gt; Private S3 configure the S3 bucket access parameters.</p>
 <ul>
 <li>Select the gateway name first</li>
-<li>The select the source CIDR</li>
-<li>This creates access policy such that only CIDRs mentioned here are allowed to access certain S3 buckets</li>
-<li>Now specify the bucket name. In my case I am using “shahzad-public-s3.s3.amazonaws.com as my bucket name</li>
-<li>You can find this name by loggin into your AWS console</li>
+<li>Then select the source CIDR</li>
+<li>This creates an access policy such that only CIDRs mentioned here are allowed to access certain S3 buckets</li>
+<li>Now specify the bucket name. In my case, I am using “shahzad-public-s3.s3.amazonaws.com” as my bucket name</li>
+<li>You can find this name by logging into your AWS console</li>
 </ul>
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-3.png" /></p>
 <p>Aviatrix S3 private access parameters</p>
-<p>You have to repeat the same steps for second S3 gateway (this second gateway is optional and for high availability). You can specify more than two gateway as well, depending on your load requirement</p>
+<p>You have to repeat the same steps for the second S3 gateway (this second gateway is optional and for high availability). You can specify more than two gateways as well, depending on your load requirement.</p>
 <hr />
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-13-966x1024.png" /></p>
 <p>aws console to find out s3 bucket name</p>
 <pre><code>Tip: The S3 object URL is only visible after upload a file to S3 bucket
 </code></pre>
 <h3>4- AWS ELB Created</h3>
-<p>In the background, an AWS ELB –&gt; NLB is created and two S3 gateways are being load balanced. Following screens show the NLB configuration in AWS console done by Aviatrix Controller</p>
+<p>In the background, an AWS ELB –&gt; NLB is created and two S3 gateways are being load balanced. The following screens show the NLB configuration in the AWS console done by the Aviatrix Controller.</p>
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-15-1024x915.png" /></p>
 <p>NLB Created by aviatrix controller</p>
 <hr />
@@ -175,10 +175,10 @@
 <p>The listener is listening on https:443 for s3 bucket</p>
 <hr />
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-17-1024x716.png" /></p>
-<p>NLB is load balancing between two s3 gateway</p>
+<p>NLB is load balancing between two s3 gateways</p>
 <hr />
 <h3>Testing and Validation</h3>
-<p>Following screen is taken from the on-prem laptop. Notice that a ping to my S3 bucket is returning the private IP address of AWS NLB IP address. Which basically takes the request to one of the Aviatrix S3 gateways.</p>
+<p>The following screen is taken from the on-prem laptop. Notice that a ping to my S3 bucket is returning the private IP address of the AWS NLB, which basically takes the request to one of the Aviatrix S3 gateways.</p>
 <p><code>C:\&gt;ping shahzad-public-s3.s3.amazonaws.com  
 Pinging shahzad-public-s3.s3.amazonaws.com [10.11.144.163] with 32 bytes of data:  
 Request timed out.  
@@ -189,9 +189,9 @@ Request timed out.</code></p>
 
 The &quot;S3 Bucket FQDN Name Resolution IP: 10.11.144.163&quot; is actually the IP address of the private interface of AWS NLB. This is the IP address that should be resolved to in your on-prem DNS for S3 bucket FQDN (i.e shahzad-public-s3.s3.amazonaws.com&quot;)
 </code></pre>
-<p>Now type the S3 Bucket FQDN in the browser on your on-prem laptop/desktop/server</p>
+<p>Now type the S3 Bucket FQDN in the browser on your on-prem laptop/desktop/server.</p>
 <p><a href="https://shahzad-public-s3.s3.amazonaws.com/S3_Bucket_Over_Private_VIF.txt">https://shahzad-public-s3.s3.amazonaws.com/S3_Bucket_Over_Private_VIF.txt</a></p>
-<p>Following screen shows that we can successfully access the S3 public FQDN using the private VIF</p>
+<p>The following screen shows that we can successfully access the S3 public FQDN using the private VIF.</p>
 <hr />
 <p><img alt="" src="/blog/images/secure-s3-bucket-access-over-direct-connect-private-vif/image-20.png" /></p>
 <h3>S3 Bucket FQDN Access Visibility</h3>
@@ -204,14 +204,14 @@ The &quot;S3 Bucket FQDN Name Resolution IP: 10.11.144.163&quot; is actually the
 <h2>Design Notes</h2>
 <ul>
 <li>Aviatrix Controller will automatically deploy the AWS-NLB per region</li>
-<li>There is no limit to the number of Aviatrix-S3-GW you can deploy. These gateways are Active/Active and being load balanced by the AWS-NLB</li>
-<li>Even if you deploy one S3-GW, you will notice an AWS-NLB deployed. This is default behavior and cannot be changed. Because for production, our recommendation is to deploy at least two S3-GWs in two different AZs within the same region</li>
-<li>It is customer’s responsibility to pick the right size of S3-GW depending on the traffic needs</li>
-<li>Aviatrix Controller does not create or manage auto-scaling group</li>
-<li>Adding new gateway of different size is just a matter of one click in the Controller</li>
+<li>There is no limit to the number of Aviatrix-S3-GW you can deploy. These gateways are Active/Active and are being load balanced by the AWS-NLB</li>
+<li>Even if you deploy one S3-GW, you will notice an AWS-NLB deployed. This is the default behavior and cannot be changed, because for production, our recommendation is to deploy at least two S3-GWs in two different AZs within the same region</li>
+<li>It is the customer’s responsibility to pick the right size of S3-GW depending on the traffic needs</li>
+<li>Aviatrix Controller does not create or manage an auto-scaling group</li>
+<li>Adding a new gateway of a different size is just a matter of one click in the Controller</li>
 <li>Using the source CIDR security policy model, the rest of the access is zero-trust for S3 FQDN.</li>
-<li>Different on-prem teams could segment the traffic based on VLAN or Account they own in the AWS</li>
-<li>Aviatrix strongly recommends to use additional S3 security provided by AWS</li>
+<li>Different on-prem teams could segment the traffic based on VLAN or Account they own in AWS</li>
+<li>Aviatrix strongly recommends using additional S3 security provided by AWS</li>
 <li>Remember it is a shared security model</li>
 </ul>
       </div>

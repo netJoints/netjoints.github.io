@@ -92,7 +92,7 @@
         <h2>Scenario</h2>
 <p>ABC Healthcare (a fictitious company), a leading healthcare provider, operates solely within the AWS cloud environment. For their internet egress traffic, they rely on AWS NAT Gateway. While AWS NAT Gateway serves well for IP address translation, it’s not designed to be a robust security solution. This lack of dedicated security has raised concerns about data privacy and HIPAA compliance among ABC Healthcare’s management.</p>
 <h3>Expensive and Limited CSP Native NAT Gateway</h3>
-<p>The current AWS NAT Gateway doesn’t provide the necessary visibility and logging capabilities, and it’s also very expensive due to 2 cents per GB egress data processing charges. ABC Healthcare’s average monthly egress traffic is around 500 TB.</p>
+<p>The current AWS NAT Gateway doesn’t provide the necessary visibility and logging capabilities, and it’s also very expensive due to the 2 cents per GB egress data processing charges. ABC Healthcare’s average monthly egress traffic is around 500 TB.</p>
 <p>The native solution also lacks visibility, is cost-prohibitive, and doesn’t support zero trust architecture—putting sensitive patient data and the healthcare provider’s reputation at risk.</p>
 <h4>Data Charges Reference:</h4>
 <p><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/identify-and-optimize-public-ipv4-address-usage-on-aws">https://aws.amazon.com/blogs/networking-and-content-delivery/identify-and-optimize-public-ipv4-address-usage-on-aws</a></p>
@@ -103,8 +103,8 @@
 <h3>You are the Newly Hired Cloud Networking Architect</h3>
 <p>You, the newly appointed architect, have been tasked with securing this traffic using the Aviatrix Secure Egress solution. Your mission is to implement a solution that enhances visibility, provides detailed logging, and complies with regulatory mandates while being cost-effective and efficient.</p>
 <h2>LAB Objective</h2>
-<p>Your job to do a POC/POV in your lab and demonstrate how your company can leverage <strong>Aviatrix Cloud Perimeter Solution</strong> to solve this pain point. You need to deploy the Aviatrix Secure Egress solution using Aviatrix Spoke Gateway to protect internet-bound traffic more effectively than with the native AWS NAT Gateway.</p>
-<p>The Zero Trust policy should only allow following websites and block all other FQDNs.</p>
+<p>Your job is to do a POC/POV in your lab and demonstrate how your company can leverage <strong>Aviatrix Cloud Perimeter Solution</strong> to solve this pain point. You need to deploy the Aviatrix Secure Egress solution using Aviatrix Spoke Gateway to protect internet-bound traffic more effectively than with the native AWS NAT Gateway.</p>
+<p>The Zero Trust policy should only allow the following websites and block all other FQDNs.</p>
 <p>The lab intentionally does not provide all the steps to you to complete this lab. You should leverage <a href="https://docs.aviatrix.com">https://docs.aviatrix.com</a> if you are stuck.</p>
 <ul>
 <li>allowed-internet-http domains</li>
@@ -122,11 +122,11 @@
 <li>www.oracle.com</li>
 </ul>
 <h3>Listen to the following recording</h3>
-<p>Listen carefully there will be quiz questions based on this 4 min video too.</p>
+<p>Listen carefully; there will be quiz questions based on this 4-min video too.</p>
 <div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:1.5em 0"><iframe src="https://www.youtube-nocookie.com/embed/cNx51ZJhxek" title="YouTube video" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
 <h2>LAB Pre-Req</h2>
-<p>Before starting the lab, change the following timers to their lowest value</p>
+<p>Before starting the lab, change the following timers to their lowest values</p>
 <p><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-10-1024x621.png" /></p>
 <blockquote>
 <p><strong>DO NOT ATTEMPT TO CHANGE THE FREQUENCY IN PRE-PROD or PROD SETUP. THIS WOULD CAUSE SERIOUS ISSUES.</strong></p>
@@ -136,10 +136,10 @@
 <p>Do not change these frequencies in the production setup</p>
 <ul>
 <li>Aviatrix Spoke GW must be deployed in Region us-east-1 in the “egress-vpc”</li>
-<li>GW Instance Size should be t3a.small</li>
+<li>The GW instance size should be t3a.small</li>
 </ul>
 <h4>Successful Completion of LAB</h4>
-<p>After completing the lab, your screen more or less should look like the following. The IP addresses and UUIDs could be different.</p>
+<p>After completing the lab, your screen should look more or less like the following. The IP addresses and UUIDs could be different.</p>
 <p><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-17.png" />
 <img alt="" src="/blog/images/ace-security-secure-egress-lab/image-16.png" />
 <img alt="" src="/blog/images/ace-security-secure-egress-lab/image-13.png" /><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-14.png" /><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-15.png" /></p>
@@ -163,7 +163,7 @@
 <li>Region: us-east-1</li>
 </ul>
 <p><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-6.png" /></p>
-<p>Check the Egress setting. The Egress traffic is going using the native NAT GW.</p>
+<p>Check the Egress setting. The Egress traffic is going through the native NAT GW.</p>
 <p><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-7.png" /></p>
 <h4>Enable spoke GW to become the Egress GW</h4>
 <ol>
@@ -175,7 +175,7 @@
 <h3>Add Local Egress on VPC/VNets</h3>
 <p>Adding Egress Control on VPC/VNet changes the default route on VPC/VNet to point to the Spoke Gateway and enables SNAT. Egress Control also requires additional resources on the Spoke Gateway.VPC/VNets</p>
 <p><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-8.png" /></p>
-<p>Now the diagram should look the following</p>
+<p>Now the diagram should look like the following</p>
 <p><img alt="" src="/blog/images/ace-security-secure-egress-lab/image-9.png" /></p>
 <h2>Conclusion</h2>
 <p>By bringing Aviatrix Secure Egress into play, our healthcare provider shored up their defenses, dropped the high costs, and eliminated the visibility black hole courtesy of the AWS NAT Gateway. Sensitive patient data is safe, and the provider’s reputation will be secured.</p>

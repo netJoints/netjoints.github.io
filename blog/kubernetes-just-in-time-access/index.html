@@ -124,7 +124,7 @@
 </code></pre>
 <p>means that the <strong>current user does not have permission to list pods</strong> in the <code>default</code> namespace.</p>
 <h2>Automatic Britive Profile Checkout</h2>
-<p>Now switch the context using &ldquo;kubectl config use-context jit-adm&rdquo; command</p>
+<p>Now switch the context using the &ldquo;kubectl config use-context jit-adm&rdquo; command</p>
 <pre><code>$ kubectl config use-context jit-adm
 Switched to context &quot;jit-adm&quot;.
 $ kubectl get pods -n jit
@@ -133,7 +133,7 @@ NAME                              READY STATUS  RESTARTS AGE
 nginx-deployment-86dcfdf4c6-b8v4r 1/1   Running 0        341d 
 nginx-deployment-86dcfdf4c6-ftxck 1/1   Running 0        341d
 </code></pre>
-<p>Following command automatically checkout a Britive profile called &ldquo;<strong>EKS JIT Admin”</strong> and list the pods</p>
+<p>The following command automatically checks out a Britive profile called &ldquo;<strong>EKS JIT Admin”</strong> and lists the pods</p>
 <pre><code>$ kubectl get pods -n jit
 </code></pre>
 <h3>🔐 <strong>Behind the Scenes: Britive + Kubernetes + JIT Access</strong></h3>
@@ -142,7 +142,7 @@ nginx-deployment-86dcfdf4c6-ftxck 1/1   Running 0        341d
    * We are using <strong>OIDC (OpenID Connect)</strong> to authenticate via Britive.
    * kubeconfig is configured to use a <strong>Britive-issued identity token</strong>.</li>
 <li><strong>JIT (Just-In-Time) Access</strong>:
-   * When I run a <code>kubectl</code> get get pods -n jit command, my kubeconfig is set up to <strong>dynamically request a token</strong> from Britive.
+   * When I run a <code>kubectl</code> get pods -n jit command, my kubeconfig is set up to <strong>dynamically request a token</strong> from Britive.
    * This token is tied to a <strong>specific role or profile</strong>, like <code>EKS JIT Admin</code>.</li>
 <li><strong>Namespace Triggers Role Activation</strong>:
    * Accessing the <code>jit</code> namespace is  <strong>mapped to a specific Britive profile</strong> (e.g., “EKS JIT Admin”).

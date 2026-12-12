@@ -90,7 +90,7 @@
 
       <div class="blog-content">
         <h3></h3>
-<p>This pattern is more suited for small deployments, PoC or lab setup where the networking is kept very simple. The Aviatrix transit GW is deployed inside the host-project. The Aviatrix spokes are also deployed inside the host-project but the VPC network (or subnet) is shared with the service/tenant VPC. This same shared VPC network (subnet) is then used by the workload VMs as well. Using same subnet for Aviatrix spoke GW and workload VMs might not be desirable for some organizations.</p>
+<p>This pattern is more suited for small deployments, PoC or lab setup where the networking is kept very simple. The Aviatrix transit GW is deployed inside the host-project. The Aviatrix spokes are also deployed inside the host-project but the VPC network (or subnet) is shared with the service/tenant VPC. This same shared VPC network (subnet) is then used by the workload VMs as well. Using the same subnet for Aviatrix spoke GW and workload VMs might not be desirable for some organizations.</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-58.png" /></p>
 <pre><code>This article discusses the deployment aspects of first design pattern. 
 Second design pattern will be discussed in a different blog.
@@ -98,24 +98,24 @@ Second design pattern will be discussed in a different blog.
 <h3>Deployment Details</h3>
 <h4>Create VPC networks under Host Project</h4>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-1-1024x264.png" /></p>
-<p>Attach service project with Host Project under Shared VPC option</p>
+<p>Attach the service project to the Host Project under the Shared VPC option</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-2.png" /></p>
-<p>While attaching the project, you need to select the respective subnet as well. Following screen shows the subnets shared with the service project</p>
+<p>While attaching the project, you need to select the respective subnet as well. The following screen shows the subnets shared with the service project</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-3.png" /></p>
 <p>You can also list all the “Shared VPC networks” and their attached “Service Projects” as shown in the following screen</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-4.png" /></p>
 <h4>Deploy Aviatrix Transit Gateway</h4>
-<p>Now deploy Aviatrix transit gateway in the host project’s “transit vpc network”</p>
+<p>Now deploy the Aviatrix transit gateway in the host project’s “transit vpc network”</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-5.png" /></p>
-<p>Enable connected transit as shown in the following screen. This make all spoke vpc-networks to communicate with each other. By default it is disabled.</p>
+<p>Enable connected transit as shown in the following screen. This makes all spoke vpc-networks communicate with each other. By default, it is disabled.</p>
 <pre><code>Also assign BGP AS Number to newly deployed Aviatrix Gateway. This step is the best practice and not mandatory. This becomes critical for traffic engineering or if one wants to connect to on-prem router/firewall for eBGP.
 </code></pre>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-9.png" /></p>
 <h4>Deploy Aviatrix Spoke Gateways</h4>
-<p>Deploy Aviatrix spoke gateways in the prod and dev shared vpc network. These networks were created inside the central IT host project but were shared to prod and dev service projects. For instance “gcp-spk-gw-host-project-vpcnet-prod” will be deployed as Aviatrix gateway inside the host project. It will consume the compute resources from the central IT host project. This way central IT will have complete control over the transit and spoke gateways and their networking aspects. The service/tenant projects will be deploying their VMs inside their own compute and will be responsible for paying for it but will not have any control over the networking aspects.</p>
-<p>Following screen shot shows the spoke gateway deployment. Notice that the Account Name / Project name selected in the drop down menu is “netjoints-host-project”</p>
+<p>Deploy Aviatrix spoke gateways in the prod and dev shared vpc networks. These networks were created inside the central IT host project but were shared with the prod and dev service projects. For instance, “gcp-spk-gw-host-project-vpcnet-prod” will be deployed as an Aviatrix gateway inside the host project. It will consume the compute resources from the central IT host project. This way, central IT will have complete control over the transit and spoke gateways and their networking aspects. The service/tenant projects will be deploying their VMs inside their own compute and will be responsible for paying for it but will not have any control over the networking aspects.</p>
+<p>The following screenshot shows the spoke gateway deployment. Notice that the Account Name / Project name selected in the drop-down menu is “netjoints-host-project”</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-6.png" /></p>
-<p>Similarly the spoke gateway for dev service project was deployed. The following list shows the outcome of transit and spoke gateways</p>
+<p>Similarly, the spoke gateway for the dev service project was deployed. The following list shows the outcome of transit and spoke gateways</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/image-7.png" />
 <img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/spoke-gw-list-1.png" /></p>
 <h4>Attach Spoke Gateways to Transit Gateway</h4>
@@ -125,7 +125,7 @@ Second design pattern will be discussed in a different blog.
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/Screen-Shot-2020-09-15-at-9.55.48-AM.png" /></p>
 <h4>Testing and Verification</h4>
 <h3>CoPilot View</h3>
-<p>If you have Aviatrix CoPilot, then you can visualize the topology that was build on the run-time.</p>
+<p>If you have Aviatrix CoPilot, then you can visualize the topology that was built at run-time.</p>
 <p><img alt="" src="/blog/images/aviatrix-spoke-gw-and-workload-vms-in-the-same-gcp-shared-vpc-network/GCP_shared_AVTX_Design1.png" /></p>
 <h4>GCP View</h4>
 <p>GCP host project shows the Aviatrix transit and spoke gateways</p>

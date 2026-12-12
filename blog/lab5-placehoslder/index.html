@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Objective ACE Enterprise in GCP wants to connect to different partners to consume SaaS services. These partners could be present in physical DC or Branches; or in VPC/VNET in cloud such as GCP/AWS/Azure/etc. ACE cannot dictate or control the IPs/Subnets/CIDR those partners have configured and must s">
+  <meta name="description" content="Objective ACE Enterprise in GCP wants to connect to different partners to consume SaaS services. These partners could be present in physical DCs or branches, or in VPCs/VNETs in the cloud, such as GCP/AWS/Azure/etc. ACE cannot dictate or control the IPs/Subnets/CIDR those partners have configured and must s">
   <title>LAB5 – Bring Your Own IP/Subnet in GCP (Overlapping IP) · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/lab5-placehoslder/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="LAB5 – Bring Your Own IP/Subnet in GCP (Overlapping IP)">
-  <meta property="og:description" content="Objective ACE Enterprise in GCP wants to connect to different partners to consume SaaS services. These partners could be present in physical DC or Branches; or in VPC/VNET in cloud such as GCP/AWS/Azure/etc. ACE cannot dictate or control the IPs/Subnets/CIDR those partners have configured and must s">
+  <meta property="og:description" content="Objective ACE Enterprise in GCP wants to connect to different partners to consume SaaS services. These partners could be present in physical DCs or branches, or in VPCs/VNETs in the cloud, such as GCP/AWS/Azure/etc. ACE cannot dictate or control the IPs/Subnets/CIDR those partners have configured and must s">
   <meta property="og:url" content="https://netjoints.com/blog/lab5-placehoslder/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,10 +90,10 @@
 
       <div class="blog-content">
         <h2>Objective</h2>
-<p>ACE Enterprise in GCP wants to connect to different partners to consume SaaS services. These partners could be present in physical DC or Branches; or in VPC/VNET in cloud such as GCP/AWS/Azure/etc. ACE cannot dictate or control the IPs/Subnets/CIDR those partners have configured and must support “Bring Your own IP” which might overlap with what is already configured in GCP.</p>
-<p>In our topology GCP Spoke3 VPC subnet is overlapping with AWS Spoke2 VPC subnet (10.42.0.0). We need to make sure that VM in GCP Spoke3 VPC is able to communicate with EC2 in AWS Spoke2 VPC.</p>
+<p>ACE Enterprise in GCP wants to connect to different partners to consume SaaS services. These partners could be present in physical DCs or branches, or in VPCs/VNETs in the cloud, such as GCP/AWS/Azure/etc. ACE cannot dictate or control the IPs/Subnets/CIDR those partners have configured and must support “Bring Your own IP” which might overlap with what is already configured in GCP.</p>
+<p>In our topology, the GCP Spoke3 VPC subnet is overlapping with the AWS Spoke2 VPC subnet (10.42.0.0). We need to make sure that the VM in the GCP Spoke3 VPC is able to communicate with the EC2 instance in the AWS Spoke2 VPC.</p>
 <h3>Topology Modifications</h3>
-<p>In order for this lab to work, we are simulating AWS Spoke2 VPC as a remote site/branch</p>
+<p>In order for this lab to work, we are simulating the AWS Spoke2 VPC as a remote site/branch.</p>
 <ul>
 <li>Step#1: Detach the aws-spoke2 gateway from transit</li>
 <li>Step#2: Delete the aws-spoke2-gw</li>
@@ -107,22 +107,22 @@
 <p>Controller –&gt; Gateway –&gt; Add New (use the following screen)</p>
 <p><img alt="" src="/blog/images/lab5-placehoslder/image-13.png" /></p>
 <blockquote>
-<p>This getaway could be any router or firewall or vpn device in the on-prem or cloud location.</p>
+<p>This gateway could be any router or firewall or vpn device in the on-prem or cloud location.</p>
 </blockquote>
 <h2>Topology</h2>
 <ul>
-<li>Following diagram shows the topology after the modifications are done</li>
+<li>The following diagram shows the topology after the modifications are done</li>
 </ul>
 <p><img alt="" src="/blog/images/lab5-placehoslder/Screen-Shot-2021-01-02-at-3.45.50-PM.png" /></p>
 <ul>
 <li>In the topology notice that there is no path between gcp-spoke3-vpc and s2c-gw in aws-spoke2-vpc</li>
 <li>Also notice the local and remote virtual IPs allocated for the VPCs/Sites that are overlapping. This is needed so that these overlapping VPCs/Sites can communicate with each other using those virtual IPs</li>
-<li>This is possible using Aviatrix patented technology where as a an enterprise you do not need to worry about programming advanced NAT rather Aviatrix intent based “Mapped NAT” policy will automatically take care of all the background VPC/VNET route programming, Gateway Routing, Secure Tunnel Creation, Certificate Exchange, SNAT, DNAT, etc.</li>
+<li>This is possible using Aviatrix patented technology where, as an enterprise, you do not need to worry about programming advanced NAT; rather, the Aviatrix intent-based “Mapped NAT” policy will automatically take care of all the background VPC/VNET route programming, Gateway Routing, Secure Tunnel Creation, Certificate Exchange, SNAT, DNAT, etc.</li>
 </ul>
 <h2>Configuration</h2>
-<p>Bi-directional setup is neede for this to work. We will create two connections in coming configuration steps.</p>
+<p>A bi-directional setup is needed for this to work. We will create two connections in the coming configuration steps.</p>
 <h3>Connection From GCP to Partner Site (AWS) – Leg1</h3>
-<p>Controller –&gt; SITE2CLOUD –&gt; Add a new connection (with following details)</p>
+<p>Controller –&gt; SITE2CLOUD –&gt; Add a new connection (with the following details)</p>
 <p>VPC ID / VNet Name: vpc-gcp-spoke-3<br />
 Connection Type: Mapped<br />
 Connection Name: partner1-s2c-leg1<br />
@@ -137,7 +137,7 @@ Local Subnet (Virtual): 192.168.20.0/24</p>
 <p><img alt="" src="/blog/images/lab5-placehoslder/image-14.png" /><img alt="" src="/blog/images/lab5-placehoslder/image-15.png" /></p>
 <p>This will create the first leg of the connection from Cloud to Site. This will stay down until the other end is configured.</p>
 <h4>Download the Configuration</h4>
-<p>Aviatrix Controller provides a template that can be used to configure the remote router/firewall. Click on the Site-to-Cloud connection that you have just created. Click “EDIT” and then download the configuration for Aviatrix.</p>
+<p>The Aviatrix Controller provides a template that can be used to configure the remote router/firewall. Click on the Site-to-Cloud connection that you have just created. Click “EDIT” and then download the configuration for Aviatrix.</p>
 <p><img alt="" src="/blog/images/lab5-placehoslder/image-16.png" /></p>
 <pre><code>Downloaded file (vpc-vpc-gcp-spoke-3~-~cne-pod24-partner1-s2c-leg1.txt) contents just for reference purposes. We will import this file in next step.
 
@@ -182,8 +182,8 @@ Local Subnet (Virtual): 192.168.20.0/24</p>
 }
 </code></pre>
 <p>Close the dialogue box now.</p>
-<h3>Connection Partner Site (AWS) to GCP AWS – Leg2</h3>
-<p>Now we need to create a new connection and import the file we just downloaded</p>
+<h3>Connection From Partner Site (AWS) to GCP – Leg2</h3>
+<p>Now we need to create a new connection and import the file we just downloaded.</p>
 <p>Controller –&gt; SITE2CLOUD –&gt; Add a new connection –&gt; Select “aws-west-2-spoke-2” VPC –&gt; Import</p>
 <p>VPC ID / VNet Name: <strong>aws-west-2-spoke-2</strong><br />
 Connection Type: auto-populated (Mapped)<br />
@@ -199,12 +199,12 @@ Local Subnet (Real): auto-populated (10.42.0.0/24)<br />
 Local Subnet (Virtual): auto-populated (192.168.10.0/24)</p>
 <p><img alt="" src="/blog/images/lab5-placehoslder/image-17.png" />
 <img alt="" src="/blog/images/lab5-placehoslder/image-18.png" /></p>
-<p>Now it will take about a minute for both tunnels to come up</p>
+<p>Now it will take about a minute for both tunnels to come up.</p>
 <p><img alt="" src="/blog/images/lab5-placehoslder/image-19-1024x233.png" /></p>
-<p>This makes is look like following</p>
+<p>This makes it look like the following:</p>
 <p><img alt="" src="/blog/images/lab5-placehoslder/image-21.png" /></p>
 <h2>Verification</h2>
-<p>Now you can ping the overlapping subnet VM on the AWS side from GCP. Make sure to use the virtual subnet for AWS with the last octecet of the VM being same.</p>
+<p>Now you can ping the overlapping subnet VM on the AWS side from GCP. Make sure to use the virtual subnet for AWS with the last octet of the VM being the same.</p>
 <pre><code>ubuntu@vm-gcp-spoke-3:~$ ifconfig
 ens4 Link encap:Ethernet HWaddr 42:01:0a:2a:00:82
 inet addr:10.42.0.130 Bcast:10.42.0.130 Mask:255.255.255.255
@@ -228,9 +228,9 @@ PING 192.168.10.84 (192.168.10.84) 56(84) bytes of data.
 rtt min/avg/max/mdev = 83.554/83.784/84.203/0.391 ms
 ubuntu@vm-gcp-spoke-3:~$
 </code></pre>
-<p>This concludes the lab. Final topology looks like following</p>
+<p>This concludes the lab. The final topology looks like the following:</p>
 <p><img alt="" src="/blog/images/lab5-placehoslder/image-22.png" /></p>
-<p>Note: This lab is not depend on previous labs.</p>
+<p>Note: This lab does not depend on previous labs.</p>
       </div>
 
       

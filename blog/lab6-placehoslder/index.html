@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Business Objective An important security requirement for GCP VPCs is to effectively control remote user access in a policy based manner. The cloud and the COVID-19 pandemic makes most users “remote.” Not only for employees who are out of the office, the “remote” label can be applied to developers, c">
+  <meta name="description" content="Business Objective An important security requirement for GCP VPCs is to effectively control remote user access in a policy-based manner. The cloud and the COVID-19 pandemic make most users “remote.” Not only for employees who are out of the office, the “remote” label can be applied to developers, c">
   <title>LAB6 – GCP Remote User VPN / Client VPN · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/lab6-placehoslder/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="LAB6 – GCP Remote User VPN / Client VPN">
-  <meta property="og:description" content="Business Objective An important security requirement for GCP VPCs is to effectively control remote user access in a policy based manner. The cloud and the COVID-19 pandemic makes most users “remote.” Not only for employees who are out of the office, the “remote” label can be applied to developers, c">
+  <meta property="og:description" content="Business Objective An important security requirement for GCP VPCs is to effectively control remote user access in a policy-based manner. The cloud and the COVID-19 pandemic make most users “remote.” Not only for employees who are out of the office, the “remote” label can be applied to developers, c">
   <meta property="og:url" content="https://netjoints.com/blog/lab6-placehoslder/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,16 +90,16 @@
 
       <div class="blog-content">
         <h2>Business Objective</h2>
-<p>An important security requirement for GCP VPCs is to effectively control remote user access in a policy based manner. The cloud and the COVID-19 pandemic makes most users “remote.” Not only for employees who are out of the office, the “remote” label can be applied to developers, contractors, and partners whether they’re in the office or around the globe.</p>
+<p>An important security requirement for GCP VPCs is to effectively control remote user access in a policy-based manner. The cloud and the COVID-19 pandemic make most users “remote.” Not only for employees who are out of the office, the “remote” label can be applied to developers, contractors, and partners whether they’re in the office or around the globe.</p>
 <blockquote>
 <p>Note: User VPN, Client VPN or OpenVPN are interchangeable terms.</p>
 </blockquote>
 <h2>Remote User VPN / Client VPN Overview</h2>
-<p>While a bastion host using an SSH tunnel is an easy way to encrypt network traffic and provide direct access, most companies looking for more robust networking will want to invest in a SMAL based VPN solution. Because …</p>
+<p>While a bastion host using an SSH tunnel is an easy way to encrypt network traffic and provide direct access, most companies looking for more robust networking will want to invest in a SAML-based VPN solution. Because …</p>
 <ul>
-<li>Single instance VPN servers in each VPC results in tedious certificate management</li>
-<li>No centralized enforcement give rise to questions like “who can access what VPC?”</li>
-<li>With more than dozen users and more than a few VPCs, management and auditing of the user access can become a major challenge</li>
+<li>Single-instance VPN servers in each VPC result in tedious certificate management</li>
+<li>No centralized enforcement gives rise to questions like “who can access what VPC?”</li>
+<li>With more than a dozen users and more than a few VPCs, management and auditing of the user access can become a major challenge</li>
 </ul>
 <p>What’s needed is an easily managed, secure, cost-effective solution. Aviatrix provides a cloud-native and feature-rich client VPN solution.</p>
 <ul>
@@ -112,20 +112,20 @@
 <h2>LAB Topology and Objective</h2>
 <ul>
 <li>This LAB is not dependent on any previous labs.</li>
-<li>This LAB will build on the topology we have deployed already in the previous LABs. Following is what we have deployed already.</li>
+<li>This LAB will build on the topology we have deployed already in the previous LABs. The following is what we have deployed already.</li>
 <li>A GCP Spoke gateway (gcp-spoke-vpn) is already deployed in the gcp-spoke-vpn-vpc.</li>
-<li>This is needed to make sure remote users, employees, developers or partners have a clear demarcation point (called Cloud Access layer in MCNA architecture) before they access the enterprise or corporate resources/workloads/VMs/etc.</li>
+<li>This is needed to make sure remote users, employees, developers or partners have a clear demarcation point (called the Cloud Access layer in the MCNA architecture) before they access the enterprise or corporate resources/workloads/VMs/etc.</li>
 </ul>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-24.png" /></p>
 <h3>Objective</h3>
 <ul>
-<li>Students will use their laptops to connect to this lap topology using an Aviatrix SAML client VPN and will become part of this topology. This will allow them to access any resources using the private IP address</li>
+<li>Students will use their laptops to connect to this lab topology using an Aviatrix SAML client VPN and will become part of this topology. This will allow them to access any resources using the private IP address.</li>
 </ul>
 <h2>Deploy Smart SAML Remote User VPN Solution</h2>
 <h3>Deploy User VPN</h3>
 <p>Controller –&gt; Gateway –&gt; Create New (with the following information)</p>
 <blockquote>
-<p>While creating this gateway, you must select “VPN Access” checkbox. This will make this gateway as OPENVPN Gateway for Aviatrix User VPN Solution</p>
+<p>While creating this gateway, you must select the “VPN Access” checkbox. This will make this gateway an OPENVPN Gateway for the Aviatrix User VPN Solution</p>
 <p>Common Mistake</p>
 </blockquote>
 <hr />
@@ -135,24 +135,24 @@
 </code></pre>
 <p>Once the gateway is deployed, you can see the status and the GCP LB address that was created as part of the automation.</p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-26.png" /></p>
-<p>After the gateway deployment, the topology looks like following</p>
+<p>After the gateway deployment, the topology looks like the following</p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-42.png" /></p>
 <h4>GCP TCP LB Configuration (Reference Only)</h4>
-<p>Following screen shots show the TCP LB details in GCP that was created by Aviatrix automation. LB helps in scaling out the solution without any disruption to the user profile or certificates.</p>
+<p>The following screen shots show the TCP LB details in GCP that was created by Aviatrix automation. LB helps in scaling out the solution without any disruption to the user profile or certificates.</p>
 <blockquote>
-<p>Notice: Students do not have access to this details. It is shared here fro reference purposes only.</p>
+<p>Notice: Students do not have access to these details. They are shared here for reference purposes only.</p>
 </blockquote>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-27.png" />
 <img alt="" src="/blog/images/lab6-placehoslder/image-28.png" />
 <img alt="" src="/blog/images/lab6-placehoslder/image-29.png" />
 <img alt="" src="/blog/images/lab6-placehoslder/image-30.png" /></p>
-<h3>Profile Based Zero-Trust Access Control</h3>
+<h3>Profile-Based Zero-Trust Access Control</h3>
 <p>Each VPN user can be assigned to a profile that is defined by access privileges to network, host, protocol and ports. The access control is dynamically enforced when a VPN user connects to the public cloud via an Aviatrix VPN gateway.</p>
 <p>Create a new profile: Controller –&gt; OpenVPN –&gt; Profile</p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-36.png" /></p>
 <p>Create a policy to allow users access to only VMs in gcp-spoke-vpc1.</p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-37-1024x393.png" /></p>
-<p>Now add a remote uswr and assign profile to it. Make sure to provide correct email address here.</p>
+<p>Now add a remote user and assign the profile to it. Make sure to provide the correct email address here.</p>
 <h3>Add a New VPN User</h3>
 <p>Controller –&gt; OPENVPN –&gt; Add a New VPN User</p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-32.png" /></p>
@@ -165,11 +165,11 @@
 Windows: <a href="https://s3-us-west-2.amazonaws.com/aviatrix-download/AviatrixVPNClient/AVPNC_win_x64.exe">https://s3-us-west-2.amazonaws.com/aviatrix-download/AviatrixVPNClient/AVPNC_win_x64.exe</a><br />
 Linux: <a href="https://docs.aviatrix.com/Downloads/samlclient.html">Check the Download link here</a></p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-33.png" /><img alt="" src="/blog/images/lab6-placehoslder/image-34.png" /></p>
-<p>Now Open VPN client is connected to your network.</p>
+<p>Now the Open VPN client is connected to your network.</p>
 <h3>Testing and Verification</h3>
 <ul>
-<li>Ping VM in the gcp-spoke-vpc-2</li>
-<li>This should not ping because as per the zero-trust profile, the remote users are not allowed to access any resources expect in gcp-spoke-vpc-1</li>
+<li>Ping the VM in the gcp-spoke-vpc-2</li>
+<li>This should not ping because as per the zero-trust profile, the remote users are not allowed to access any resources except in gcp-spoke-vpc-1</li>
 <li>Ping the VM in the gcp-spoke-vpc-1</li>
 <li>Most likely it will not ping because the <strong>“gcp-spoke-vpn” VPC</strong> is not assigned to any MCNS Domain yet</li>
 </ul>
@@ -194,11 +194,11 @@ Vr HL TOS  Len   ID Flg  off TTL Pro  cks      Src      Dst
 3 packets transmitted, 0 packets received, 100.0% packet loss
 shahzadali@shahzad-ali ~ %
 </code></pre>
-<p>Now change MCNS setting and assign gcp-spoke-vpn to Green domain.</p>
+<p>Now change the MCNS setting and assign gcp-spoke-vpn to the Green domain.</p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-35.png" /></p>
-<p>Now the new topology will look like following</p>
+<p>Now the new topology will look like the following</p>
 <p><img alt="" src="/blog/images/lab6-placehoslder/image-43.png" /></p>
-<p>Now connectivity is established and ping will start working as you can see in the following output as well.</p>
+<p>Now connectivity is established, and the ping will start working as you can see in the following output as well.</p>
 <pre><code>Request timeout for icmp_seq 7
 92 bytes from gcp-spoke-vpn.c.cne-pod24.internal (10.20.19.2): Time to live exceeded
 Vr HL TOS  Len   ID Flg  off TTL Pro  cks      Src      Dst
@@ -222,7 +222,7 @@ shahzadali@shahzad-ali ~ %
 <h2>Conclusion</h2>
 <ul>
 <li>Aviatrix User VPN is a powerful solution</li>
-<li>MCNS provides additional security beyond the profile based user-vpn</li>
+<li>MCNS provides additional security beyond the profile-based user-vpn</li>
 </ul>
       </div>
 

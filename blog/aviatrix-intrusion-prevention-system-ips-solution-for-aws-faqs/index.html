@@ -91,7 +91,7 @@
       <div class="blog-content">
         <p>Aviatrix delivers advanced cloud networking, network security, and operational visibility required by enterprises with cloud-native simplicity and automation. More than 550 customers worldwide leverage Aviatrix and its proven multi-cloud network reference architecture to design, deploy and operate a repeatable network and security architecture that is consistent across any public cloud. Combined with the industry’s first and only multi-cloud networking certification (ACE), Aviatrix is empowering IT to lead and accelerate the transformation to the cloud.</p>
 <h2><strong>Quick Introduction</strong></h2>
-<p>Aviatrix providers a solution to protect public-facing applications and services with its IPS capabilities. Aviatrix IPS solution is also known as the “Public Subnet Filtering” solution.</p>
+<p>Aviatrix provides a solution to protect public-facing applications and services with its IPS capabilities. The Aviatrix IPS solution is also known as the “Public Subnet Filtering” solution.</p>
 <p>Please listen to this ~2 min long video as a refresher on this topic.</p>
 <p><a href="https://www.youtube.com/watch?v=qYUmT9MseMA">Aviatrix Intrusion Prevention System (IPS) Solution for AWS</a></p>
 <p>I also created a lab showcasing the configuration, routing and forwarding details for a real enterprise use-case.</p>
@@ -100,17 +100,17 @@
 <h3><strong>Where do I go to see the GuardDuty findings in Aviatrix Controller?</strong></h3>
 <p><strong>Controller –&gt; Security –&gt; AWS GuardDuty –&gt; Highlight the Region Name –&gt; Actions –&gt; Show Findings</strong></p>
 <p>In the screenshot above, you can see that GuardDuty is informing Aviatrix Controller about the malicious IP addresses.</p>
-<h3><strong>Q: What is the criteria for the Controller to block IP address on PSF-GW?</strong></h3>
+<h3><strong>Q: What are the criteria for the Controller to block an IP address on PSF-GW?</strong></h3>
 <p>It is based on the <a href="https://aws.amazon.com/blogs/security/new-third-party-test-compares-amazon-guardduty-to-network-intrusion-detection-systems/">AWS GuardDuty findings</a>.</p>
 <h3><strong>Q: Where can I see those IPs being blocked in Aviatrix Controller?</strong></h3>
-<p>Aviatrix has a L4 stateful firewall that is enabled on the PSF-GW when the IPS feature is enabled. This L4 stateful firewall blocks the malicious IP addresses. This feature does not depend on the EC2 “Security Group” which allows limited number of rules to be programmed.</p>
+<p>Aviatrix has an L4 stateful firewall that is enabled on the PSF-GW when the IPS feature is enabled. This L4 stateful firewall blocks the malicious IP addresses. This feature does not depend on the EC2 “Security Group” which allows a limited number of rules to be programmed.</p>
 <p>Controller –&gt; Security –&gt; Stateful Firewall –&gt; Select the PSF GW</p>
-<p>Now click Edit Policy to see IPs being blocked by Aviatrix as shown in the screen shot below</p>
-<h3><strong>Q: Can I see what sessions are established through the PSF-GW</strong></h3>
+<p>Now click Edit Policy to see IPs being blocked by Aviatrix as shown in the screen shot below.</p>
+<h3><strong>Q: Can I see what sessions are established through the PSF-GW?</strong></h3>
 <p>Controller –&gt; Security –&gt; Stateful Firewall –&gt; Session View</p>
 <p>Note that 10.19.0.43 is the IP address of the PSF-GW itself.</p>
-<h3><strong>Q: Some IP addresses are well-known and not malicious. Why AWS GuardDuty is marking them as malicious and how do I fix this?</strong></h3>
-<p>This is a well-known observation with AWS GuardDuty that rarely, it could mark some good IPs as malicious IPs. The fix is very simple. You can exclude those from the Aviatrix GuardDuty database. With this method, Aviatrix will not block those IPs.</p>
+<h3><strong>Q: Some IP addresses are well-known and not malicious. Why is AWS GuardDuty marking them as malicious and how do I fix this?</strong></h3>
+<p>This is a well-known observation with AWS GuardDuty that, rarely, it could mark some good IPs as malicious IPs. The fix is very simple. You can exclude those from the Aviatrix GuardDuty database. With this method, Aviatrix will not block those IPs.</p>
 <p>For example, we excluded 80.82.77.33 from the finding list.</p>
 <p>Now after the exclusion list was created, Aviatrix removed the block rule from its PSF-GW for this IP address. You can observe this change from the following screenshot as well.</p>
       </div>

@@ -91,15 +91,15 @@
       <div class="blog-content">
         <p>An Architect, CTO or any technical decision maker has a huge responsibility to approve and adopt the “right network architecture” that is aligned with the business requirement.</p>
 <p>We have seen enterprises who picked the wrong or compromised network architecture and then paid the price, way more than the initial cost to build and run the network, in the long run.</p>
-<p>Here we are sharing some nuggets for the technical decision makers</p>
+<p>Here we are sharing some nuggets for the technical decision makers:</p>
 <ul>
 <li>A bad architecture can cost you a lot in the long run. A lot more than what you have spent on building and running it</li>
-<li>Don’t make long term architecture decisions based on short-term problems</li>
-<li>Right architecture is more important than feature set</li>
+<li>Don’t make long-term architecture decisions based on short-term problems</li>
+<li>The right architecture is more important than the feature set</li>
 <li>Simple architecture is the best architecture</li>
 </ul>
-<p>Building an architecture and putting a design is one time deal, but you end up running that design for years to come. As an architect if you don’t make smart choices to build the correct architecture, your enterprise will be paying a lot more.</p>
-<p>Also think about support. You need a trusted and seasoned support partner working side by side, when problem arises.</p>
+<p>Building an architecture and putting a design is a one-time deal, but you end up running that design for years to come. As an architect, if you don’t make smart choices to build the correct architecture, your enterprise will be paying a lot more.</p>
+<p>Also think about support. You need a trusted and seasoned support partner working side by side when problems arise.</p>
 <h2>Real World Customer Example</h2>
 <p>Let me give you an example. Here is an architecture a customer wanted to go with.</p>
 <p><img alt="" src="/blog/images/right-network-architecture-is-more-important-than-saving-cost/image-33.png" /></p>
@@ -109,39 +109,39 @@
 <li>Build the Aviatrix transit peering across multiple AWS regions and clouds (GCP)</li>
 <li>Deploy AWS-TGW using Aviatrix Controller but just to attach the AWS-TGW with the AVX-Transit-GW</li>
 </ul>
-<p>Essentially all the red-lines in the topology above were to be controlled and managed by Aviatrix. <br />
-For VPC1, VPC2 and so on, this customer wanted to do it manually. Thinking that it was just one time job.</p>
-<p>In order to save few $$$, they wanted to make <strong><em>just one comprises</em></strong> in the architecture and I will explain how costly that one compromise could be in the long run</p>
+<p>Essentially, all the red lines in the topology above were to be controlled and managed by Aviatrix. <br />
+For VPC1, VPC2 and so on, this customer wanted to do it manually, thinking that it was just a one-time job.</p>
+<p>In order to save a few $$$, they wanted to make <strong><em>just one compromise</em></strong> in the architecture, and I will explain how costly that one compromise could be in the long run.</p>
 <blockquote>
-<p>Customer did not want to use Aviatrix’s AWS-TGW Orchestration/Control to attach the Spoke VPCs with AWS-TGW</p>
+<p>The customer did not want to use Aviatrix’s AWS-TGW Orchestration/Control to attach the Spoke VPCs with AWS-TGW</p>
 </blockquote>
 <h2>Ripple Effect of a Single Compromise</h2>
-<p>I will break it down into different section and the ripple effect a single compromise can make</p>
+<p>I will break it down into different sections and the ripple effect a single compromise can make</p>
 <ul>
 <li>Aviatrix Controller won’t be able to monitor and propagate existing and new routes</li>
 <li>Application VPC routes must be updated manually</li>
-<li>AWS-TGW route tables must be updates manually</li>
+<li>AWS-TGW route tables must be updated manually</li>
 <li>Transit VPC route table must be updated manually</li>
-<li>Customer will loose the Aviatrix Controller’s TGW Audit functionality</li>
-<li>Aviatrix has a feature called “TGW Audit” that monitors all the routing tables and updates in the Spoke, Transit and from On-Prem to make sure the intent matches with realized state (for example if someone by mistake add or remove a route manually from the VPCs or no overlapping IP issues etc.)</li>
-<li>This could be huge operational burden on the team</li>
-<li>Customer will not be providing proper alerts about the route updates and warnings about incorrect or duplicate routes</li>
+<li>The customer will lose the Aviatrix Controller’s TGW Audit functionality</li>
+<li>Aviatrix has a feature called “TGW Audit” that monitors all the routing tables and updates in the Spoke, Transit and from On-Prem to make sure the intent matches the realized state (for example, if someone by mistake adds or removes a route manually from the VPCs, or no overlapping IP issues, etc.)</li>
+<li>This could be a huge operational burden on the team</li>
+<li>The customer will not be provided proper alerts about the route updates and warnings about incorrect or duplicate routes</li>
 <li>No network correctness</li>
-<li>Customer will not be able to use new route approval feature (Aviatrix has this unique feature where any new route learned from on-prem requires admin approval before it can be propagated into the Cloud Network)</li>
-<li>Beside that there are other functionalities that Aviatrix is planning to build for AWS-TGW and Aviatrix-TGW that probably won’t work in such a network design</li>
+<li>The customer will not be able to use the new route approval feature (Aviatrix has this unique feature where any new route learned from on-prem requires admin approval before it can be propagated into the Cloud Network)</li>
+<li>Besides that, there are other functionalities that Aviatrix is planning to build for AWS-TGW and Aviatrix-TGW that probably won’t work in such a network design</li>
 <li>No way to do network segmentation for workloads in different VPCs</li>
 <li>No Security Domain functionality available</li>
 <li>Potential of AWS-TGW sprawl</li>
 <li>Multiple AWS-TGW might be needed for traffic separation</li>
 <li>Huge management overhead</li>
-<li>Some of the Aviatrix Flight-Path functionality might be broken in future</li>
-<li>In future if Aviatrix releases, capacity planning and monitoring tools, that might not work in this type of architecture</li>
-<li>Adding the Firewall in the architecture will not be possible. This could be a huge compliance and security risk a customer would be taking for security sensitive data</li>
-<li>For User-VPN use-case, customer must accommodate VPN subnets manually on TGW and Aviatrix Transit</li>
+<li>Some of the Aviatrix Flight-Path functionality might be broken in the future</li>
+<li>In the future, if Aviatrix releases capacity planning and monitoring tools, they might not work in this type of architecture</li>
+<li>Adding the Firewall in the architecture will not be possible. This could be a huge compliance and security risk a customer would be taking for security-sensitive data</li>
+<li>For the User-VPN use-case, the customer must accommodate VPN subnets manually on TGW and Aviatrix Transit</li>
 <li>Aviatrix support won’t be able to solve and troubleshoot end-to-end because the VPCs were not attached by Aviatrix Controller</li>
-<li>Customer is taking the risk of not having end-to-end Encryption</li>
+<li>The customer is taking the risk of not having end-to-end encryption</li>
 <li>AWS-TGW does not provide encryption for Spoke VPCs</li>
-<li>This could be moot point in this architecture, because customer decided to use AWS-TGW as attachment but it is important to call out for compliance, audit, GDPR and security reasons</li>
+<li>This could be a moot point in this architecture, because the customer decided to use AWS-TGW as attachment but it is important to call out for compliance, audit, GDPR and security reasons</li>
 </ul>
 <h3>Credits</h3>
 <p>Wanted to say thanks to the following people for providing input to this post  </p>

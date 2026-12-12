@@ -104,19 +104,19 @@
 </blockquote>
 <p><a href="https://cloud.google.com/architecture/best-practices-vpc-design#isolate-data">https://cloud.google.com/architecture/best-practices-vpc-design#isolate-data</a></p>
 <h3>Large Failure Domain</h3>
-<p>A Global VPC usually has workloads across the entire globe. This could be a huge security issue if one VM or workload is attached or compromised. It could position or attach other VPCs across the globe.</p>
-<h3>3rd Part Service Insertion Challenges with Global VPC</h3>
-<p>Since Global VPC has a global hidden VPC router, the traffic is routed by that hidden GPC VPC router automatically. It will be difficult or in some cases impossible to steer traffic to 3rd party appliances sitting in the same VPC. Appliances like F5 and Palo Alto must be deployed outside of the Global VPC so that traffic can be steered to them for Firewall service insertion for example.</p>
+<p>A Global VPC usually has workloads across the entire globe. This could be a huge security issue if one VM or workload is attacked or compromised. It could poison or attack other VPCs across the globe.</p>
+<h3>3rd Party Service Insertion Challenges with Global VPC</h3>
+<p>Since Global VPC has a global hidden VPC router, the traffic is routed by that hidden GCP VPC router automatically. It will be difficult or in some cases impossible to steer traffic to 3rd party appliances sitting in the same VPC. Appliances like F5 and Palo Alto must be deployed outside of the Global VPC so that traffic can be steered to them for Firewall service insertion, for example.</p>
 <h3>Data Residency and Compliance Risks</h3>
-<p>Different regions may have varying compliance and data residency requirements (European Union Mandates for data locality, GDPR, etc.). Ensuring adherence to these compliance standards can complicate the global VPC setup and operation</p>
-<h2>Aviatrix Eliminates Global VPC Realted Challenges</h2>
-<p>Aviatrix hub and spoke VPC default design do not use Global VPC. It improves the performance and latency of workloads. Reduces the large failure domain. Aviatrix FireNet feature, out of the box, deploys 3rd party Firewalls into the traffic flow with policy-based service insertion and dynamic traffic steering.</p>
-<p>Avaitrix hub and spoke VPC are by default encrypt all the traffic in transit. There is no option to even disable this. It allows peace of mind security knowing that the traffic is always encrypted.</p>
+<p>Different regions may have varying compliance and data residency requirements (European Union Mandates for data locality, GDPR, etc.). Ensuring adherence to these compliance standards can complicate the global VPC setup and operation.</p>
+<h2>Aviatrix Eliminates Global VPC Related Challenges</h2>
+<p>The Aviatrix hub and spoke VPC default design does not use Global VPC. It improves the performance and latency of workloads. It reduces the large failure domain. The Aviatrix FireNet feature, out of the box, deploys 3rd party Firewalls into the traffic flow with policy-based service insertion and dynamic traffic steering.</p>
+<p>Aviatrix hub and spoke VPCs by default encrypt all the traffic in transit. There is no option to even disable this. It allows peace-of-mind security, knowing that the traffic is always encrypted.</p>
 <h2>GCP VPC Network Peering Disadvantages</h2>
-<p>VPC networks are isolated tenant spaces within Google’s <a href="https://cloudplatform.googleblog.com/2017/11/Andromeda-2-1-reduces-GCPs-intra-zone-latency-by-40-percent.html">Andromeda</a> SDN. One can use the GCP VPC peering to connect VPCs for traffic routing. However, based on GCP documentation I discourage customers from using GCP VPC peering with or without Global VPC.</p>
-<p>The following screenshot is taken from GPC VPC design best practices.</p>
+<p>VPC networks are isolated tenant spaces within Google’s <a href="https://cloudplatform.googleblog.com/2017/11/Andromeda-2-1-reduces-GCPs-intra-zone-latency-by-40-percent.html">Andromeda</a> SDN. One can use the GCP VPC peering to connect VPCs for traffic routing. However, based on GCP documentation, I discourage customers from using GCP VPC peering with or without Global VPC.</p>
+<p>The following screenshot is taken from GCP VPC design best practices.</p>
 <p><img alt="" src="/blog/images/gcp-networking-limitations/image-19.png" /></p>
-<p><strong>GPC VPC Network Peering Disadvantages</strong></p>
+<p><strong>GCP VPC Network Peering Disadvantages</strong></p>
 <ul>
 <li>Non-transitive.</li>
 <li>Scaling numbers are bound to the <em>aggregate</em> group of peered VPC networks. This includes the number of VMs, routes, and internal forwarding rules.</li>
@@ -131,8 +131,8 @@
 <p><img alt="" src="/blog/images/gcp-networking-limitations/image-20-1024x405.png" /></p>
 <p>Reference: <a href="https://cloud.google.com/architecture/best-practices-vpc-design#choose-method">https://cloud.google.com/architecture/best-practices-vpc-design#choose-method</a></p>
 <h3>Google Cloud Interconnect Private Circuits 1.25 Gbps IPSec Throughput Limitation</h3>
-<p>The throughput is limited to 1.25 Gbps. This is industry industry-wide issue not limited to GCP. AWS, Azure, and OCI have similar limitations. Aviatrix has the patented technology to overcome this limitation. Aviatrix HPE DC Edge use-case provides near-line rate IPSec encrypted throughput in hybrid cloud, single cloud, and multicloud situations.</p>
-<p>The following diagram shows AWS and Azure but the beauty is that the design is applicable if you replace Azure or AWS with GCP.</p>
+<p>The throughput is limited to 1.25 Gbps. This is an industry-wide issue not limited to GCP. AWS, Azure, and OCI have similar limitations. Aviatrix has the patented technology to overcome this limitation. The Aviatrix HPE DC Edge use-case provides near-line rate IPSec encrypted throughput in hybrid cloud, single cloud, and multicloud situations.</p>
+<p>The following diagram shows AWS and Azure, but the beauty is that the design is applicable if you replace Azure or AWS with GCP.</p>
 <p><img alt="" src="/blog/images/gcp-networking-limitations/image-21-1024x845.png" /></p>
 <h2>GCP Networking Limitations Summary</h2>
 <p>Evaluate the need for multicloud connectivity and consistent architecture. Keep in mind that<br />
@@ -162,7 +162,7 @@ GCP Global VPC is a GCP-only feature.</p>
   number of routes received from on-prem.</p>
 </li>
 <li>
-<p>Understand that line rate IPSec encryption over GCP Cloud Interconnect could pose<br />
+<p>Understand that line-rate IPSec encryption over GCP Cloud Interconnect could pose<br />
   challenges as it would restrict that throughput to 1.25 Gbps.</p>
 </li>
 <li>
@@ -175,15 +175,15 @@ GCP Global VPC is a GCP-only feature.</p>
 </li>
 <li>
 <p>Review the network telemetry, VPC flow logs, firewall rules log, and cloud NAT charges for<br />
-  processing and storing the data</p>
+  processing and storing the data.</p>
 </li>
 </ul>
-<p>Review the following resources for the latest GCP Global VCP design considerations.</p>
+<p>Review the following resources for the latest GCP Global VPC design considerations.</p>
 <p>https://cloud.google.com/architecture/best-practices-vpc-design#shared-common-vpc<br />
 https://cloud.google.com/vpc/docs/overview<br />
 https://cloud.google.com/vpc/docs/overview<br />
 https://cloud.google.com/vpc/pricing</p>
-<p>A simple Google Gemini search also suggest important points to consider</p>
+<p>A simple Google Gemini search also suggests important points to consider</p>
 <p><img alt="" src="/blog/images/gcp-networking-limitations/image-22.png" /></p>
       </div>
 

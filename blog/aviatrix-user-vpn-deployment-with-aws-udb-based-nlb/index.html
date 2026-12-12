@@ -97,31 +97,31 @@
 <li>Aviatrix supports both TCP and UDP for User-VPN</li>
 <li>By default the Aviatrix User-VPN GW (AGW) is deployed with UDP</li>
 <li>AGW listens at UDP:1194 for incoming connection requests</li>
-<li>Aviatrix also integrates with cloud-native LB otions to support load balancing AGWs for both UDP and TCP protocols</li>
-<li><a href="https://docs.aviatrix.com/HowTos/gateway.html#vpn-access">Aviatrix provides workflow for cloud native TCP based NLB (Network Load Balancer)</a></li>
+<li>Aviatrix also integrates with cloud-native LB options to support load balancing AGWs for both UDP and TCP protocols</li>
+<li><a href="https://docs.aviatrix.com/HowTos/gateway.html#vpn-access">Aviatrix provides a workflow for cloud-native TCP-based NLB (Network Load Balancer)</a></li>
 <li>AGW listens at TCP:943 for incoming connection requests</li>
-<li><a href="https://docs.aviatrix.com/HowTos/DNSVPN.html">Aviatrix provides workflow for cloud native UDP based LB using the DNS</a></li>
+<li><a href="https://docs.aviatrix.com/HowTos/DNSVPN.html">Aviatrix provides a workflow for cloud-native UDP-based LB using DNS</a></li>
 <li>AGW listens at UDP:1194 for incoming connection requests</li>
 </ul>
-<h3>AWS LBN Supports UDP</h3>
-<p><a href="https://aws.amazon.com/blogs/aws/new-udp-load-balancing-for-network-load-balancer/">AWS recently started supporting UDP protocol for its NLB (Network Load Balancer)</a>. Customers are looking to add support for UDP based NLB now. While this support will shortly be available in the product, there is a workaround to deploy such a topology.</p>
-<p>Note: Aviatrix User-VPN GW uses TCP:443 for incoming heath-check probes</p>
+<h3>AWS NLB Supports UDP</h3>
+<p><a href="https://aws.amazon.com/blogs/aws/new-udp-load-balancing-for-network-load-balancer/">AWS recently started supporting UDP protocol for its NLB (Network Load Balancer)</a>. Customers are looking to add support for UDP-based NLB now. While this support will shortly be available in the product, there is a workaround to deploy such a topology.</p>
+<p>Note: Aviatrix User-VPN GW uses TCP:443 for incoming health-check probes.</p>
 <h2>Deployment Overview</h2>
 <ul>
-<li>Create an Aviatrix GW (AGW) with VPN Access option but without enabling cloud-native ELB integration</li>
-<li>This will create the AGW and by default it listens on UDP 1194 port</li>
-<li>Manually create AWS NLB in the AWS console with the UDP option and port 1194</li>
+<li>Create an Aviatrix GW (AGW) with the VPN Access option but without enabling cloud-native ELB integration</li>
+<li>This will create the AGW and by default it listens on UDP port 1194</li>
+<li>Manually create an AWS NLB in the AWS console with the UDP option and port 1194</li>
 <li>Manually create the target group with user-VPN AGW(s) in it</li>
 <li>Make sure to override the health-check port and use TCP 443 for it</li>
 </ul>
 <h2>Deployment Details</h2>
-<p>Following screen shots shows a working deployment</p>
+<p>The following screenshots show a working deployment.</p>
 <h3>Topology</h3>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-32.png" /></p>
 <h3>Deploy Aviatrix User-VPN GW</h3>
-<p>Deploy an Aviatrix User-VPN GW with “VPN Access” checked and without enabling ELB using Aviatrix Controller.</p>
+<p>Deploy an Aviatrix User-VPN GW with “VPN Access” checked and without enabling ELB using the Aviatrix Controller.</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-16.png" /></p>
-<p>Gateway config shows following in the Aviatrix diagnostics section. Notice the port 1194 here.</p>
+<p>The gateway config shows the following in the Aviatrix diagnostics section. Notice the port 1194 here.</p>
 <pre><code>&quot;VPN Service&quot;: {
 &quot;port&quot;: {
 &quot;1194&quot;: [
@@ -130,26 +130,26 @@
 ]
 },
 </code></pre>
-<p>Create a new user and assign this user to the Aviatrix User-VPN GW</p>
+<p>Create a new user and assign this user to the Aviatrix User-VPN GW.</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-17.png" /></p>
 <h4>Create NLB in AWS Console</h4>
-<p>Create a UDP based NLB using the AWS console. Once the NLB is created, you will notice following config in the AWS console. Notice the DNS name for this NLB. This is the name we will use later in the config.</p>
+<p>Create a UDP-based NLB using the AWS console. Once the NLB is created, you will notice the following config in the AWS console. Notice the DNS name for this NLB. This is the name we will use later in the config.</p>
 <pre><code>Name: shahzad-udp-nlb
 arn:aws:elasticloadbalancing:ap-southeast-1:481151252831:loadbalancer/net/shahzad-udp-nlb/a2e01e8690702d00
 DNS name: shahzad-udp-nlb-a2e01e8690702d00.elb.ap-southeast-1.amazonaws.com
 (A Record)
 </code></pre>
 <h4>AWS Network Load Balancer</h4>
-<p>Following screen also shows the name of the NLB and the DNS name associated with it.</p>
+<p>The following screen also shows the name of the NLB and the DNS name associated with it.</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-18.png" /></p>
-<h4>NLB Listner</h4>
-<p>By default the AWS UDP based NLB listen at UDP port 1194 which is the port Aviatrix GW also listen at. You can observe it in the following screen</p>
+<h4>NLB Listener</h4>
+<p>By default, the AWS UDP-based NLB listens at UDP port 1194, which is the port the Aviatrix GW also listens at. You can observe it in the following screen.</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-19.png" /></p>
 <h4>NLB Listener Details</h4>
-<p>Now we nee to create target group that will point to the Aviatrix User-VPN GW.</p>
+<p>Now we need to create a target group that will point to the Aviatrix User-VPN GW.</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-20.png" /></p>
 <h4>Health Check Configuration for Aviatrix GW</h4>
-<p>Make sure to modify the health-check port to 443 (by default it will be configured with 1194)</p>
+<p>Make sure to modify the health-check port to 443 (by default it will be configured with 1194).</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-21.png" /></p>
 <h2>Modify User-VPN Certificate File</h2>
 <p>Download the User-VPN certificate file and replace the IP address with the DNS name of the AWS NLB.</p>
@@ -178,7 +178,7 @@ dev tun
 <h4>Connect VPN User</h4>
 <p>Now we connect using this profile. I am using OpenVPN connect client version 2.7.1.100.</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-22.png" /></p>
-<p>User will be connected and will show in the Aviatrix Controller UI as well</p>
+<p>The user will be connected and will show in the Aviatrix Controller UI as well.</p>
 <p><img alt="" src="/blog/images/aviatrix-user-vpn-deployment-with-aws-udb-based-nlb/image-23.png" /></p>
 <h4>Credits</h4>
 <p>Thank you Liming Xiang and Felipe Vasconcellos for reviewing and making adjustments to this post.</p>

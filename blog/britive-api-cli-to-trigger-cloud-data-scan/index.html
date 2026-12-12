@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="At a high level, there are two way to Scan in Britive 1- On-Demand Scan2- Scheduled Scan Customers typically have Scheduled Scan enabled. Also, customers typically initiate a on-demand scan in their pipeline, after the application configuration is complete but before creating roles or assignments th">
+  <meta name="description" content="At a high level, there are two ways to scan in Britive 1- On-Demand Scan2- Scheduled Scan Customers typically have Scheduled Scan enabled. Also, customers typically initiate an on-demand scan in their pipeline, after the application configuration is complete but before creating roles or assignments th">
   <title>Britive API / CLI to Trigger Cloud Data Scan · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/britive-api-cli-to-trigger-cloud-data-scan/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Britive API / CLI to Trigger Cloud Data Scan">
-  <meta property="og:description" content="At a high level, there are two way to Scan in Britive 1- On-Demand Scan2- Scheduled Scan Customers typically have Scheduled Scan enabled. Also, customers typically initiate a on-demand scan in their pipeline, after the application configuration is complete but before creating roles or assignments th">
+  <meta property="og:description" content="At a high level, there are two ways to scan in Britive 1- On-Demand Scan2- Scheduled Scan Customers typically have Scheduled Scan enabled. Also, customers typically initiate an on-demand scan in their pipeline, after the application configuration is complete but before creating roles or assignments th">
   <meta property="og:url" content="https://netjoints.com/blog/britive-api-cli-to-trigger-cloud-data-scan/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,14 +89,14 @@
       
 
       <div class="blog-content">
-        <p>At a high level, there are two way to Scan in Britive</p>
+        <p>At a high level, there are two ways to scan in Britive</p>
 <p>1- On-Demand Scan<br />
 2- Scheduled Scan</p>
 <p>Customers typically have Scheduled Scan enabled.</p>
-<p>Also, customers typically initiate a on-demand scan in their pipeline, after the application configuration is complete but before creating roles or assignments that depend on users, groups, or entitlements discovered by that scan.</p>
-<p>For example, after you add a new permission in Azure or add new user in GCP Workspace or after you create a new account or add account to a Group in Azure EntraID.</p>
+<p>Also, customers typically initiate an on-demand scan in their pipeline, after the application configuration is complete but before creating roles or assignments that depend on users, groups, or entitlements discovered by that scan.</p>
+<p>For example, after you add a new permission in Azure or add a new user in GCP Workspace or after you create a new account or add an account to a group in Azure EntraID.</p>
 <h2>Scan Trigger Steps using CLI</h2>
-<p>First run the pybritive command to get the list of Applications onboarded in Britive.</p>
+<p>First, run the pybritive command to get the list of Applications onboarded in Britive.</p>
 <pre><code># pybritive api applications.list -f json
 [
   {
@@ -123,13 +123,13 @@
     &quot;iconUrl&quot;: &quot;/images/app_logos/britive.png&quot;
 },
 </code></pre>
-<p>This will give you the AppContainerId. You take that Id 1okgqzylbrbb6a1t4pt2 and then run following to start the scan</p>
+<p>This will give you the AppContainerId. You take that Id 1okgqzylbrbb6a1t4pt2 and then run the following to start the scan</p>
 <pre><code># pybritive api applications.scan --application-id 1okgqzylbrbb6a1t4pt2
 </code></pre>
-<p>Following is what you would see in the Britive UI</p>
+<p>The following is what you would see in the Britive UI</p>
 <p><img alt="" src="/blog/images/britive-api-cli-to-trigger-cloud-data-scan/image-scaled.png" /></p>
 <h2>Summary</h2>
-<p>This is powerful and as you can see using the API/CLI programatic approach it gives you lot of flexibility.</p>
+<p>This is powerful and, as you can see, using the API/CLI programmatic approach gives you a lot of flexibility.</p>
 <p><a href="https://docs.britive.com/docs/manage-scans">https://docs.britive.com/docs/manage-scans</a></p>
       </div>
 

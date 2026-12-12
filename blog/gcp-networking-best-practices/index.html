@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Delete Default VPC and Subnets You should delete the deafult VPC and Subnets created by GCP automatically. Once you have the defult subnet and VPC deleted, following is how it looks like. In the screen shot below notice that all the default subnets are gone and you can only see the ones I created ma">
+  <meta name="description" content="Delete Default VPC and Subnets You should delete the default VPC and Subnets created by GCP automatically. Once you have the default subnet and VPC deleted, the following is how it looks. In the screenshot below, notice that all the default subnets are gone and you can only see the ones I created ma">
   <title>GCP Networking Best Practices · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-networking-best-practices/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GCP Networking Best Practices">
-  <meta property="og:description" content="Delete Default VPC and Subnets You should delete the deafult VPC and Subnets created by GCP automatically. Once you have the defult subnet and VPC deleted, following is how it looks like. In the screen shot below notice that all the default subnets are gone and you can only see the ones I created ma">
+  <meta property="og:description" content="Delete Default VPC and Subnets You should delete the default VPC and Subnets created by GCP automatically. Once you have the default subnet and VPC deleted, the following is how it looks. In the screenshot below, notice that all the default subnets are gone and you can only see the ones I created ma">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-networking-best-practices/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,14 +90,14 @@
 
       <div class="blog-content">
         <h2>Delete Default VPC and Subnets</h2>
-<p>You should delete the deafult VPC and Subnets created by GCP automatically. Once you have the defult subnet and VPC deleted, following is how it looks like. In the screen shot below notice that all the default subnets are gone and you can only see the ones I created manually with “Mode = Custom”</p>
+<p>You should delete the default VPC and Subnets created by GCP automatically. Once you have the default subnet and VPC deleted, the following is how it looks. In the screenshot below, notice that all the default subnets are gone and you can only see the ones I created manually with “Mode = Custom”</p>
 <p><img alt="" src="/blog/images/gcp-networking-best-practices/image-22-1024x386.png" /></p>
-<p>The reason to delete the default is that most likely they could overlap either with on-prem deployment or other Clouds (such as AWS/Azure). As an architect you should maintain your own good IP address assignment hygiene.</p>
-<p>For example if you look at my Multi-Cloud Networking IP scheme you will notice there is a theme there. Pretty much same as we used to do in On-prem networking world. This help us troubleshoot and manage easily.</p>
+<p>The reason to delete the defaults is that most likely they could overlap either with on-prem deployment or other Clouds (such as AWS/Azure). As an architect, you should maintain your own good IP address assignment hygiene.</p>
+<p>For example, if you look at my Multi-Cloud Networking IP scheme you will notice there is a theme there. Pretty much the same as we used to do in the On-prem networking world. This helps us troubleshoot and manage easily.</p>
 <p><img alt="" src="/blog/images/gcp-networking-best-practices/image-21-1024x436.png" /></p>
 <p>The lab I have built is at a very small scale. You might want to adjust these ranges based on your future growth plans and strategy.</p>
 <h2>Private Google Access</h2>
-<p>When you create a VPC, you should enable your subnets to access Google Services using the Private IP addressing as well. To access services like storage bucket or big-query services.</p>
+<p>When you create a VPC, you should enable your subnets to access Google Services using the Private IP addressing as well, to access services like storage bucket or big-query services.</p>
 <p><img alt="" src="/blog/images/gcp-networking-best-practices/Screen-Shot-2020-02-18-at-11.32.37-AM.png" /></p>
       </div>
 

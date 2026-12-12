@@ -90,8 +90,8 @@
 
       <div class="blog-content">
         <h2>Blackbox NaaS vs. Aviatrix Enterprise NaaS (Shahzad)</h2>
-<p>Some vendors provide a NaaS service that forces enterprise business-critical traffic and data to be transported to their servers, devices, or instances first. Such a foreign NaaS could pose serious security, governance, and audit challenges for enterprises. Due it its limited visibility and control, this type of NaaS could be termed Blackbox NaaS.</p>
-<p>The following table will help readers understand the difference between Aviatrix enterprise NaaS vs. Blackbox NaaS offering.</p>
+<p>Some vendors provide a NaaS service that forces enterprise business-critical traffic and data to be transported to their servers, devices, or instances first. Such a foreign NaaS could pose serious security, governance, and audit challenges for enterprises. Due to its limited visibility and control, this type of NaaS could be termed Blackbox NaaS.</p>
+<p>The following table will help readers understand the difference between Aviatrix enterprise NaaS and Blackbox NaaS offerings.</p>
 <table>
 <thead>
 <tr>
@@ -133,13 +133,13 @@
 </tr>
 <tr>
 <td><strong>Security</strong></td>
-<td>Controller and governed by enterprise</td>
+<td>Controlled and governed by enterprise</td>
 <td>Depends upon the 3rd party vendor</td>
 </tr>
 <tr>
 <td><strong>Competitive Edge</strong></td>
-<td>Unlimited catering enterprise requirement</td>
-<td>On-size-fit-all model for tenants</td>
+<td>Unlimited catering to enterprise requirements</td>
+<td>One-size-fits-all model for tenants</td>
 </tr>
 <tr>
 <td><strong>Traffic Patterns</strong></td>
@@ -149,19 +149,19 @@
 <tr>
 <td><strong>Cost Control</strong></td>
 <td>Various design options for traffic engineering and cost control</td>
-<td>Rigid design dictated by the vendor causes no room for cost-controlled design</td>
+<td>Rigid design dictated by the vendor leaves no room for cost-controlled design</td>
 </tr>
 <tr>
 <td><strong>Flexible Design options</strong></td>
 <td>Various design options based on enterprise applications and business needs</td>
-<td>No design flexibility. Take it or leave it to approach</td>
+<td>No design flexibility. Take-it-or-leave-it approach</td>
 </tr>
 </tbody>
 </table>
 <p>With the rise of the public cloud, SaaS (Software as a Service) became a popular approach for software to be consumed by organizations over the public Internet. Some examples are Microsoft Teams, Google Meet, Gmail, and Microsoft Outlook applications delivered over the public internet and managed by the respective vendors.</p>
 <h1>Use-Cases / Business Critical Application (Shahzad)</h1>
 <p><IMO let’s remove this section since we will be covering all this in the private NaaS design section></p>
-<p>Use cases from a Business-critical application point of view.</p>
+<p>Use cases from a business-critical application point of view.</p>
 <ul>
 <li>Latency factors</li>
 <li>High Throughput</li>
@@ -176,19 +176,19 @@
 <p>Enterprises building NaaS should consider the following best practice design that not only provides the enterprise network backbone and connects applications VPC/VNET/Private-Endpoints/etc. but also extends the cloud operating model to on-prem branches/sites and data centers.</p>
 <p>This best practice design should also enhance the design we discussed in the previous section. This previous design should gradually evolve to the design discussed in this scenario to take the full benefit of cost, visibility, performance, and control.</p>
 <h1>Enterprise NaaS using Aviatrix MCNS (Multicloud Network Software) Platform</h1>
-<p>Gartner defines the MCNS category to guide enterprises building public cloud networks and connecting cloud networks to private and hybrid connections/sites. Aviatrix MCNS platform builds enterprise NaaS without compromising security, control, operational visibility, and ownership. Aviatrix MCNS follows the Multicloud network architecture (MCNA) design principles pioneered by Aviatrix. Readers will notice that the following MCNA architectural layers are common in all three designs we will discuss here.</p>
+<p>Gartner defines the MCNS category to guide enterprises building public cloud networks and connecting cloud networks to private and hybrid connections/sites. The Aviatrix MCNS platform builds enterprise NaaS without compromising security, control, operational visibility, and ownership. Aviatrix MCNS follows the Multicloud network architecture (MCNA) design principles pioneered by Aviatrix. Readers will notice that the following MCNA architectural layers are common in all three designs we will discuss here.</p>
 <ul>
 <li><strong>Network Backbone / Core Layer</strong><br />
   The cloud backbone is the critical architecture component in any cloud network design. The network backbone becomes the core of the architecture. It is the foundation that must be designed carefully so that the rest of the architecture is highly available, high-performance, and resilient, providing visibility and control.</li>
 </ul>
-<p>The network backbone is the first to be thought through for any cloud network design. Aviatrix builds enterprise cloud network backbone in both brownfields as well as green field scenarios.</p>
+<p>The network backbone is the first to be thought through for any cloud network design. Aviatrix builds an enterprise cloud network backbone in both brownfield as well as greenfield scenarios.</p>
 <ul>
 <li><strong>Application Layer</strong><br />
   This layer mainly connects the applications deployed in VPC/VNET back to the network backbone. This connectivity is agnostic to the type of application being deployed in the VPC/VNET. Applications can be deployed using EC2/VMs/K8S/PaaS/SaaS/Private-Endpoint or even as SaaS.</li>
 <li><strong>Edge / Access Layer</strong>This layer connects hybrid connections (DC, Branches, SD-WAN, etc.) to the backbone. Internet, MPLS, or other private circuits are commonly used to provide transport to this layer.</li>
 <li><strong>Operations Layer</strong>This layer provides consistent control, operational visibility, observability, and day2 operations to the entire network design, including the backbone, application, and access/edge layer. Consistent management and automation are also part of this layer.</li>
 <li><strong>Security Layer</strong><br />
-  This layer covers overall security, governance, and audibility to the entire network design, including the backbone, application, and access/edge layer. It applies to traffic patterns such as E/W, N/S, Internet Ingress, Internet Egress, etc. It provides end-to-end encryption, service chaining, service insertion (for example, for NGFW), network segmentation, micro-segmentation, distributed firewalling, ML-based anomaly detection, threat prevention, etc. These security controls are directly embedded into the data-plane fabric.</li>
+  This layer covers overall security, governance, and auditability to the entire network design, including the backbone, application, and access/edge layer. It applies to traffic patterns such as E/W, N/S, Internet Ingress, Internet Egress, etc. It provides end-to-end encryption, service chaining, service insertion (for example, for NGFW), network segmentation, micro-segmentation, distributed firewalling, ML-based anomaly detection, threat prevention, etc. These security controls are directly embedded into the data-plane fabric.</li>
 </ul>
 <p>The following diagram shows these architectural layers, as we discussed above.</p>
 <p><img alt="" src="/blog/images/private-naas-vs-generic-saas-naas/image-1024x531.png" /></p>

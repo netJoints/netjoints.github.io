@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Introduction (0:00 – 0:30) “Hello everyone, and welcome to this demonstration of Britive’s dynamic credential management in CI/CD pipelines. CI/CD pipelines are the non human identities present in your enterprise. Today, I’ll be showing you how Britive eliminates the need for static credentials in y">
+  <meta name="description" content="Introduction (0:00 – 0:30) “Hello everyone, and welcome to this demonstration of Britive’s dynamic credential management in CI/CD pipelines. CI/CD pipelines are the non-human identities present in your enterprise. Today, I’ll be showing you how Britive eliminates the need for static credentials in y">
   <title>Britive Dynamic Secrets in CI/CD Pipelines – Demo Script · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/britive-dynamic-secrets-in-ci-cd-pipelines-demo-script/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Britive Dynamic Secrets in CI/CD Pipelines – Demo Script">
-  <meta property="og:description" content="Introduction (0:00 – 0:30) “Hello everyone, and welcome to this demonstration of Britive’s dynamic credential management in CI/CD pipelines. CI/CD pipelines are the non human identities present in your enterprise. Today, I’ll be showing you how Britive eliminates the need for static credentials in y">
+  <meta property="og:description" content="Introduction (0:00 – 0:30) “Hello everyone, and welcome to this demonstration of Britive’s dynamic credential management in CI/CD pipelines. CI/CD pipelines are the non-human identities present in your enterprise. Today, I’ll be showing you how Britive eliminates the need for static credentials in y">
   <meta property="og:url" content="https://netjoints.com/blog/britive-dynamic-secrets-in-ci-cd-pipelines-demo-script/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,22 +90,22 @@
 
       <div class="blog-content">
         <h1><strong>Introduction (0:00 – 0:30)</strong></h1>
-<p>“Hello everyone, and welcome to this demonstration of Britive’s dynamic credential management in CI/CD pipelines. CI/CD pipelines are the non human identities present in your enterprise.</p>
+<p>“Hello everyone, and welcome to this demonstration of Britive’s dynamic credential management in CI/CD pipelines. CI/CD pipelines are the non-human identities present in your enterprise.</p>
 <p>Today, I’ll be showing you how Britive eliminates the need for static credentials in your deployment workflows by providing just-in-time, ephemeral access to cloud resources. This approach significantly reduces your security risk by ensuring credentials are never hardcoded or stored in your pipeline configurations.</p>
 <p>Let’s dive in.”</p>
 <hr />
 <h2><strong>Chapter 1: Use Case Overview (0:30 – 2:00)</strong></h2>
 <h3><strong>Step 1 – Describe the Use Case</strong></h3>
 <p>“First, let me set the context for what we’re solving today.</p>
-<p>In traditional CI/CD pipelines, teams often store static credentials—such as AWS access keys, tokens or service account information in their CI/CD tools. These credentials have standing lifespans, and have broad permissions to deploy or access infrastructure.</p>
+<p>In traditional CI/CD pipelines, teams often store static credentials—such as AWS access keys, tokens or service account information in their CI/CD tools. These credentials have standing lifespans and have broad permissions to deploy or access infrastructure.</p>
 <p>This creates serious security challenges:</p>
 <ul>
-<li><strong>Increased</strong> <strong>Vulnerability</strong>, theft and unauthorized access</li>
+<li><strong>Increased</strong> <strong>Vulnerability</strong> to theft and unauthorized access</li>
 <li><strong>Over-privileged access</strong> often persists beyond what’s necessary</li>
 <li><strong>Compliance gaps</strong> when credentials aren’t properly managed</li>
 </ul>
 <p>With Britive, we replace this static model with dynamic, just-in-time credential provisioning. This is how it works:</p>
-<p>When a CI/CD job needs to update a data store, such as AWS S3 bucket, instead of using stored credentials, the GitHub Actions requests short-lived tokens from Britive. Britive checkout a granular profile and give GitHubs Actions the precisely scoped permissions. The GitHub Actions job executes with those ephemeral credentials, and then Britive automatically checks the profile back in when the job completes.</p>
+<p>When a CI/CD job needs to update a data store, such as an AWS S3 bucket, instead of using stored credentials, GitHub Actions requests short-lived tokens from Britive. Britive checks out a granular profile and gives GitHub Actions the precisely scoped permissions. The GitHub Actions job executes with those ephemeral credentials, and then Britive automatically checks the profile back in when the job completes.</p>
 <p>This ensures zero standing privileges, full auditability, and time-bound access for every deployment.”</p>
 <hr />
 <h2><strong>Chapter 2: Profile Configuration (2:00 – 3:00)</strong></h2>
@@ -115,20 +115,20 @@
 <p>Here you can see the profile we’ve configured for our GitHub Actions CI/CD pipeline deployment: [<strong>S3 Full Access</strong>].</p>
 <p>This profile is associated with our AWS environment and includes:</p>
 <ul>
-<li>The specific IAM role or permissions required for GitHub to access specific S3 bucket.</li>
-<li>It is time-bound access using Britive policy</li>
+<li>The specific IAM role or permissions required for GitHub to access a specific S3 bucket.</li>
+<li>It is time-bound access using a Britive policy</li>
 <li>Approval can also be added if required for production deployments</li>
 </ul>
 <p>This profile is designed with the principle of least privilege—it has only the permissions necessary to execute our CI/CD GitHub Actions, nothing more.  </p>
-<p>Here is the policy attached to this profile. Notice we have many constraints we can add as part of this policy. In the member area you can see that the GitHub Actions is there. Meaning it can checkout this profile to get JIT access to S3 Bucket.</p>
+<p>Here is the policy attached to this profile. Notice we have many constraints we can add as part of this policy. In the member area, you can see that GitHub Actions is there, meaning it can check out this profile to get JIT access to the S3 bucket.</p>
 <hr />
 <h2><strong>Chapter 3: Job Initiation (3:00 – 4:00)</strong></h2>
 <h3><strong>Step 3 – Show the Job Initiation</strong></h3>
 <p>“Now let’s look at how this job gets triggered.</p>
-<p>In our case, this GitHub Actions job, that is part of the CI/CD pipeline, is triggered by changing a file.</p>
+<p>In our case, this GitHub Actions job, which is part of the CI/CD pipeline, is triggered by changing a file.</p>
 <p>Here in our [<strong>GitHub Actions</strong>], you can see the pipeline configuration.</p>
 <p>Let me highlight the key section where Britive integration occurs.</p>
-<p>Instead of referencing a stored credential or secret, you’ll see we make a Federated call to Britive to request a profile checkout. This is where the magic happens—rather than using a static AWS access key stored in our CI/CD system, we’re dynamically requesting temporary credentials from Britive at runtime.</p>
+<p>Instead of referencing a stored credential or secret, you’ll see we make a federated call to Britive to request a profile checkout. This is where the magic happens—rather than using a static AWS access key stored in our CI/CD system, we’re dynamically requesting temporary credentials from Britive at runtime.</p>
 <p>The job passes:</p>
 <ul>
 <li>The Britive profile identifier</li>
@@ -146,7 +146,7 @@
 <p>As the job initializes, you’ll see the standard setup steps—checking out code from our repository, initializing the environment, and preparing the Terraform workspace.</p>
 <p>Now watch for the Britive integration step…</p>
 <p>[<strong>Wait for the relevant log output</strong>]</p>
-<p>And there it is. The job is now contacting Britive to request temporary credentials for the profile we configured earlier. This happens in real-time, with no pre-stored secrets involved.</p>
+<p>And there it is. The job is now contacting Britive to request temporary credentials for the profile we configured earlier. This happens in real time, with no pre-stored secrets involved.</p>
 <p>While this executes, let’s switch over to the Britive console to see what’s happening on the backend.”</p>
 <hr />
 <h2><strong>Chapter 5: Checked Out Profile (5:00 – 6:00)</strong></h2>
@@ -210,7 +210,7 @@
 <li><strong>Providing just-in-time access</strong> – Credentials are dynamically generated only when needed</li>
 <li><strong>Enforcing least privilege</strong> – Profiles are scoped to specific permissions required for each task</li>
 <li><strong>Maintaining complete auditability</strong> – Every access request, usage, and revocation is logged</li>
-<li><strong>Automating credential lifecycle</strong> – Check-in happens automatically, reducing risk of credential sprawl</li>
+<li><strong>Automating credential lifecycle</strong> – Check-in happens automatically, reducing the risk of credential sprawl</li>
 </ol>
 <p>This approach significantly strengthens your security posture while maintaining the speed and automation that DevOps teams require.</p>
 <p>The result? Faster deployments, reduced risk, and simplified compliance—all without slowing down your teams.</p>

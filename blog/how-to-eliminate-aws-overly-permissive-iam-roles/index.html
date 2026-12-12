@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Problem Statement Over permissions and standing permission in AWS could be a serious issue. Capitol One breach is used here just as an example, but this is an industry wide issue and not limited to a single industry or enterprise. It revealed how privileged access, standing permissions, and long-liv">
+  <meta name="description" content="Problem Statement Over-permissioning and standing permissions in AWS could be a serious issue. The Capital One breach is used here just as an example, but this is an industry-wide issue and not limited to a single industry or enterprise. It revealed how privileged access, standing permissions, and long-liv">
   <title>How to Eliminate AWS Overly Permissive IAM Roles for S3 Buckets · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/how-to-eliminate-aws-overly-permissive-iam-roles/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How to Eliminate AWS Overly Permissive IAM Roles for S3 Buckets">
-  <meta property="og:description" content="Problem Statement Over permissions and standing permission in AWS could be a serious issue. Capitol One breach is used here just as an example, but this is an industry wide issue and not limited to a single industry or enterprise. It revealed how privileged access, standing permissions, and long-liv">
+  <meta property="og:description" content="Problem Statement Over-permissioning and standing permissions in AWS could be a serious issue. The Capital One breach is used here just as an example, but this is an industry-wide issue and not limited to a single industry or enterprise. It revealed how privileged access, standing permissions, and long-liv">
   <meta property="og:url" content="https://netjoints.com/blog/how-to-eliminate-aws-overly-permissive-iam-roles/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,22 +90,22 @@
 
       <div class="blog-content">
         <h2>Problem Statement</h2>
-<p>Over permissions and standing permission in AWS could be a serious issue. Capitol One breach is used here just as an example, but this is an industry wide issue and not limited to a single industry or enterprise. It revealed how privileged access, standing permissions, and long-lived access keys, can create significant security risks when not properly managed.</p>
-<h3>Capitol One Incident</h3>
+<p>Over-permissioning and standing permissions in AWS could be a serious issue. The Capital One breach is used here just as an example, but this is an industry-wide issue and not limited to a single industry or enterprise. It revealed how privileged access, standing permissions, and long-lived access keys can create significant security risks when not properly managed.</p>
+<h3>Capital One Incident</h3>
 <p>A notable <a href="https://www.darkreading.com/cloud-security/capital-one-breach-conviction-exposes-scale-of-cloud-entitlement-risk">AWS security incident related to IAM permissions occurred with Capital One</a> in 2019, which serves as a compelling case study in cloud security.</p>
 <p>A former AWS employee exploited a misconfigured WAF (Web Application Firewall) and IAM roles to access approximately 100 million customer records. The root cause wasn&rsquo;t a flaw in AWS itself. It was due to the <strong>overly permissive IAM roles</strong> that allowed the attacker to access the metadata service and obtain credentials.</p>
 <h3>AWS Access Key in Public GitHub Repo</h3>
 <p>Another instructive example comes from early 2023, when a security researcher discovered thousands of exposed AWS access keys in public GitHub repositories.</p>
 <h2>Solution: Multi-Cloud Privileged Access Management (CPAM)</h2>
-<p>Just in Time ephemeral access is the solution to these and many cybersecurity related issues. I will share two use-cases here but the restrictions and dynamic authorization are applicable to any service offered by AWS.</p>
+<p>Just-in-Time ephemeral access is the solution to these and many cybersecurity-related issues. I will share two use cases here, but the restrictions and dynamic authorization are applicable to any service offered by AWS.</p>
 <h3>AWS S3 JIT Ephemeral Access</h3>
-<p>By default a user account has no admin access to EC2 or any AWS services. First step is to login to Britive UI and checkout Profile called &ldquo;AWS Creative Profile 01&rdquo;.</p>
+<p>By default, a user account has no admin access to EC2 or any AWS services. The first step is to log in to the Britive UI and check out the profile called &ldquo;AWS Creative Profile 01&rdquo;.</p>
 <video controls preload="metadata" playsinline src="/blog/videos/how-to-eliminate-aws-overly-permissive-iam-roles/AWS-S3-Profile-Checkout.mp4"></video>
 
-<p>Click on the AWS console access link directly from Britive UI. In the following video you can see that S3 access is enabled and access to other AWS services is restricted or not enabled.</p>
+<p>Click on the AWS console access link directly from the Britive UI. In the following video, you can see that S3 access is enabled and access to other AWS services is restricted or not enabled.</p>
 <video controls preload="metadata" playsinline src="/blog/videos/how-to-eliminate-aws-overly-permissive-iam-roles/AWS-S3-Access-Granted.mp4"></video>
 
-<p>For example in the following video, access to EC2 is blocked</p>
+<p>For example, in the following video, access to EC2 is blocked.</p>
 <video controls preload="metadata" playsinline src="/blog/videos/how-to-eliminate-aws-overly-permissive-iam-roles/AWS-S3-Access-to-EC2-is-blocked.mp4"></video>
 
 <h2>Summary</h2>

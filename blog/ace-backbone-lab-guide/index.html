@@ -94,20 +94,20 @@
         <h2>Objective</h2>
 <p>The objective of this scenario is to guide you through the steps necessary to extend an existing Aviatrix backbone from an Azure-based infrastructure to AWS while integrating on-premises manufacturing facilities. In doing so, you’ll leverage Aviatrix’s capabilities to ensure seamless operations, even amid compliance and regulatory constraints.</p>
 <h2>Business Scenario and Requirement</h2>
-<p>Your company ACE-Automotive is a key player in the automotive manufacturing industry in the USA and Europe. You currently run a 100% Azure-based operation with hybrid connectivity to the data center on-prem edge. Recently, your company has established strategic partnerships with new component and parts suppliers.</p>
-<p>The majority of these suppliers are utilizing AWS including suppliers like <a href="https://aws.amazon.com/automotive/">BMW Group, RIVIAN, and Volkswagon Groups</a>. Some automotive parts and infotainment system suppliers in Europe cannot connect directly with the Azure VNET, vWAN, or Azure Route Service (ARS) due to their strict compliance restrictions.</p>
+<p>Your company, ACE-Automotive, is a key player in the automotive manufacturing industry in the USA and Europe. You currently run a 100% Azure-based operation with hybrid connectivity to the data center on-prem edge. Recently, your company has established strategic partnerships with new component and parts suppliers.</p>
+<p>The majority of these suppliers are utilizing AWS, including suppliers like <a href="https://aws.amazon.com/automotive/">BMW Group, RIVIAN, and Volkswagen Group</a>. Some automotive parts and infotainment system suppliers in Europe cannot connect directly with the Azure VNET, vWAN, or Azure Route Service (ARS) due to their strict compliance restrictions.</p>
 <p>Your job as head of cloud networking is to extend the already deployed Aviatrix Cloud Backbone in Azure to AWS. Your CIO and CTO are also demanding to connect the AWS backbone to On-Prem using Direct Connect with the least costly option.</p>
 <p>Another business objective is to provide high availability between the Azure and AWS environments so that if the Azure to AWS Internet link is down, the traffic can be routed between these clouds using the on-prem Data Center.</p>
 <h2>Current State Analysis</h2>
 <ul>
-<li>Aviatrix Transit backbone is already deployed in Azure</li>
-<li>Aviatrix Edge is already deployed in Data Center</li>
+<li>The Aviatrix Transit backbone is already deployed in Azure</li>
+<li>Aviatrix Edge is already deployed in the Data Center</li>
 </ul>
 <p>By deploying Aviatrix in both Azure and AWS, the cloud networking complexities are significantly reduced. Our proven solutions allow you to bridge the cloud environments swiftly, bypassing potential skill gap challenges and maintaining compliance with regulatory standards. The scenarios outlined here will detail the steps to construct an AWS infrastructure, integrate it with the existing Azure environment, and ensure connectivity back to the on-premises infrastructure.</p>
 <p>Using the Aviatrix product, you will establish a highly available (HA) network that dynamically reroutes traffic through on-premises resources when inter-cloud links falter.</p>
 <h3>Current Topology</h3>
 <h2>LAB Implementation Steps</h2>
-<p>Following is what is expected from you to make your company successful and secure your job. Time to market and cost-effective solution is very important</p>
+<p>The following is what is expected of you to make your company successful and secure your job. Time to market and a cost-effective solution are very important.</p>
 <pre><code>AWS Infrastructure Setup
     Begin by deploying necessary AWS resources to support your networking needs. This includes setting up an AWS VPC, subnets, and the required instances.
 

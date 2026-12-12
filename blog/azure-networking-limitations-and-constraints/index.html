@@ -97,26 +97,26 @@
 <p>Azure Route Server, while providing significant capabilities for route management within a virtual network, exhibits several limitations that can impact network efficiency and functionality. Contrastingly, the Aviatrix solution offers enhanced features and capabilities that eliminate these limitations and deliver additional benefits.</p>
 <h3>Control Plane Only:</h3>
 <p>Azure Route Server does not forward data traffic. It operates strictly in the control plane, dealing solely with route exchanges.</p>
-<p>Aviatrix has both control and data-plane.</p>
+<p>Aviatrix has both control and data planes.</p>
 <h3></h3>
 <h3>BGP Protocol Support:</h3>
 <p>Route Server supports only the Border Gateway Protocol (BGP). Your NVA must support multi-hop external BGP as the Route Server is deployed in a dedicated subnet within your virtual network.</p>
-<p>ARS and NVA cannot be on same subnet but Aviatrix does not have such a restriction. We have multiple interfaces and we can connect to multiple NVAs.  .</p>
+<p>ARS and NVA cannot be on the same subnet, but Aviatrix does not have such a restriction. We have multiple interfaces and we can connect to multiple NVAs.</p>
 <h3>ASN Handling:</h3>
 <p>When ExpressRoute advertises routes to on-premises, it strips the private BGP ASN information. The on-premises network receives the prefix with AS 12076.</p>
-<p>Aviatrix is not stripping any BGP ASN. Aviatrix advertise the whole path.</p>
+<p>Aviatrix is not stripping any BGP ASN. Aviatrix advertises the whole path.</p>
 <h3>Route Limit from BGP Peer:</h3>
 <p>Route Server can accept a maximum of 1,000 routes from a single BGP peer. This limit considers the current routes learned plus new routes in a BGP update. Exceeding this number results in the session being terminated.</p>
-<p>Aviatrix has not route limitation.</p>
+<p>Aviatrix has no route limitation.</p>
 <h3>16-bit ASN Support:</h3>
 <p>Only 16-bit (2 bytes) ASNs are supported by Azure Route Server.</p>
-<p>Aviatrix support both 4 byte and 2 byte.</p>
+<p>Aviatrix supports both 4-byte and 2-byte ASNs.</p>
 <h3>No Data Traffic Routing:</h3>
 <p>Azure Route Server does not route any data traffic directly between NVAs and VMs.</p>
-<p>Aviatrix is also in data plane and can provide both control and data plane functionality.</p>
-<h3>Condition for  Route Advertisement and High Availability</h3>
+<p>Aviatrix is also in the data plane and can provide both control and data plane functionality.</p>
+<h3>Condition for Route Advertisement and High Availability</h3>
 <p>To ensure routes are successfully advertised to the Route Server and to configure high availability, each Network Virtual Appliance (NVA) instance must be peered with both instances of the Route Server.</p>
-<p>Aviatrix don’t have such limitations. Our design options are flexible.</p>
+<p>Aviatrix doesn’t have such limitations. Our design options are flexible.</p>
 <h3></h3>
 <h3>Additional Route Server Limitations</h3>
 <p>Azure Route Server has the following limits (per deployment).</p>
@@ -186,7 +186,7 @@
 </tr>
 </tbody>
 </table>
-<p>In summary, while Azure Route Server provides essential functionalities for route management, its limitations in control plane-only operations, strict BGP protocol support, ASN handling, route limits, and absence of data traffic routing present significant challenges. Aviatrix offers a superior solution that not only addresses these limitations but also provides enhanced routing capabilities, improved network flexibility, and superior performance.</p>
+<p>In summary, while Azure Route Server provides essential functionalities for route management, its limitations in control-plane-only operations, strict BGP protocol support, ASN handling, route limits, and absence of data traffic routing present significant challenges. Aviatrix offers a superior solution that not only addresses these limitations but also provides enhanced routing capabilities, improved network flexibility, and superior performance.</p>
 <h2>Azure ExpressRoute Limitations</h2>
 <p>Reference: <a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs">https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs</a></p>
 <p>Azure ExpressRoute, a crucial service for extending on-premises networks into Microsoft’s cloud via private circuits, comes with specific limitations that might impact network management and operational efficiency. Aviatrix offers advanced functionalities that mitigate these limitations while delivering additional benefits.</p>
@@ -199,9 +199,9 @@
 <h3>Route Capacity:</h3>
 <p>ExpressRoute supports up to 11,000 routes across virtual networks.</p>
 <p>Aviatrix has no max limits.</p>
-<h3>Issue with On Premise Route filtering</h3>
+<h3>Issue with On-Premise Route Filtering</h3>
 <p>In the context of Azure ExpressRoute, filtering or including routes must be performed exclusively on the on-premises edge router. While user-defined routes (UDRs) can be implemented within the Virtual Network (VNet) to influence specific routing behaviors, it is crucial to note that these routes are static. They do not participate in the Border Gateway Protocol (BGP) advertisement and, therefore, do not dynamically adjust based on BGP announcements. This limitation necessitates careful consideration and strategic planning on the part of network administrators to ensure robust and resilient routing configurations.</p>
-<p>Aviatrix has route filtering option to stop unwanted route. In Azure, you have to program UDR in each and every VNET to stop the propagation. At scale it is not possible to do in Azure.</p>
+<p>Aviatrix has a route filtering option to stop unwanted routes. In Azure, you have to program UDR in each and every VNET to stop the propagation. At scale it is not possible to do in Azure.</p>
 <h3>Traffic Collection and Handling ExpressRoute Traffic Collector Sampling Rate and Capacity</h3>
 <p>Azure ExpressRoute Traffic Collector operates with a sampling rate of 1:4096, signifying that merely one out of every 4,096 packets is captured. Additionally, it is designed to handle a maximum of 300,000 flows per minute. Once this limit is reached, any additional flows are dropped. This constraint can significantly affect network performance analysis and troubleshooting, particularly in high-traffic environments.<br />
 The limitations in Azure ExpressRoute’s Traffic Collector—both in terms of sampling rate and flow capacity—pose significant challenges for network professionals tasked with maintaining high-performance and resilient networks.</p>
@@ -211,7 +211,7 @@ The limitations in Azure ExpressRoute’s Traffic Collector—both in terms of s
 <tr>
 <th>Limitation</th>
 <th>Azure ExpressRoute Details</th>
-<th>Aviatrix Advanatage</th>
+<th>Aviatrix Advantage</th>
 </tr>
 </thead>
 <tbody>
@@ -232,7 +232,7 @@ The limitations in Azure ExpressRoute’s Traffic Collector—both in terms of s
 </tr>
 <tr>
 <td>On-Premise Route Filtering</td>
-<td>Filtering or including routes must be performed on the on-premises edge router. User-defined routes in Azure VNets are static and do not adjust dynamically with BGP announcements, requiring careful planning require programming UDRs in each VNet.</td>
+<td>Filtering or including routes must be performed on the on-premises edge router. User-defined routes in Azure VNets are static and do not adjust dynamically with BGP announcements, requiring careful planning and programming of UDRs in each VNet.</td>
 <td>Provides route filtering option to stop unwanted routes. Dynamic and does not</td>
 </tr>
 <tr>
@@ -267,7 +267,7 @@ The limitations in Azure ExpressRoute’s Traffic Collector—both in terms of s
 <h3>Azure vWAN Firewall Sharing Limitations:</h3>
 <p><strong>Limitation:</strong> Inability to Share Firewalls Across Virtual Hubs.<br />
 Azure vWAN does not permit the sharing of firewalls between protected hubs. Each Azure Virtual Hub is required to have its own dedicated firewall instance. Attempts to deploy custom routes that direct traffic to the firewall of another secured hub will result in unsuccessful deployment. Consequently, this necessitates that all hubs be individually secured with their own firewalls, thereby increasing complexity and administrative overhead.<br />
-<strong>Aviatrix Advantage:</strong> Aviatrix FireNet allow for a centralized and streamlined approach to firewall deployment and management. Unlike Azure vWAN, Aviatrix solutions enable the sharing of firewall resources across multiple regions within same cloud or across multi cloud. This capability not only reduces the need for redundant firewall instances but also simplifies network architecture, enhances resource efficiency, and reduces overall management complexity. Aviatrix provides a highly scalable and flexible network security framework that is ideally suited for modern, dynamic multi-cloud environments</p>
+<strong>Aviatrix Advantage:</strong> Aviatrix FireNet allows for a centralized and streamlined approach to firewall deployment and management. Unlike Azure vWAN, Aviatrix solutions enable the sharing of firewall resources across multiple regions within the same cloud or across multi-cloud. This capability not only reduces the need for redundant firewall instances but also simplifies network architecture, enhances resource efficiency, and reduces overall management complexity. Aviatrix provides a highly scalable and flexible network security framework that is ideally suited for modern, dynamic multi-cloud environments.</p>
 <h3>Advanced Security Features:</h3>
 <p><strong>Limitation:</strong> Azure vWAN’s security capabilities, although integrated with Azure Firewall, may not be sufficient for complex security requirements in multi-cloud or hybrid environments.<br />
 <strong>Aviatrix Advantage:</strong> Aviatrix offers advanced security features, including end-to-end encryption, secure segmentation, and advanced threat detection, which are essential for maintaining robust security postures across diverse cloud infrastructures.</p>
@@ -313,7 +313,7 @@ Azure vWAN does not permit the sharing of firewalls between protected hubs. Each
 </tbody>
 </table>
 <h3>Conclusion:</h3>
-<p>Azure Virtual WAN (vWAN) provides competent networking capabilities within the Azure ecosystem, facilitating global connectivity, security integration, and site-to-site VPNs. However, limitations such as lack of NAT support, absence of multi-cloud connectivity, restricted operational visibility, and centralized policy management underscore the need for more advanced solutions in complex network environments.</p>
+<p>Azure Virtual WAN (vWAN) provides competent networking capabilities within the Azure ecosystem, facilitating global connectivity, security integration, and site-to-site VPNs. However, limitations such as the lack of NAT support, absence of multi-cloud connectivity, restricted operational visibility, and centralized policy management underscore the need for more advanced solutions in complex network environments.</p>
       </div>
 
       

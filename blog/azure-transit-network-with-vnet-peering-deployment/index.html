@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Unless you were living under a rock :-), everyone knows that Microsoft Azure is picking really fast in the Enterprise market. Understanding the Multi-Cloud Network (MCN) architecture is a must for Network/Cloud architects and Transit Networking is one of the Cloud Core element of MCN architecture. T">
+  <meta name="description" content="Unless you were living under a rock :-), everyone knows that Microsoft Azure is picking up really fast in the Enterprise market. Understanding the Multi-Cloud Network (MCN) architecture is a must for Network/Cloud architects, and Transit Networking is one of the Cloud Core elements of the MCN architecture. T">
   <title>Azure Transit Network Deployment with Native VNet Peering · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/azure-transit-network-with-vnet-peering-deployment/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Azure Transit Network Deployment with Native VNet Peering">
-  <meta property="og:description" content="Unless you were living under a rock :-), everyone knows that Microsoft Azure is picking really fast in the Enterprise market. Understanding the Multi-Cloud Network (MCN) architecture is a must for Network/Cloud architects and Transit Networking is one of the Cloud Core element of MCN architecture. T">
+  <meta property="og:description" content="Unless you were living under a rock :-), everyone knows that Microsoft Azure is picking up really fast in the Enterprise market. Understanding the Multi-Cloud Network (MCN) architecture is a must for Network/Cloud architects, and Transit Networking is one of the Cloud Core elements of the MCN architecture. T">
   <meta property="og:url" content="https://netjoints.com/blog/azure-transit-network-with-vnet-peering-deployment/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,18 +89,18 @@
       
 
       <div class="blog-content">
-        <p>Unless you were living under a rock :-), everyone knows that Microsoft Azure is picking really fast in the Enterprise market. Understanding the Multi-Cloud Network (MCN) architecture is a must for Network/Cloud architects and Transit Networking is one of the Cloud Core element of MCN architecture.</p>
+        <p>Unless you were living under a rock :-), everyone knows that Microsoft Azure is picking up really fast in the Enterprise market. Understanding the Multi-Cloud Network (MCN) architecture is a must for Network/Cloud architects, and Transit Networking is one of the Cloud Core elements of the MCN architecture.</p>
 <p>This blog will discuss the deployment of an Azure Transit Network design pattern called <strong>“Aviatrix Transit with VNet Peering”.</strong></p>
 <blockquote>
 <p><a href="https://netjoints.wordpress.com/2019/12/14/azure-transit-network-design-patterns/">Refer to my previous blog for different Azure Transit Network design options and pros/cons</a></p>
 </blockquote>
 <h4>Topology</h4>
-<p>We will be using following topology to deploy the Azure Transit Networking with native VNet peering with Aviatrix Transit GW in the Transit/Hub VNet.</p>
+<p>We will be using the following topology to deploy the Azure Transit Networking with native VNet peering with Aviatrix Transit GW in the Transit/Hub VNet.</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-25.png" /></p>
 <h4>Simple and Quick Deployment</h4>
 <p>The process of deploying the Azure Transit Network is extremely simple by using the Aviatrix Controller UI. You need to perform 3 simple steps and the entire setup can be up and running in about 30 min.</p>
 <h4>IP Addressing</h4>
-<p>I will be using following IP addressing scheme for this deployment (also shown in the topology diagram above)</p>
+<p>I will be using the following IP addressing scheme for this deployment (also shown in the topology diagram above)</p>
 <ul>
 <li>Aviatrix-Transit-VNet-Central  10.160.0.0/16</li>
 <li>Aviatrix-Transit-GW-Central  10.160.0.4/22</li>
@@ -108,34 +108,34 @@
 <li>Aviatrix-Spoke-VNet-Central-2  10.162.0.0/16</li>
 </ul>
 <h4>Region Selection</h4>
-<p>I am using US-Central region for this deployment but it is not really mandatory to deploy all the hub and spokes in the same region. They all can be spread across multiple regions as well.</p>
+<p>I am using the US-Central region for this deployment, but it is not really mandatory to deploy all the hub and spokes in the same region. They all can be spread across multiple regions as well.</p>
 <hr />
 <h3>Step#1: Aviatrix Controller Creates Azure VNets and Resource Group (RG)</h3>
-<p>Use Aviatrix Controller UI to creates the Azure VNets. The process allows to pick the VNet region and CIDR range. A corresponding and unique Azure Resource Group (RG) is also created at this step.</p>
+<p>Use the Aviatrix Controller UI to create the Azure VNets. The process allows you to pick the VNet region and CIDR range. A corresponding and unique Azure Resource Group (RG) is also created at this step.</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-1.png" /></p>
-<h4>Behind the Scene</h4>
+<h4>Behind the Scenes</h4>
 <p>Here is what happens in the background in Azure (you can verify it from the Azure portal itself)</p>
 <ul>
 <li>Aviatrix first creates a new Azure Resource Group</li>
-<li>Then Aviatrix Controller creates VNet in that RG</li>
-<li>Aviatrix Controller also creates four /20 subnets from /16 CIDR range</li>
-<li>Controller makes it easy and select the subnet range automatically. For example for /24 CIDR, controller will create /28 subnets</li>
-<li>Controller then creates a User Route-Table and associates subnets in the newly created User Route-Table</li>
+<li>Then Aviatrix Controller creates a VNet in that RG</li>
+<li>Aviatrix Controller also creates four /20 subnets from the /16 CIDR range</li>
+<li>The Controller makes it easy and selects the subnet range automatically. For example, for a /24 CIDR, the controller will create /28 subnets</li>
+<li>The Controller then creates a User Route-Table and associates subnets with the newly created User Route-Table</li>
 </ul>
-<p>Les us take a look at the screen-shots from Azure portal for the above mentioned bullet points</p>
+<p>Let us take a look at the screen-shots from the Azure portal for the above-mentioned bullet points</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-2.png" /></p>
 <p>Aviatrix first creates a new Azure Resource Group</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-3.png" /></p>
-<p>Aviatrix Controller creates VNet in the newly created RG</p>
+<p>Aviatrix Controller creates a VNet in the newly created RG</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-4.png" /></p>
 <p>Azure Virtual Network (VNet) Properties</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-6.png" /></p>
-<p>Aviatrix Creates four /20 subnets. 2 public and 2 private</p>
+<p>Aviatrix creates four /20 subnets, 2 public and 2 private</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-8.png" /></p>
-<p>User Route Table created without any routes. Only “user” subnets associated with the user-route table. Public subnets are not associated with any route table at this stage</p>
+<p>User Route Table created without any routes. Only “user” subnets are associated with the user-route table. Public subnets are not associated with any route table at this stage</p>
 <hr />
 <h3>Step#2: Aviatrix Controller Deploys Transit GW VM in Transit VNet:RG</h3>
-<p>Now deploy Aviatrix Transit GW VM in Azure using the Aviatrix Controller UI. Make sure to deploy this VM in the Azure Public subnet that was created in Step#1.</p>
+<p>Now deploy the Aviatrix Transit GW VM in Azure using the Aviatrix Controller UI. Make sure to deploy this VM in the Azure Public subnet that was created in Step#1.</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-9.png" /></p>
 <p>Aviatrix Controller deploys the AVX-Transit GW in the Hub/Transit VNet</p>
 <p>The controller UI shows the progress of this deployment as shown below</p>
@@ -162,22 +162,22 @@
 [03:51:38] Software Installation done.
 [03:51:40] Run self diagnostics done.
 </code></pre>
-<h4>Behind the Scene</h4>
-<p>At this stage the Aviatrix Transit VM is deployed. Let me show you what happens behind the scene by logging into the Azure Portal</p>
+<h4>Behind the Scenes</h4>
+<p>At this stage the Aviatrix Transit VM is deployed. Let me show you what happens behind the scenes by logging into the Azure Portal</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-11.png" /></p>
 <p>Aviatrix Transit Resource Group now has the AVX-Transit VM/GW</p>
-<p>Pay attention to the above screen shot. Following are the resources that Aviatrix Controller orchestrate behind the scene</p>
+<p>Pay attention to the above screen shot. The following are the resources that the Aviatrix Controller orchestrates behind the scenes</p>
 <ul>
-<li>Creates new VNet</li>
-<li>Creates VM in the newly created VNet (see screen-shot below)</li>
-<li>Creates network interface for the VM</li>
-<li>Allocated Public IP address to the VM</li>
-<li>Creates Availability set and assign it to VM</li>
-<li>Creates NSG (Azure Network Security Group) and assign it to the VM</li>
-<li>Creates storage account</li>
-<li>Assign the user-route-table to VM subnet</li>
+<li>Creates a new VNet</li>
+<li>Creates a VM in the newly created VNet (see screen-shot below)</li>
+<li>Creates a network interface for the VM</li>
+<li>Allocates a Public IP address to the VM</li>
+<li>Creates an Availability set and assigns it to the VM</li>
+<li>Creates an NSG (Azure Network Security Group) and assigns it to the VM</li>
+<li>Creates a storage account</li>
+<li>Assigns the user-route-table to the VM subnet</li>
 </ul>
-<p>Following screen shows the Aviatrix Transit GW VM details</p>
+<p>The following screen shows the Aviatrix Transit GW VM details</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-12.png" /></p>
 <p>Aviatrix Transit GW VM details</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-13.png" /></p>
@@ -187,20 +187,20 @@
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-15.png" /></p>
 <p>NSG Created by Aviatrix (all rules on one screen)</p>
 <hr />
-<h3>Step#3: Aviatrix Controller Orchestrate Azure Native Transitive Peering</h3>
+<h3>Step#3: Aviatrix Controller Orchestrates Azure Native Transitive Peering</h3>
 <p><a href="https://docs.aviatrix.com/HowTos/transitvpc_workflow.html#b-attach-azure-arm-spoke-vnet-via-native-peering">Now attach Azure ARM Spoke through Native Peering</a> using Aviatrix Controller</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-16.png" /></p>
 <p>Native Peering between Spoke and Transit VNets</p>
 <p>Repeat the above step for the second Spoke VNet as well.</p>
-<h4>Behind the Scene</h4>
+<h4>Behind the Scenes</h4>
 <ul>
 <li>Aviatrix Controller creates native peering</li>
-<li>Creates Route Table I</li>
-<li>nstall RFC1918 routes in the spoke VNets and points it to Transit VNet</li>
+<li>Creates Route Table</li>
+<li>Installs RFC1918 routes in the spoke VNets and points them to the Transit VNet</li>
 </ul>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-17.png" /></p>
 <p>Native Peering Created by Aviatrix Controller</p>
-<p>Following two screen shot show that Aviatrix controller automatically creates a bi-directional peering relationship between Transit GW and Spoke VNet</p>
+<p>The following two screen shots show that the Aviatrix controller automatically creates a bi-directional peering relationship between Transit GW and Spoke VNet</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-18.png" /></p>
 <p>Peering Details from Aviatrix Transit to Spoke-1 VNet</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-19.png" /></p>
@@ -208,17 +208,17 @@
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-20.png" /></p>
 <p>Aviatrix Manages Route Table Creation and Life-Cycle</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-21.png" /></p>
-<p>“Aviatrix-Spoke-VNet-Central-1 public” Route Table points to Aviatrix Transit GW IP as the Next Hope</p>
+<p>“Aviatrix-Spoke-VNet-Central-1 public” Route Table points to Aviatrix Transit GW IP as the Next Hop</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-22.png" /></p>
-<p>Similarly, Aviatrix-Spoke-VNet-Central-2 public” Route Table points to Aviatrix Transit GW IP as next hops</p>
+<p>Similarly, “Aviatrix-Spoke-VNet-Central-2 public” Route Table points to Aviatrix Transit GW IP as next hops</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-23.png" /></p>
-<p>No need for route(s) is needed in transit VNet routing table because the routing in the Transit VNet is handled by the Aviatrix GW itself</p>
+<p>No route(s) are needed in the transit VNet routing table because the routing in the Transit VNet is handled by the Aviatrix GW itself</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-24.png" /></p>
 <p>Aviatrix Controller UI shows Azure peering information</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/2020-01-image-25.png" /></p>
 <p>Aviatrix Transit GW Routing Table</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-26.png" /></p>
-<p>You can also verify Azure Spoke VNet Routing Table from the Aviatrix Controller UI</p>
+<p>You can also verify the Azure Spoke VNet Routing Table from the Aviatrix Controller UI</p>
 <hr />
 <h2>Transit Network Validation/Testing</h2>
 <p>Now we will deploy two test VMs to validate the deployment. The VMs will be deployed using CentOS OS and will get a public IP address so that we can ssh into them for testing purposes.</p>
@@ -228,7 +228,7 @@
 </ul>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-28.png" /></p>
 <p>Azure-Test-VM-Spoke1</p>
-<p>Similarly a second Azure Test VM was created as shown in the screen-shot below</p>
+<p>Similarly, a second Azure Test VM was created as shown in the screen-shot below</p>
 <p><img alt="" src="/blog/images/azure-transit-network-with-vnet-peering-deployment/image-29.png" /></p>
 <pre><code>[shahzad@Azure-Test-VM-Spoke1 ~]$ ifconfig
 eth0: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500
@@ -259,8 +259,8 @@ PING 10.162.0.4 (10.162.0.4) 56(84) bytes of data.
 64 bytes from 10.162.0.4: icmp_seq=6 ttl=63 time=2.30 ms
 </code></pre>
 <h2>Conclusion</h2>
-<p>Aviatrix makes it extremely simple and easy to deploy Azure Transit Network with native VNet peering option. The strength of the solution is that enterprises can build a common and unified transit solution in other cloud such as AWS and GCP and create a true multi-cloud network architecture with consistent operations and management options.</p>
-<p><a href="https://docs.aviatrix.com/HowTos/transitvpc_workflow.html#b-attach-azure-arm-spoke-vnet-via-native-peering">For more details, refer to Aviatrix documentation here.</a></p>
+<p>Aviatrix makes it extremely simple and easy to deploy the Azure Transit Network with the native VNet peering option. The strength of the solution is that enterprises can build a common and unified transit solution in other clouds such as AWS and GCP and create a true multi-cloud network architecture with consistent operations and management options.</p>
+<p><a href="https://docs.aviatrix.com/HowTos/transitvpc_workflow.html#b-attach-azure-arm-spoke-vnet-via-native-peering">For more details, refer to the Aviatrix documentation here.</a></p>
       </div>
 
       

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Introduction This document is the lab guide for GCP Test Flight Project. Anyone with basic GCP knowledge is the audience. It is GCO focused with connection to AWS as optional component of the cloud. Topology Following is the starting topology. Some components are pre-built to save time. Once you fin">
+  <meta name="description" content="Introduction This document is the lab guide for the GCP Test Flight Project. Anyone with basic GCP knowledge is the audience. It is GCP-focused with connection to AWS as an optional component of the cloud. Topology The following is the starting topology. Some components are pre-built to save time. Once you fin">
   <title>LAB1 – Google Cloud and Aviatrix Testing/POC LAB Guide · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/google-cloud-and-aviatrix-testing-poc-lab-guide/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="LAB1 – Google Cloud and Aviatrix Testing/POC LAB Guide">
-  <meta property="og:description" content="Introduction This document is the lab guide for GCP Test Flight Project. Anyone with basic GCP knowledge is the audience. It is GCO focused with connection to AWS as optional component of the cloud. Topology Following is the starting topology. Some components are pre-built to save time. Once you fin">
+  <meta property="og:description" content="Introduction This document is the lab guide for the GCP Test Flight Project. Anyone with basic GCP knowledge is the audience. It is GCP-focused with connection to AWS as an optional component of the cloud. Topology The following is the starting topology. Some components are pre-built to save time. Once you fin">
   <meta property="og:url" content="https://netjoints.com/blog/google-cloud-and-aviatrix-testing-poc-lab-guide/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,11 +90,11 @@
 
       <div class="blog-content">
         <h2>Introduction</h2>
-<p>This document is the lab guide for GCP Test Flight Project. Anyone with basic GCP knowledge is the audience. It is GCO focused with connection to AWS as optional component of the cloud.</p>
+<p>This document is the lab guide for the GCP Test Flight Project. Anyone with basic GCP knowledge is the audience. It is GCP-focused with connection to AWS as an optional component of the cloud.</p>
 <h2>Topology</h2>
-<p>Following is the starting topology. Some components are pre-built to save time.</p>
+<p>The following is the starting topology. Some components are pre-built to save time.</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/image-3-1024x775.png" /></p>
-<p>Once you finish all lab steps, following is what it will look like</p>
+<p>Once you finish all lab steps, the following is what it will look like</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/image-4.png" /></p>
 <h2>Main Use-Cases Covered</h2>
 <ul>
@@ -103,37 +103,37 @@
 <li>Egress FQDN</li>
 <li>User-VPN</li>
 <li>Multi-Cloud Transit with AWS</li>
-<li>Policy Based Remote User SAML/SSL VPN</li>
+<li>Policy-Based Remote User SAML/SSL VPN</li>
 <li>Hybrid / On-Premise Connectivity (S2C)</li>
-<li>Traffic Engineering with SD and BGP advance knobs</li>
+<li>Traffic Engineering with SD and BGP advanced knobs</li>
 <li>Day2 Operations, troubleshooting and monitoring (Aviatrix CoPilot)</li>
 </ul>
 <h2>Warning / Pre-Requisite / Notes</h2>
 <ul>
 <li>Do not change the password of any device or server in the lab pod</li>
-<li>Do not change controller password</li>
+<li>Do not change the controller password</li>
 <li>In most of the places:</li>
 <li>The Aviatrix Controller is referred to as “Controller”</li>
 <li>The Aviatrix Gateway is referred to as “Gateway”</li>
 </ul>
 <h2>LAB1 – Verify Connectivity</h2>
-<p>Make sure the lab is in good standing. Verify the following tasks by logging into the Aviatrix Controller UI. Make sure you log in to your own pod. Pod name is displayed on top.</p>
+<p>Make sure the lab is in good standing. Verify the following tasks by logging into the Aviatrix Controller UI. Make sure you log in to your own pod. The pod name is displayed on top.</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/Screen-Shot-2020-12-31-at-12.17.17-PM.png" /></p>
-<p>Make sure you have resources deployed and matches to following</p>
+<p>Make sure you have resources deployed that match the following</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/Screen-Shot-2020-12-31-at-12.17.57-PM-1024x471.png" /></p>
 <p>The GCP Project is already on-boarded to save time in the Aviatrix Controller under Accounts Access Account</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/Screen-Shot-2020-12-31-at-12.18.42-PM-1024x394.png" /></p>
 <p>Now change the email address to your corporate email address under Accounts –&gt; Account Users –&gt; admin (do not change the Controller password)</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/Screen-Shot-2020-12-31-at-12.20.16-PM-1024x507.png" /></p>
-<p>Aviatrix gateway are pre-deployed to save time. Make sure all gateways are up and running.</p>
+<p>Aviatrix gateways are pre-deployed to save time. Make sure all gateways are up and running.</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/Screen-Shot-2020-12-31-at-12.21.38-PM.png" /></p>
 <p>Check the transit gateway under Multi-Cloud Transit –&gt; List –&gt; Transit</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/Screen-Shot-2020-12-31-at-12.23.18-PM.png" /></p>
 <p>Check the spoke gateway under Multi-Cloud Transit –&gt; List –&gt; Spoke</p>
 <p><img alt="" src="/blog/images/google-cloud-and-aviatrix-testing-poc-lab-guide/Screen-Shot-2020-12-31-at-12.25.03-PM.png" /></p>
 <h3>Verify GCP VM SSH Connectivity</h3>
-<p>GCP VMs only requires a password. Password is Password123!<br />
-There is no .pem file needed to login to them. Login to vm_gcp_public_ip_spoke1. This IP address is provided in the LAB POD file</p>
+<p>GCP VMs only require a password. Password is Password123!<br />
+There is no .pem file needed to log in to them. Log in to vm_gcp_public_ip_spoke1. This IP address is provided in the LAB POD file</p>
 <pre><code>shahzadali@shahzad-ali Pem Files % ssh ubuntu@35.224.13.215
 ubuntu@35.224.13.215's password:
 Welcome to Ubuntu 16.04.7 LTS (GNU/Linux 4.15.0-1087-gcp x86_64)
@@ -178,7 +178,7 @@ collisions:0 txqueuelen:1000
 RX bytes:0 (0.0 B) TX bytes:0 (0.0 B)
 ubuntu@vm-gcp-spoke-1:~$
 </code></pre>
-<p>Now Ping from vm_gcp_private_ip_spoke1 to other test machines (as listed below) and check the connectivity</p>
+<p>Now ping from vm_gcp_private_ip_spoke1 to other test machines (as listed below) and check the connectivity</p>
 <ul>
 <li>vm_gcp_private_ip_spoke2 (10.20.12.130) – should not work</li>
 <li>vm_gcp_private_ip_spoke3 (10.42.0.130) – should not work</li>
@@ -187,7 +187,7 @@ ubuntu@vm-gcp-spoke-1:~$
 </ul>
 <p>Can you guess why it worked or did not work?</p>
 <h3>Verify AWS EC2 SSH Connectivity</h3>
-<p>ssh into AWS VM in Spoke1using its public ip address and .pem file (the address is provided in the lab pod file you received). If you get the following error, then please fix your .pem file permission first.</p>
+<p>ssh into the AWS VM in Spoke1 using its public ip address and .pem file (the address is provided in the lab pod file you received). If you get the following error, then please fix your .pem file permission first.</p>
 <pre><code>shahzadali@shahzad-ali Pem Files % ssh ubuntu@35.163.104.122 - instance_priv_key.pem
 ubuntu@35.163.104.122: Permission denied (publickey).
  
@@ -232,9 +232,9 @@ Tunnel42               172.16.0.1      YES TFTP   up                    up
 VirtualPortGroup0      192.168.35.101  YES TFTP   up                    up      
 dc-router-1#
 </code></pre>
-<p>From dc-router-1 ping gcp and aws instances private ip addresses</p>
+<p>From dc-router-1, ping the gcp and aws instances’ private ip addresses</p>
 <ul>
-<li>vm_gcp_private_ip_spoke1 (10.20.11.130) – should no work</li>
+<li>vm_gcp_private_ip_spoke1 (10.20.11.130) – should not work</li>
 <li>vm_gcp_private_ip_spoke2 (10.20.12.130) – should not work</li>
 <li>vm_gcp_private_ip_spoke3 (10.42.0.130) – should not work</li>
 <li>vm_aws_private_ip_spoke1 (10.101.0.84) – should not work</li>
@@ -257,9 +257,9 @@ Tunnel42               172.16.0.2      YES TFTP   up                    up
 VirtualPortGroup0      192.168.35.101  YES TFTP   up                    up      
 dc-router-2#
 </code></pre>
-<p>From dc-router-2 ping gcp and aws instances private ip addresses</p>
+<p>From dc-router-2, ping the gcp and aws instances’ private ip addresses</p>
 <ul>
-<li>vm_gcp_private_ip_spoke1 (10.20.11.130) – should no work</li>
+<li>vm_gcp_private_ip_spoke1 (10.20.11.130) – should not work</li>
 <li>vm_gcp_private_ip_spoke2 (10.20.12.130) – should not work</li>
 <li>vm_gcp_private_ip_spoke3 (10.42.0.130) – should not work</li>
 <li>vm_aws_private_ip_spoke1 (10.101.0.84) – should not work</li>

@@ -98,8 +98,8 @@
 <p><strong>Visual Focus:</strong> Britive UI – Access Broker Configuration Screen</p>
 <h3>Script:</h3>
 <p>“Welcome to this demonstration of Britive Access Broker for secure on-premise database access.</p>
-<p>The Britive Access Broker extends the Cloud JIT ZSP model to your on-premise resources such as data bases, windows servers and linux machines. It executes the Britive ephemeral authorization checkout and checkin routines and eliminates the need to expose your internal systems directly to the internet.</p>
-<p>The Britive Access Broker only provide the control plane. It is not a proxy or agent, so it is not in the data path.</p>
+<p>The Britive Access Broker extends the Cloud JIT ZSP model to your on-premise resources such as databases, Windows servers and Linux machines. It executes the Britive ephemeral authorization checkout and checkin routines and eliminates the need to expose your internal systems directly to the internet.</p>
+<p>The Britive Access Broker only provides the control plane. It is not a proxy or agent, so it is not in the data path.</p>
 <p>Let’s navigate to the Access Broker configuration page. Here you can see our broker pools – multiple brokers can be grouped together for high availability and load balancing.</p>
 <p>Notice the health status indicators showing all brokers are operational. The Access Broker architecture is designed for horizontal scalability – you can add more brokers to handle increased load or to support different network segments.</p>
 <p>Each broker establishes an outbound-only connection to Britive, meaning no inbound firewall rules are required in your network.”</p>
@@ -119,7 +119,7 @@
 <p>At the top, we have the Britive cloud platform where users request access through self-service portals or CLI tools.</p>
 <p>In the middle layer, the Access Broker pool runs in your DMZ or management network. These brokers establish outbound HTTPS connections to Britive – no inbound firewall rules needed.</p>
 <p>The brokers communicate with your on-premise PostgreSQL databases using standard database protocols within your secure network perimeter.</p>
-<p>Here’s the flow: When a DB Admin checks out Britive authorization profile using the CLI or UI, Britive authorizes the request. The Britive Access Broker then executes its configuration to provide short lived credentials for the target system. Britive securely delivers them to the user through an encrypted channel.</p>
+<p>Here’s the flow: When a DB Admin checks out a Britive authorization profile using the CLI or UI, Britive authorizes the request. The Britive Access Broker then executes its configuration to provide short-lived credentials for the target system. Britive securely delivers them to the user through an encrypted channel.</p>
 <p>All access is logged and audited, providing complete visibility without compromising security.”</p>
 <h3>Key Components to Highlight:</h3>
 <ul>
@@ -154,7 +154,7 @@
 <h2>Scene 4: Installing and Configuring the Britive CLI (70 seconds)</h2>
 <p><strong>Visual Focus:</strong> Terminal/Command Line</p>
 <h3>Script:</h3>
-<p>“Let’s switch to the command line interface. For this demo, I’m using the Britive CLI tool which developers and operators prefer for programmatic access.</p>
+<p>“Let’s switch to the command line interface. For this demo, I’m using the Britive CLI tool, which developers and operators prefer for programmatic access.</p>
 <p>First, let me verify the CLI is installed:</p>
 <p>britive –version</p>
 <p>Good, we’re running the latest version. Now I’ll configure my credentials using an API token I’ve generated from the Britive console:</p>

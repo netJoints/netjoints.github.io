@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Introduction Aviatrix controller makes it extremely simple to on-board Oracle OCI. Take a look at the screen shots here and follow along. If you are new to OCI and OCI terminologies, it is strongly recommended to read this article before moving forward. https://docs.aviatrix.com/StartUpGuides/oracle">
+  <meta name="description" content="Introduction The Aviatrix controller makes it extremely simple to on-board Oracle OCI. Take a look at the screenshots here and follow along. If you are new to OCI and OCI terminologies, it is strongly recommended to read this article before moving forward. https://docs.aviatrix.com/StartUpGuides/oracle">
   <title>Aviatrix Oracle Cloud (OCI) On-Boarding and Initial Configuration · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/oci-initial-config/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aviatrix Oracle Cloud (OCI) On-Boarding and Initial Configuration">
-  <meta property="og:description" content="Introduction Aviatrix controller makes it extremely simple to on-board Oracle OCI. Take a look at the screen shots here and follow along. If you are new to OCI and OCI terminologies, it is strongly recommended to read this article before moving forward. https://docs.aviatrix.com/StartUpGuides/oracle">
+  <meta property="og:description" content="Introduction The Aviatrix controller makes it extremely simple to on-board Oracle OCI. Take a look at the screenshots here and follow along. If you are new to OCI and OCI terminologies, it is strongly recommended to read this article before moving forward. https://docs.aviatrix.com/StartUpGuides/oracle">
   <meta property="og:url" content="https://netjoints.com/blog/oci-initial-config/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,22 +90,22 @@
 
       <div class="blog-content">
         <h2>Introduction</h2>
-<p>Aviatrix controller makes it extremely simple to on-board Oracle OCI. Take a look at the screen shots here and follow along.</p>
+<p>The Aviatrix controller makes it extremely simple to on-board Oracle OCI. Take a look at the screenshots here and follow along.</p>
 <blockquote>
 <p>If you are new to OCI and OCI terminologies, it is strongly recommended to read this article before moving forward. <br />
 https://docs.aviatrix.com/StartUpGuides/oracle-aviatrix-cloud-controller-startup-guide.html</p>
 </blockquote>
-<p>The Aviatrix Controller is multi cloud, multi subscription, multi account and multi region capable appliance/VM/instance. Launching the Controller in any public cloud will also enable you to deploy and manage networking and security in any other public cloud.</p>
-<p>In our setup, Aviatrix Controller is already deployed and running in AWS. Bill for using Aviatrix services will still be billed to AWS billing account. One has to pay for the utilization of OCI resources in the OCI billing system.</p>
+<p>The Aviatrix Controller is a multi-cloud, multi-subscription, multi-account and multi-region capable appliance/VM/instance. Launching the Controller in any public cloud will also enable you to deploy and manage networking and security in any other public cloud.</p>
+<p>In our setup, the Aviatrix Controller is already deployed and running in AWS. The bill for using Aviatrix services will still be billed to the AWS billing account. One has to pay for the utilization of OCI resources in the OCI billing system.</p>
 <p>On the controller UI</p>
-<p>1- Click on-boarding option<br />
-2- Select Oracle Cloud Infrastructure (OCI) option</p>
+<p>1- Click the on-boarding option<br />
+2- Select the Oracle Cloud Infrastructure (OCI) option</p>
 <p><img alt="" src="/blog/images/oci-initial-config/screen-shot-2019-10-16-at-10.04.17-am.png" /></p>
-<p>Oralce Cloud Onboarding Process</p>
+<p>Oracle Cloud Onboarding Process</p>
 <p>After step#2, you are presented with the following screen.</p>
 <p><img alt="" src="/blog/images/oci-initial-config/image-8.png" /></p>
-<h3>OCI Account , Tenancy and Compartment Details</h3>
-<p>The purpose of on-boarding is to help you setup an account on the Aviatrix Controller (AVX-CTRL) that corresponds to an OCI account with compartment policies, so that the Aviatrix Controller can launch Aviatrix GWs using OCI APIs. For on-boarding the OCI account in the AVX-CTRL, we need following four pieces of information from OCI console.</p>
+<h3>OCI Account, Tenancy and Compartment Details</h3>
+<p>The purpose of on-boarding is to help you set up an account on the Aviatrix Controller (AVX-CTRL) that corresponds to an OCI account with compartment policies, so that the Aviatrix Controller can launch Aviatrix GWs using OCI APIs. For on-boarding the OCI account in the AVX-CTRL, we need the following four pieces of information from the OCI console.</p>
 <ul>
 <li>User OCID</li>
 <li>Tenancy OCID</li>
@@ -113,13 +113,13 @@ https://docs.aviatrix.com/StartUpGuides/oracle-aviatrix-cloud-controller-startup
 <li>API Private Key File</li>
 </ul>
 <h3>User OCID</h3>
-<p>User OCID information is collected from Identity section.</p>
+<p>User OCID information is collected from the Identity section.</p>
 <p><img alt="" src="/blog/images/oci-initial-config/screen-shot-2019-10-16-at-11.26.46-am-1.png" /></p>
 <h3>Tenancy OCID</h3>
 <p>Tenancy OCID information is collected by navigating in the OCI Console’s Administration section (OCI Console –&gt; Administration –&gt;Tenancy Details)</p>
 <p><img alt="" src="/blog/images/oci-initial-config/screen-shot-2019-10-16-at-12.31.22-pm-1.png" /></p>
 <h3>Compartment OCID</h3>
-<p>Compartment or department OCID can be gathered by navigating in the Identity section of OCI console ( OCI Console –&gt; Identity –&gt;Compartments)</p>
+<p>Compartment or department OCID can be gathered by navigating in the Identity section of the OCI console ( OCI Console –&gt; Identity –&gt;Compartments)</p>
 <p><img alt="" src="/blog/images/oci-initial-config/screen-shot-2019-10-16-at-12.37.22-pm-1.png" /></p>
 <h3>Generate Public and Private Keys</h3>
 <p>The commands here are valid for Mac and Linux OS. For Windows, you need to install “Git bash for Windows”</p>
@@ -127,20 +127,20 @@ https://docs.aviatrix.com/StartUpGuides/oracle-aviatrix-cloud-controller-startup
 $ chmod go-rwx oci_api_private_key.pem<br />
 $ openssl rsa -pubout -in oci_api_private_key.pem -out oci_api_public_key.pem<br />
 $ cat oci_api_private_key.pem | pbcopy</p>
-<p>Refer to following doc for detailed steps</p>
+<p>Refer to the following doc for detailed steps</p>
 <p><a href="https://docs.aviatrix.com/HowTos/oracle-aviatrix-cloud-controller-onboard.html">https://docs.aviatrix.com/HowTos/oracle-aviatrix-cloud-controller-onboard.html</a></p>
 <h2>OCI Onboarded</h2>
-<p>At this point OCI is on-boarded. Notice that beside OCI, we have AWS, Azure and GCP on-boarded under the same controller as well.</p>
+<p>At this point, OCI is on-boarded. Notice that besides OCI, we have AWS, Azure and GCP on-boarded under the same controller as well.</p>
 <p><img alt="" src="/blog/images/oci-initial-config/image-9.png" /></p>
 <p>OCI Account Onboarded</p>
 <h3>Create Transit VPC</h3>
-<p>To make sure the connectivity is established between Aviatrix Controller and OCI, we will create a OCI Transit VCN (VCN is equivalent to VPC in AWS) directly from Aviatrix Controller UI. This Transit VCN will also be used in the subsequent testing.</p>
+<p>To make sure the connectivity is established between the Aviatrix Controller and OCI, we will create an OCI Transit VCN (VCN is equivalent to VPC in AWS) directly from the Aviatrix Controller UI. This Transit VCN will also be used in the subsequent testing.</p>
 <p><img alt="OCI VCN Created From Aviatrix Controller" src="/blog/images/oci-initial-config/screen-shot-2019-10-16-at-6.24.25-pm-1.png" /></p>
 <p>OCI VCN Created From Aviatrix Controller</p>
-<p>Following screen shot taken from OCI console shows that VCN was successfully created from Aviatrix Controller.</p>
+<p>The following screenshot taken from the OCI console shows that the VCN was successfully created from the Aviatrix Controller.</p>
 <p><img alt="" src="/blog/images/oci-initial-config/image-10.png" /></p>
 <p>VCN Created in Finance Compartment. This is the one we provided during account on-boarding</p>
-<p>Also notice that beside creating the simple VCN, Aviatrix Controller also creates following</p>
+<p>Also notice that besides creating the simple VCN, the Aviatrix Controller also creates the following:</p>
 <ul>
 <li>Public and Private subnets inside the VCN</li>
 <li>These subnets are created and managed for private and public routing tables</li>
@@ -149,7 +149,7 @@ $ cat oci_api_private_key.pem | pbcopy</p>
 </ul>
 <p><img alt="" src="/blog/images/oci-initial-config/image-11.png" /></p>
 <p>VCN details show that AVX-CTRL created the VCN and Public and Private Subnets as well</p>
-<p>Following screen shot shows the routing tables created by Aviatrix Controller.</p>
+<p>The following screenshot shows the routing tables created by the Aviatrix Controller.</p>
 <p><img alt="" src="/blog/images/oci-initial-config/image-12.png" /></p>
 <p>Route Tables created by AVX-CTRL automation</p>
 <p><img alt="" src="/blog/images/oci-initial-config/image-13.png" /></p>
@@ -157,9 +157,9 @@ $ cat oci_api_private_key.pem | pbcopy</p>
 <p><img alt="AVX-CTRL associates Public subnet to a Public Route Table" src="/blog/images/oci-initial-config/screen-shot-2019-10-16-at-6.35.18-pm-1.png" /></p>
 <p>AVX-CTRL associates Public subnet to a Public Route Table</p>
 <p><img alt="" src="/blog/images/oci-initial-config/image-14.png" /></p>
-<p>This public route table has a default route that points to OCI IGW for Internet Traffic</p>
+<p>This public route table has a default route that points to the OCI IGW for Internet traffic</p>
 <h2>Conclusion</h2>
-<p>This initial configuration shows the OCI account on-boarding and deployment of one Transit VPC with associated subnets and route table. The AVX-CTRL makes it easy and seamless to deploy multi-clouds with the same look and feel and without worrying about underneath constructs.</p>
+<p>This initial configuration shows the OCI account on-boarding and deployment of one Transit VPC with associated subnets and route tables. The AVX-CTRL makes it easy and seamless to deploy multi-clouds with the same look and feel and without worrying about underlying constructs.</p>
       </div>
 
       

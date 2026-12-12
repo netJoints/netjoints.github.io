@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Warning: Setting up GCP Shared VPC is not easy. It requires various API rights and roles before you are allowed to create it from the UI. I had to do lots of hit and trials. The GCP documentation is not clear and not straightforward. I am the super admin for my GCP organization called netjoints.com ">
+  <meta name="description" content="Warning: Setting up GCP Shared VPC is not easy. It requires various API rights and roles before you are allowed to create it from the UI. I had to do lots of trial and error. The GCP documentation is not clear and not straightforward. I am the super admin for my GCP organization called netjoints.com ">
   <title>GCP Shared VPC Concepts · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-shared-vpc-concepts/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GCP Shared VPC Concepts">
-  <meta property="og:description" content="Warning: Setting up GCP Shared VPC is not easy. It requires various API rights and roles before you are allowed to create it from the UI. I had to do lots of hit and trials. The GCP documentation is not clear and not straightforward. I am the super admin for my GCP organization called netjoints.com ">
+  <meta property="og:description" content="Warning: Setting up GCP Shared VPC is not easy. It requires various API rights and roles before you are allowed to create it from the UI. I had to do lots of trial and error. The GCP documentation is not clear and not straightforward. I am the super admin for my GCP organization called netjoints.com ">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-shared-vpc-concepts/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,52 +90,52 @@
 
       <div class="blog-content">
         <blockquote>
-<p>Warning: Setting up GCP Shared VPC is not easy. It requires various API rights and roles before you are allowed to create it from the UI. I had to do lots of hit and trials. The GCP documentation is not clear and not straightforward. I am the super admin for my GCP organization called netjoints.com and still I had to enable many roles in different places to create a shared service VPC</p>
+<p>Warning: Setting up GCP Shared VPC is not easy. It requires various API rights and roles before you are allowed to create it from the UI. I had to do lots of trial and error. The GCP documentation is not clear and not straightforward. I am the super admin for my GCP organization called netjoints.com and still I had to enable many roles in different places to create a shared service VPC.</p>
 </blockquote>
 <p>There are two types (host and service) of projects in GCP</p>
 <ul>
 <li>Host Project(s)</li>
-<li>Host project are created using Shared VPC option</li>
+<li>Host projects are created using the Shared VPC option</li>
 <li>Simply put, host project shares subnets with the service projects</li>
-<li>In majority of the cases, one host project is enough</li>
+<li>In the majority of cases, one host project is enough</li>
 <li>Service Projects</li>
-<li>This is where actual VMs are being deployed</li>
-<li>The VM is being deployed in a subnet that is shared by “Shared VPC Host Project”</li>
+<li>This is where the actual VMs are being deployed</li>
+<li>The VM is being deployed in a subnet that is shared by the “Shared VPC Host Project”</li>
 </ul>
-<p>Following diagram illustrate the concept and relation between Shared VPC host project and Service Prpject</p>
+<p>The following diagram illustrates the concept and relation between the Shared VPC host project and the Service Project.</p>
 <p><img alt="Service project to multiple VPCs" src="https://cloud.google.com/solutions/images/vpc-bps-service-project-multiple-vpcs.svg" /></p>
 <h2>Setting up Shared VPC Host Project</h2>
-<p>First step to create a standard GCP Project that will be treated as Host Project. It is good practice to name it Host Project.</p>
-<p>Then enable GCP Shared VPC</p>
+<p>The first step is to create a standard GCP Project that will be treated as the Host Project. It is good practice to name it Host Project.</p>
+<p>Then enable GCP Shared VPC.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-6-1024x695.png" /></p>
 <p>Select “Setup Shared VPC”</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-1-1024x606.png" /><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-7-1024x638.png" /></p>
-<p>Save &amp; Continue will take you to following screen.</p>
+<p>Save &amp; Continue will take you to the following screen.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-9-953x1024.png" /></p>
-<p>In the above screen shot, I am sharing all my subnets. Depending on your org. policy, you might want to share few but not all.</p>
+<p>In the above screenshot, I am sharing all my subnets. Depending on your org. policy, you might want to share a few but not all.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-10-955x1024.png" /><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-11-955x1024.png" /></p>
-<p>Following are some requirements where a shared service VPC (aka Host Project) is needed</p>
+<p>The following are some requirements where a shared service VPC (aka Host Project) is needed:</p>
 <ul>
 <li>Use Shared VPC for administration of multiple working groups</li>
 <li>Use multiple host projects if resource requirements exceed the quota of a single project</li>
 <li>Use multiple host projects if you need separate administration policies for each VPC network</li>
 <li>Create a shared services VPC if multiple VPC networks need access to common resources but not each other</li>
 </ul>
-<p>Now create VPC in shared services</p>
+<p>Now create a VPC in shared services.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-12-1024x1016.png" /><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-13-1024x1016.png" /></p>
-<p>Now that the Host Project owner has created the subnets, he/she can share them with the Service Project as necessary. Following screen shows members being added to the Shared VPC and their roles assigned according to your org. policy.</p>
+<p>Now that the Host Project owner has created the subnets, he/she can share them with the Service Project as necessary. The following screen shows members being added to the Shared VPC and their roles assigned according to your org. policy.</p>
 <blockquote>
-<p>Service Projects need to have Compute Engine API enabled to be configured as service projects.</p>
+<p>Service Projects need to have the Compute Engine API enabled to be configured as service projects.</p>
 </blockquote>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-17-300x249.png" /></p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-14-1024x723.png" /></p>
 <p>Now in the next step, we will attach the service project called “Service Project A” to the shared VPC.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-15-1024x548.png" /></p>
-<p>Select the name of the service project from the shared VPC UI as shown below</p>
+<p>Select the name of the service project from the shared VPC UI as shown below.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-16-827x1024.png" /></p>
-<p>Finally you can see in the following screen that Service Project is successfully attached with the Shared VPC and all subnets are being shared</p>
+<p>Finally, you can see in the following screen that the Service Project is successfully attached to the Shared VPC and all subnets are being shared.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-18-1024x559.png" /></p>
-<p>Following screen shot shows the view from the Service Project-A side of the house. You can see the networks shared to this service project. Now the compute resources can consume these subnets.</p>
+<p>The following screenshot shows the view from the Service Project-A side of the house. You can see the networks shared to this service project. Now the compute resources can consume these subnets.</p>
 <p><img alt="" src="/blog/images/gcp-shared-vpc-concepts/image-20-1024x567.png" /></p>
       </div>
 

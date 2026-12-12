@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Every public Cloud is drastically different. The networking and security are 180 degrees apart from each other. We need a normalizer. That normalizer is #Aviatrix. Google Cloud (GCP) The solution described below shows how to implement NLB based ingress in Google Cloud. For this design, credit goes t">
-  <title>Protect Internet Facing Applications with Firewalls in Public Cloud – Ingress Traffic Design · NetJoints</title>
+  <meta name="description" content="Every public Cloud is drastically different. The networking and security are 180 degrees apart from each other. We need a normalizer. That normalizer is #Aviatrix. Google Cloud (GCP) The solution described below shows how to implement NLB-based ingress in Google Cloud. For this design, credit goes t">
+  <title>Protect Internet-Facing Applications with Firewalls in Public Cloud – Ingress Traffic Design · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,8 @@
 
   <link rel="canonical" href="https://netjoints.com/blog/protect-internet-facing-applications-with-firewalls-in-public-cloud-ingress-traffic-design/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Protect Internet Facing Applications with Firewalls in Public Cloud – Ingress Traffic Design">
-  <meta property="og:description" content="Every public Cloud is drastically different. The networking and security are 180 degrees apart from each other. We need a normalizer. That normalizer is #Aviatrix. Google Cloud (GCP) The solution described below shows how to implement NLB based ingress in Google Cloud. For this design, credit goes t">
+  <meta property="og:title" content="Protect Internet-Facing Applications with Firewalls in Public Cloud – Ingress Traffic Design">
+  <meta property="og:description" content="Every public Cloud is drastically different. The networking and security are 180 degrees apart from each other. We need a normalizer. That normalizer is #Aviatrix. Google Cloud (GCP) The solution described below shows how to implement NLB-based ingress in Google Cloud. For this design, credit goes t">
   <meta property="og:url" content="https://netjoints.com/blog/protect-internet-facing-applications-with-firewalls-in-public-cloud-ingress-traffic-design/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -84,17 +84,17 @@
         <time datetime="2023-01-03">January 3, 2023</time>
       </div>
 
-      <h1 class="blog-title">Protect Internet Facing Applications with Firewalls in Public Cloud – Ingress Traffic Design</h1>
+      <h1 class="blog-title">Protect Internet-Facing Applications with Firewalls in Public Cloud – Ingress Traffic Design</h1>
 
       
 
       <div class="blog-content">
         <p>Every public Cloud is drastically different. The networking and security are 180 degrees apart from each other. We need a normalizer. That normalizer is #Aviatrix.</p>
 <h2><strong>Google Cloud (GCP)</strong></h2>
-<p>The solution described below shows how to implement NLB based ingress in Google Cloud.</p>
+<p>The solution described below shows how to implement NLB-based ingress in Google Cloud.</p>
 <p>For this design, credit goes to <a href="https://www.linkedin.com/in/adam-stipkovits/">Adam Stipkovits</a> for deploying and verifying in the lab.</p>
-<p>Note that in NLB based deployment is GCP the original source address is preserved. The firewall then has to NAT the traffic source to its LAN interface IP, so that’s where the original source IP is lost.</p>
-<p>For HTTP/HTTPS load balancing HTTP(S) load balancer with Network, Endpoint groups could be another option although that doesn’t preserve source IP address.</p>
+<p>Note that in an NLB-based deployment in GCP, the original source address is preserved. The firewall then has to NAT the traffic source to its LAN interface IP, so that’s where the original source IP is lost.</p>
+<p>For HTTP/HTTPS load balancing, an HTTP(S) load balancer with Network Endpoint groups could be another option, although that doesn’t preserve the source IP address.</p>
 <p>Today you cannot put an HTTP(S) or another form of a load balancer into a Spoke as load balancers in GCP are not tied to a Subnet and would deliver traffic directly to backend services instead of Spoke gateways. A third-party appliance, like F5/Nginx, could be used to do this in a Spoke network if needed.</p>
       </div>
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aviatrix solution can take care of networking, security and network segmentation for workloads deployed in public clouds by deploying transit networking solution using Aviatrix transit and spoke gateways. It is a standard and stamp-out (copy/paste and repeat) design that is applicable to any public ">
-  <title>Multi-Cloud Transit Design: Interworking  with On-Prem and/or Cloud  Devices/Services · NetJoints</title>
+  <meta name="description" content="The Aviatrix solution can take care of networking, security and network segmentation for workloads deployed in public clouds by deploying a transit networking solution using Aviatrix transit and spoke gateways. It is a standard and stamp-out (copy/paste and repeat) design that is applicable to any public ">
+  <title>Multi-Cloud Transit Design: Interworking with On-Prem and/or Cloud Devices/Services · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,8 @@
 
   <link rel="canonical" href="https://netjoints.com/blog/connecting-aviatrix-gateway-to-cisco-csr-in-the-same-aws-vpc/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Multi-Cloud Transit Design: Interworking  with On-Prem and/or Cloud  Devices/Services">
-  <meta property="og:description" content="Aviatrix solution can take care of networking, security and network segmentation for workloads deployed in public clouds by deploying transit networking solution using Aviatrix transit and spoke gateways. It is a standard and stamp-out (copy/paste and repeat) design that is applicable to any public ">
+  <meta property="og:title" content="Multi-Cloud Transit Design: Interworking with On-Prem and/or Cloud Devices/Services">
+  <meta property="og:description" content="The Aviatrix solution can take care of networking, security and network segmentation for workloads deployed in public clouds by deploying a transit networking solution using Aviatrix transit and spoke gateways. It is a standard and stamp-out (copy/paste and repeat) design that is applicable to any public ">
   <meta property="og:url" content="https://netjoints.com/blog/connecting-aviatrix-gateway-to-cisco-csr-in-the-same-aws-vpc/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -84,37 +84,37 @@
         <time datetime="2019-10-01">October 1, 2019</time>
       </div>
 
-      <h1 class="blog-title">Multi-Cloud Transit Design: Interworking  with On-Prem and/or Cloud  Devices/Services</h1>
+      <h1 class="blog-title">Multi-Cloud Transit Design: Interworking with On-Prem and/or Cloud Devices/Services</h1>
 
       
 
       <div class="blog-content">
-        <p>Aviatrix solution can take care of networking, security and network segmentation for workloads deployed in public clouds by deploying transit networking solution using Aviatrix transit and spoke gateways. It is a standard and stamp-out (copy/paste and repeat) design that is applicable to any public cloud (e.g AWS, GCP, Azure and OCI).</p>
-<p>There are situation when there is a need to connect to 3rd party devices or services to exchange routes or to provide additional connectivity. These services and devices could be in the Public Cloud or On-Premise. In those situation the Aviatrix transit can also connect to those devices and services in secure and encrypted fashion (e.g using L3 IPSec).</p>
+        <p>The Aviatrix solution can take care of networking, security and network segmentation for workloads deployed in public clouds by deploying a transit networking solution using Aviatrix transit and spoke gateways. It is a standard and stamp-out (copy/paste and repeat) design that is applicable to any public cloud (e.g. AWS, GCP, Azure and OCI).</p>
+<p>There are situations when there is a need to connect to 3rd party devices or services to exchange routes or to provide additional connectivity. These services and devices could be in the Public Cloud or On-Premise. In those situations, the Aviatrix transit can also connect to those devices and services in a secure and encrypted fashion (e.g. using L3 IPSec).</p>
 <h2>Customer Scenario</h2>
-<p>Following topology demonstrate a scenario where a business is using Cisco CSR (could be any service or instance from any vendor that supports IPSec) in the Cloud to terminate LISP. By virtue of using LISP, the business is forced into a sub-optimal design where an additional hop is necessary.</p>
+<p>The following topology demonstrates a scenario where a business is using Cisco CSR (could be any service or instance from any vendor that supports IPSec) in the Cloud to terminate LISP. By virtue of using LISP, the business is forced into a sub-optimal design where an additional hop is necessary.</p>
 <p><img alt="" src="/blog/images/connecting-aviatrix-gateway-to-cisco-csr-in-the-same-aws-vpc/image-7.png" /></p>
 <h2>Aviatrix Setup</h2>
 <blockquote>
-<p>For this setup we are assuming that you have already deployed Cisco CSR from AWS marketplace</p>
+<p>For this setup we are assuming that you have already deployed the Cisco CSR from the AWS marketplace.</p>
 </blockquote>
 <ul>
-<li>Created Transit VPC and Spoke VPC directly from Aviatrix Controller UI (no need to login to AWS console)</li>
+<li>Created the Transit VPC and Spoke VPC directly from the Aviatrix Controller UI (no need to log in to the AWS console)</li>
 <li>Deployed AVX Transit GW and AVX Spoke GW in their respective VPCs using the Aviatrix Controller UI</li>
-<li>Follow the Aviatrix Transit Networking workflow to connect to external 3rd party device (e.g Cisco CSR)</li>
-<li>For external connectivity eBGP is the preferred option and this is what we are using here</li>
-<li>If you want to connect via static route to external device, it is also possible but then you have to enable “ActiveMesh” on Aviatrix Transit and Spoke Gateways first</li>
+<li>Follow the Aviatrix Transit Networking workflow to connect to an external 3rd-party device (e.g. Cisco CSR)</li>
+<li>For external connectivity, eBGP is the preferred option and this is what we are using here</li>
+<li>If you want to connect via a static route to an external device, it is also possible but then you have to enable “ActiveMesh” on Aviatrix Transit and Spoke Gateways first</li>
 <li>Attached Spoke-VPC to Transit-VPC</li>
 </ul>
 <h2>Build the IPSec Tunnel From Aviatrix Transit Gateway to Cisco CSR</h2>
-<p>Configure Aviatrix Controller as shown below</p>
+<p>Configure the Aviatrix Controller as shown below.</p>
 <p><img alt="" src="/blog/images/connecting-aviatrix-gateway-to-cisco-csr-in-the-same-aws-vpc/image-3.png" /></p>
-<p>Notice we are using the default IPSec Algorithms. My recommendation is to start with the default and change after if needed</p>
-<p>After you have done the setup as above, you will notice an entry in the Site2Cloud (S2C) section of AVX-Controller automatically (The screenshot shows tunnel UP which is not correct. The tunnel will be in the down state at this time)</p>
+<p>Notice we are using the default IPSec Algorithms. My recommendation is to start with the default and change it later if needed.</p>
+<p>After you have done the setup as above, you will notice an entry in the Site2Cloud (S2C) section of the AVX-Controller automatically (the screenshot shows the tunnel UP, which is not correct. The tunnel will be in the down state at this time.)</p>
 <p><img alt="" src="/blog/images/connecting-aviatrix-gateway-to-cisco-csr-in-the-same-aws-vpc/image-5.png" /></p>
 <p>Click on the Name above and download the IPSec config.</p>
 <p><img alt="" src="/blog/images/connecting-aviatrix-gateway-to-cisco-csr-in-the-same-aws-vpc/image-6.png" /></p>
-<p>Use Generic as vendor.</p>
+<p>Use Generic as the vendor.</p>
 <pre><code>Aviatrix Site2Cloud configuration. 
  This connection has a single IPsec tunnel between customer  gateway and Aviatrix gateway in the cloud.
  Tunnel #1
@@ -332,7 +332,7 @@ end
 ip-10-60-0-89#
 </code></pre>
 <h2>BGP Working Config. with address-family ipv4</h2>
-<p>The configuration above uses the vpn4 as address family. You can also make it work with ipv4 address family</p>
+<p>The configuration above uses vpnv4 as the address family. You can also make it work with the ipv4 address family.</p>
 <pre><code>router bgp 65002
  bgp log-neighbor-changes
  neighbor 169.254.48.98 remote-as 65003
@@ -352,8 +352,8 @@ ip-10-60-0-89#
 <p><img alt="" src="/blog/images/connecting-aviatrix-gateway-to-cisco-csr-in-the-same-aws-vpc/screen-shot-2019-10-16-at-2.10.52-am.png" /></p>
 <p>Aviatrix Transit GW receives 10.61.0.0/24 advertised by Cisco CSR</p>
 <h2>Conclusion</h2>
-<p>Aviatrix Transit Gateway workflow allows direct connectivity from Transit Gateway to 3rd party devices. The standard IPSec protocols allows Aviatrix Transit Gateway to connect to any devices supporting IPSec. These devices could be in the same Public Cloud, a different Public Cloud or to the On-Prem devices.</p>
-<p>The workflow based implementation allows ease of use and reduces time to market.</p>
+<p>Aviatrix Transit Gateway workflow allows direct connectivity from Transit Gateway to 3rd party devices. The standard IPSec protocols allow the Aviatrix Transit Gateway to connect to any device supporting IPSec. These devices could be in the same Public Cloud, a different Public Cloud, or On-Prem.</p>
+<p>The workflow-based implementation allows ease of use and reduces time to market.</p>
       </div>
 
       

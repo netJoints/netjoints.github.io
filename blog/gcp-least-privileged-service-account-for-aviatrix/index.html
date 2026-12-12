@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aviatrix controller provides unified control and management plane for Google Cloud. Aviatrix allows enterprises to on-board hundreds of GCP projects/accounts into the controller. Once these projects are on-boarded, Aviatrix controller is intelligent to control and manage networking and security acro">
+  <meta name="description" content="Aviatrix controller provides a unified control and management plane for Google Cloud. Aviatrix allows enterprises to on-board hundreds of GCP projects/accounts into the controller. Once these projects are on-boarded, the Aviatrix controller is intelligent enough to control and manage networking and security acro">
   <title>GCP Least Privileged Service Account for Aviatrix · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-least-privileged-service-account-for-aviatrix/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GCP Least Privileged Service Account for Aviatrix">
-  <meta property="og:description" content="Aviatrix controller provides unified control and management plane for Google Cloud. Aviatrix allows enterprises to on-board hundreds of GCP projects/accounts into the controller. Once these projects are on-boarded, Aviatrix controller is intelligent to control and manage networking and security acro">
+  <meta property="og:description" content="Aviatrix controller provides a unified control and management plane for Google Cloud. Aviatrix allows enterprises to on-board hundreds of GCP projects/accounts into the controller. Once these projects are on-boarded, the Aviatrix controller is intelligent enough to control and manage networking and security acro">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-least-privileged-service-account-for-aviatrix/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,10 +89,10 @@
       
 
       <div class="blog-content">
-        <p>Aviatrix controller provides unified control and management plane for Google Cloud. Aviatrix allows enterprises to on-board hundreds of GCP projects/accounts into the controller. Once these projects are on-boarded, Aviatrix controller is intelligent to control and manage networking and security across those projects.</p>
-<p>On the Aviatrix document page one of the options is to use the “Editor” service account to on-board the project.</p>
+        <p>Aviatrix controller provides a unified control and management plane for Google Cloud. Aviatrix allows enterprises to on-board hundreds of GCP projects/accounts into the controller. Once these projects are on-boarded, the Aviatrix controller is intelligent enough to control and manage networking and security across those projects.</p>
+<p>On the Aviatrix documentation page, one of the options is to use the “Editor” service account to on-board the project.</p>
 <p><a href="https://docs.aviatrix.com/HowTos/CreateGCloudAccount.html">https://docs.aviatrix.com/HowTos/CreateGCloudAccount.html</a></p>
-<p>This might not be desirable for many enterprises as they would want to use least privileged service account credentials. In such a situation Aviatrix recommendation is to have at least following roles assigned to service account so that Aviatrix can perform its functions properly. For instance managing the compute resources, route tables, firewall rules, shared service vpc network etc.</p>
+<p>This might not be desirable for many enterprises as they would want to use least privileged service account credentials. In such a situation, Aviatrix&rsquo;s recommendation is to have at least the following roles assigned to the service account so that Aviatrix can perform its functions properly. For instance, managing the compute resources, route tables, firewall rules, shared service vpc network etc.</p>
 <ul>
 <li>Compute Admin</li>
 <li>Service Account User</li>

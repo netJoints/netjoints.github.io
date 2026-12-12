@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The requires only single VPC for testing purposes Aviatrix ingress filtering gateway (aka public subnet filter PSF) is deployed in the public subnet External ALB deployed in the same public subnet as AVX-PSF-GW WordPress App was launched in the non-routable private subnet (vpc2-subnet1) Bonus testin">
+  <meta name="description" content="The setup requires only a single VPC for testing purposes Aviatrix ingress filtering gateway (aka public subnet filter PSF) is deployed in the public subnet External ALB is deployed in the same public subnet as AVX-PSF-GW The WordPress app was launched in the non-routable private subnet (vpc2-subnet1) Bonus testin">
   <title>Aviatrix Ingress Filtering Deployment with AWS ALB (Application Load Balancer) · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/aviatrix-ingress-filtering-deployment-with-aws-alb/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aviatrix Ingress Filtering Deployment with AWS ALB (Application Load Balancer)">
-  <meta property="og:description" content="The requires only single VPC for testing purposes Aviatrix ingress filtering gateway (aka public subnet filter PSF) is deployed in the public subnet External ALB deployed in the same public subnet as AVX-PSF-GW WordPress App was launched in the non-routable private subnet (vpc2-subnet1) Bonus testin">
+  <meta property="og:description" content="The setup requires only a single VPC for testing purposes Aviatrix ingress filtering gateway (aka public subnet filter PSF) is deployed in the public subnet External ALB is deployed in the same public subnet as AVX-PSF-GW The WordPress app was launched in the non-routable private subnet (vpc2-subnet1) Bonus testin">
   <meta property="og:url" content="https://netjoints.com/blog/aviatrix-ingress-filtering-deployment-with-aws-alb/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,18 +90,18 @@
 
       <div class="blog-content">
         <ul>
-<li>The requires only single VPC for testing purposes</li>
+<li>The setup requires only a single VPC for testing purposes</li>
 <li>Aviatrix ingress filtering gateway (aka public subnet filter PSF) is deployed in the public subnet</li>
-<li>External ALB deployed in the same public subnet as AVX-PSF-GW</li>
-<li>WordPress App was launched in the non-routable private subnet (vpc2-subnet1)</li>
-<li>Bonus testing with Internal ALB</li>
-<li>Test Windows EC2 was launched in a private subnet (vpc2-subnet2).</li>
-<li>A pubic IP address was assigned so I can RDP into it and test the internal ALB functionality</li>
-<li>The 0/0 route table pointed to eni of PSF-GW which acts as a NAT-GW for not only to bring the traffic in but also to send out towards the public Internet</li>
+<li>The external ALB is deployed in the same public subnet as AVX-PSF-GW</li>
+<li>The WordPress app was launched in the non-routable private subnet (vpc2-subnet1)</li>
+<li>Bonus testing with an internal ALB</li>
+<li>A test Windows EC2 was launched in a private subnet (vpc2-subnet2).</li>
+<li>A public IP address was assigned so I can RDP into it and test the internal ALB functionality</li>
+<li>The 0/0 route table pointed to the eni of PSF-GW, which acts as a NAT-GW not only to bring the traffic in but also to send it out towards the public Internet</li>
 </ul>
-<p>Following is the final topology</p>
+<p>The following is the final topology</p>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-32.png" /></p>
-<h2>Deployment Screen Shots with External ALB</h2>
+<h2>Deployment Screenshots with External ALB</h2>
 <h3>Aviatrix PSF GW Deployment</h3>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-11.png" /></p>
 <pre><code>General Info
@@ -157,11 +157,11 @@ Subnet Information:
 <p>AWS VPC2 was used for this configuration.</p>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-16.png" />
 <img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-17.png" /></p>
-<p><strong>VPC2 Route Table is shown as follows</strong></p>
+<p><strong>The VPC2 Route Table is shown as follows</strong></p>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-18.png" />
 <img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-19.png" />
 <img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-20.png" /></p>
-<p><strong>Following screen shows VPC2 Route Table. It has an “Ingress Routing” table that was programmed by Aviatrix Controller. Aviatrix uses AWS Ingress Routing feature to deliver this functionality</strong></p>
+<p><strong>The following screen shows the VPC2 Route Table. It has an “Ingress Routing” table that was programmed by the Aviatrix Controller. Aviatrix uses the AWS Ingress Routing feature to deliver this functionality</strong></p>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-21-1024x712.png" />
 <img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-22-1024x676.png" />
 <img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/Screen-Shot-2020-09-21-at-12.59.59-PM-1024x452.png" /></p>
@@ -169,12 +169,12 @@ Subnet Information:
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-23.png" /><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-24-1024x560.png" /></p>
 <p><a href="http://aws-alb-spk2-uswest2-646300588.us-west-2.elb.amazonaws.com">Click here</a> to access the WordPress App using the External ALB. This link will not work after my test lab is destroyed.</p>
 <h2>Internal ALB Configuration</h2>
-<p>This step is optional and only required if some internal team wants to access the same farm of web-server behind the ALB.</p>
+<p>This step is optional and only required if some internal team wants to access the same farm of web servers behind the ALB.</p>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-25.png" />
 <img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-26.png" />
 <img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-27-1024x514.png" /></p>
 <h3>Testing for Internal ALB</h3>
-<p>Following WordPress EC2 was deployed for testing</p>
+<p>The following WordPress EC2 was deployed for testing</p>
 <pre><code>AMI ID  ami-02ddad6f7544a1442
 Platform details  Linux/UNIX
 AMI name  bitnami-wordpress-5.5.1-0-linux-debian-10-x86_64-hvm-ebs-7d426cb7-9522-4dd7-a56b-55dd8cc1c8d0-ami-06dd595c4559434b3.4
@@ -182,9 +182,9 @@ Termination protection Disabled
 Launch time  Mon Sep 21 2020 01:03:16 GMT-0700 (Pacific Daylight Time) (about 12 hours)
 AMI location  aws-marketplace/bitnami-wordpress-5.5.1-0-linux-debian-10-x86_64-hvm-ebs-7d426cb7-9522-4dd7-a56b-55dd8cc1c8d0-ami-06dd595c4559434b3.4
 </code></pre>
-<p>I did RDP into the Windows jumb machine and did a traceroute. It shows that I am routed internally and not going towards the Internet</p>
+<p>I did RDP into the Windows jump machine and did a traceroute. It shows that I am routed internally and not going towards the Internet</p>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-29.png" /></p>
-<p>From the same jumb box machine I used browser to access wordpress using the internal ALB</p>
+<p>From the same jump box machine, I used a browser to access WordPress using the internal ALB</p>
 <p><a href="http://internal-aws-alb-internal-spk2-uswest2-1069035580.us-west-2.elb.amazonaws.com" title="http://internal-aws-alb-internal-spk2-uswest2-1069035580.us-west-2.elb.amazonaws.com">http://internal-aws-alb-internal-spk2-uswest2-1069035580.us-west-2.elb.amazonaws.com</a></p>
 <p><img alt="" src="/blog/images/aviatrix-ingress-filtering-deployment-with-aws-alb/image-30.png" /></p>
       </div>

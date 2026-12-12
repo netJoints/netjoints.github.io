@@ -90,12 +90,12 @@
 
       <div class="blog-content">
         <p>Kickstart deploys cloud and multi-cloud networks in minutes without any effort. Once the hub/spoke transit network is built in the cloud, it will act as a core networking layer on which one can add more use-cases as needed later.</p>
-<p>The lightweight automation script deploys an Aviatrix controller and an Aviatrix transit architecture in AWS (and optionally in Azure). Everything is self-contained in a docker image. You do not need to install anything besides <strong>docker run time on your laptop/desktop/VM/instance</strong>.</p>
+<p>The lightweight automation script deploys an Aviatrix controller and an Aviatrix transit architecture in AWS (and optionally in Azure). Everything is self-contained in a docker image. You do not need to install anything besides <strong>docker runtime on your laptop/desktop/VM/instance</strong>.</p>
 <h2><a href="https://community.aviatrix.com/t/g9hx9jh#important-note">Important Note</a></h2>
 <ul>
-<li>This tool works the best for brand new Aviatrix Controller deployment</li>
-<li>It is not recommended to launch the controller if one deployed already</li>
-<li>If you have previously deployed Aviatrix Controller under the AWS account, you will receive the following errors. You need to manually remove those roles and policies before moving forward</li>
+<li>This tool works best for a brand-new Aviatrix Controller deployment</li>
+<li>It is not recommended to launch the controller if one is already deployed</li>
+<li>If you have previously deployed an Aviatrix Controller under the AWS account, you will receive the following errors. You need to manually remove those roles and policies before moving forward</li>
 </ul>
 <pre><code>Error: Error creating IAM Role aviatrix-role-ec2: EntityAlreadyExists: Role with name aviatrix-role-ec2 already exists.
 Error: Error creating IAM Role aviatrix-role-app: EntityAlreadyExists: Role with name aviatrix-role-app already exists.
@@ -103,14 +103,14 @@ Error: Error creating IAM policy aviatrix-assume-role-policy: EntityAlreadyExist
 Error: Error creating IAM policy aviatrix-app-policy: EntityAlreadyExists: A policy called aviatrix-app-policy already exists. Duplicate names are not allowed.
 </code></pre>
 <h2><a href="https://community.aviatrix.com/t/g9hx9jh#brief-deployment-instructions">Brief Deployment Instructions</a></h2>
-<p>Before you start the deployment process, you need to do/have following</p>
+<p>Before you start the deployment process, you need to do/have the following</p>
 <ol>
 <li>AWS accounts with root access</li>
 <li>AWS Access Key ID</li>
 <li>AWS Secret Access Key</li>
 <li>AWS Keypair name (for the test EC2 instances) in the region (default region in standard mode is us-east-2) where you are planning to deploy the Spoke VPCs</li>
 <li>Subscribe to Aviatrix Controller software in the AWS marketplace</li>
-<li><a href="https://www.docker.com/products/docker-desktop">Install Dockers</a> and make sure Docker Desktop is running in your Mac / Linux or Windows Laptop, Desktop, VM, or EC2 during the deployment process</li>
+<li><a href="https://www.docker.com/products/docker-desktop">Install Docker</a> and make sure Docker Desktop is running on your Mac / Linux or Windows laptop, desktop, VM, or EC2 during the deployment process</li>
 <li>Run the following CLI commands on your laptop, desktop, VM, or EC2</li>
 <li><strong>% docker volume create TF</strong></li>
 <li><strong>% docker run -v TF:/root -p 5000:5000 -d aviatrix/kickstart-gui</strong></li>
@@ -146,12 +146,12 @@ shahzadali@shahzad-ali ~ %
 <p><img alt="" src="/blog/images/aviatrix-kickstart-spin-up-cloud-networks-in-minutes-ui-mode/image.png" /></p>
 <p>The workflow is very simple to follow. The Azure step is optional.</p>
 <p><img alt="" src="/blog/images/aviatrix-kickstart-spin-up-cloud-networks-in-minutes-ui-mode/image-1-598x1024.png" /><img alt="" src="/blog/images/aviatrix-kickstart-spin-up-cloud-networks-in-minutes-ui-mode/image-2-1024x510-1.png" /><img alt="" src="/blog/images/aviatrix-kickstart-spin-up-cloud-networks-in-minutes-ui-mode/Screen-Shot-2020-12-31-at-11.00.11-AM-1024x644.png" /><img alt="" src="/blog/images/aviatrix-kickstart-spin-up-cloud-networks-in-minutes-ui-mode/Screen-Shot-2020-12-31-at-11.03.32-AM.png" /><img alt="" src="/blog/images/aviatrix-kickstart-spin-up-cloud-networks-in-minutes-ui-mode/Screen-Shot-2020-12-31-at-11.18.46-AM.png" /><img alt="" src="/blog/images/aviatrix-kickstart-spin-up-cloud-networks-in-minutes-ui-mode/Screen-Shot-2020-12-31-at-11.26.57-AM.png" /></p>
-<p>After that you should skip step 6 and 7. This will complete the deployment</p>
+<p>After that, you should skip steps 6 and 7. This will complete the deployment</p>
 <h2>Troubleshooting</h2>
 <ul>
 <li>The debug option in the UI provides the logs</li>
 <li>You can also use this URL <a href="http://0.0.0.0:5000/api/v1.0/get-statestatus">http://0.0.0.0:5000/api/v1.0/get-statestatus</a></li>
-<li>For checking the logs inside the container itself follow these steps</li>
+<li>To check the logs inside the container itself, follow these steps</li>
 </ul>
 <pre><code>### Find the container process name using the docker ps commmand ###
 shahzadali@shahzad-ali ~ % docker ps

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="If you get above error, you must view the CloudWatch logs to know exactly the issue. Or you can use following CLI command to see it on terminal In my case I was getting this error The resolution was to run the following command Get the Agent Status Command">
+  <meta name="description" content="If you get the above error, you must view the CloudWatch logs to know exactly the issue. Or you can use the following CLI command to see it on the terminal In my case, I was getting this error The resolution was to run the following command Get the Agent Status Command">
   <title>Troubleshooting AWS Bedrock AgentCore · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/troubleshooting-aws-bedrock-agentcore/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Troubleshooting AWS Bedrock AgentCore">
-  <meta property="og:description" content="If you get above error, you must view the CloudWatch logs to know exactly the issue. Or you can use following CLI command to see it on terminal In my case I was getting this error The resolution was to run the following command Get the Agent Status Command">
+  <meta property="og:description" content="If you get the above error, you must view the CloudWatch logs to know exactly the issue. Or you can use the following CLI command to see it on the terminal In my case, I was getting this error The resolution was to run the following command Get the Agent Status Command">
   <meta property="og:url" content="https://netjoints.com/blog/troubleshooting-aws-bedrock-agentcore/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -131,11 +131,11 @@ Starting CodeBuild build (this may take several minutes)...
 ❌ CodeBuild failed with status: FAILED
 </code></pre>
 <hr />
-<p>If you get above error, you must view the CloudWatch logs to know exactly the issue.</p>
-<p>Or you can use following CLI command to see it on terminal</p>
+<p>If you get the above error, you must view the CloudWatch logs to know exactly the issue.</p>
+<p>Or you can use the following CLI command to see it on the terminal:</p>
 <p>aws logs tail /aws/codebuild/bedrock-agentcore-finops_supervisor_ai_agent-builder –follow<br />
 –format short –profile=agentic-ai</p>
-<p>In my case I was getting this error</p>
+<p>In my case, I was getting this error:</p>
 <pre><code>2025-10-18T06:08:04 The push refers to repository [513826297540.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-finops_supervisor_ai_agent]
 2025-10-18T06:08:04 136c310d0a77: Preparing
 2025-10-18T06:08:04 40fe41b4a47c: Preparing
@@ -169,7 +169,7 @@ Starting CodeBuild build (this may take several minutes)...
 2025-10-18T06:08:04 [Container] 2025/10/18 06:08:04.179758 Phase complete: UPLOAD_ARTIFACTS State: SUCCEEDED
 2025-10-18T06:08:04 [Container] 2025/10/18 06:08:04.179765 Phase context status code:  Message:
 </code></pre>
-<p>The resolution was to run the following command</p>
+<p>The resolution was to run the following command:</p>
 <pre><code># Attach AWS managed ECR policy
 aws iam attach-role-policy \
   --role-name AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-4e93752fa7 \

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aviatrix Gateway VM Type Throughput n1-highcpu-4 3.12Gbps n1-highcpu-8 6.54Gbps n1-highcpu-16 11.58Gbps n1-highcpu-32 19.97Gbps How does Aviatrix GCP HPE work? Aviatrix HPE utilizes native peering and multiple tunnels to provide higher throughput GCP HPE can also work with /24 subnet scheme. Control">
+  <meta name="description" content="Aviatrix Gateway VM Type Throughput n1-highcpu-4 3.12Gbps n1-highcpu-8 6.54Gbps n1-highcpu-16 11.58Gbps n1-highcpu-32 19.97Gbps How does Aviatrix GCP HPE work? Aviatrix HPE utilizes native peering and multiple tunnels to provide higher throughput. GCP HPE can also work with a /24 subnet scheme. Control">
   <title>GCP High Performance Encryption · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-high-performance-encryption/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GCP High Performance Encryption">
-  <meta property="og:description" content="Aviatrix Gateway VM Type Throughput n1-highcpu-4 3.12Gbps n1-highcpu-8 6.54Gbps n1-highcpu-16 11.58Gbps n1-highcpu-32 19.97Gbps How does Aviatrix GCP HPE work? Aviatrix HPE utilizes native peering and multiple tunnels to provide higher throughput GCP HPE can also work with /24 subnet scheme. Control">
+  <meta property="og:description" content="Aviatrix Gateway VM Type Throughput n1-highcpu-4 3.12Gbps n1-highcpu-8 6.54Gbps n1-highcpu-16 11.58Gbps n1-highcpu-32 19.97Gbps How does Aviatrix GCP HPE work? Aviatrix HPE utilizes native peering and multiple tunnels to provide higher throughput. GCP HPE can also work with a /24 subnet scheme. Control">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-high-performance-encryption/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -117,12 +117,12 @@
 </tbody>
 </table>
 <h2>How does Aviatrix GCP HPE work?</h2>
-<p>Aviatrix HPE utilizes native peering and multiple tunnels to provide higher throughput</p>
-<p>GCP HPE can also work with /24 subnet scheme.</p>
-<p>Controller builds native peering</p>
+<p>Aviatrix HPE utilizes native peering and multiple tunnels to provide higher throughput.</p>
+<p>GCP HPE can also work with a /24 subnet scheme.</p>
+<p>The Controller builds native peering.</p>
 <p><img alt="" src="/blog/images/gcp-high-performance-encryption/image-14-1024x265.png" /></p>
 <h3>GCP Transit Gateway Details</h3>
-<p>Following is the output from the Aviatrix Transit GW. Notice the number of tunnels interfaces (14 in this case due to the size of the VM we have selected) created inside the GW.</p>
+<p>The following is the output from the Aviatrix Transit GW. Notice the number of tunnel interfaces (14 in this case due to the size of the VM we have selected) created inside the GW.</p>
 <pre><code>Name: gcp-transit-gw-uscentral1
 
 eth0: flags=4163 mtu 1460
@@ -270,7 +270,7 @@ RX errors 0 dropped 0 overruns 0 frame 0
 TX packets 0 bytes 0 (0.0 B)
 TX errors 9 dropped 0 overruns 0 carrier 9 collisions 0
 </code></pre>
-<p>Following output shows the transit gw route table for HPE config.</p>
+<p>The following output shows the transit gw route table for the HPE config.</p>
 <table>
 <thead>
 <tr>

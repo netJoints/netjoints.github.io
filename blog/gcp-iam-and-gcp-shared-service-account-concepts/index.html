@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GCP Shared Service Account Pain Point Circumvention of Security Protocols: One of the pain points in GCP is the standing access for GCP Service Account. This could be very challenging and it could necessitate the need for a tool to control standing access in GCP. Because if you think about it, that ">
+  <meta name="description" content="GCP Shared Service Account Pain Point Circumvention of Security Protocols: One of the pain points in GCP is the standing access for GCP Service Accounts. This could be very challenging, and it could necessitate the need for a tool to control standing access in GCP. Because if you think about it, the ">
   <title>GCP IAM and GCP Shared Service Account Concepts · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-iam-and-gcp-shared-service-account-concepts/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GCP IAM and GCP Shared Service Account Concepts">
-  <meta property="og:description" content="GCP Shared Service Account Pain Point Circumvention of Security Protocols: One of the pain points in GCP is the standing access for GCP Service Account. This could be very challenging and it could necessitate the need for a tool to control standing access in GCP. Because if you think about it, that ">
+  <meta property="og:description" content="GCP Shared Service Account Pain Point Circumvention of Security Protocols: One of the pain points in GCP is the standing access for GCP Service Accounts. This could be very challenging, and it could necessitate the need for a tool to control standing access in GCP. Because if you think about it, the ">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-iam-and-gcp-shared-service-account-concepts/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -90,20 +90,20 @@
 
       <div class="blog-content">
         <h2>GCP Shared Service Account Pain Point</h2>
-<p><strong>Circumvention of Security Protocols</strong>: One of the pain points in GCP is the standing access for GCP Service Account. This could be very challenging and it could necessitate the need for a tool to control standing access in GCP. Because if you think about it, that the individual account have more granular controls, auditing and MFA that are lost when a developer uses a GCP shared service account.</p>
+<p><strong>Circumvention of Security Protocols</strong>: One of the pain points in GCP is the standing access for GCP Service Accounts. This could be very challenging, and it could necessitate the need for a tool to control standing access in GCP. Because if you think about it, the individual accounts have more granular controls, auditing and MFA that are lost when a developer uses a GCP shared service account.</p>
 <p><strong>Principle of Least Privilege</strong>:  A single service account often has broad permissions, creating a security risk if compromised.</p>
 <p><strong>Access Management Challenges</strong>: Managing and revoking access for numerous service accounts across different projects and developers is administratively complex and prone to error.</p>
 <h2>Main Pain Point</h2>
 <ul>
-<li>Developers use shared service accounts and those accounts have a excessive permissions and more importantly standing permissions.</li>
-<li>Developer use those service accounts using CLI. Developers use the JASON file that is long standing. Or they. grant the impersonation rights. JASON is more common.</li>
-<li>When a GCP developers uses a JSON file, they are directly using a <strong>service account key</strong>. This key is a static, long-lived credential.</li>
+<li>Developers use shared service accounts and those accounts have excessive permissions and, more importantly, standing permissions.</li>
+<li>Developers use those service accounts using the CLI. Developers use the JSON file that is long-standing. Or they grant the impersonation rights. JSON is more common.</li>
+<li>When a GCP developer uses a JSON file, they are directly using a <strong>service account key</strong>. This key is a static, long-lived credential.</li>
 <li><strong>GCP Service account impersonation</strong> is a more secure method where a user’s personal identity is used to temporarily “act as” a service account. This avoids the security risks of static key files.</li>
 </ul>
 <h3>GCP How Impersonation Works</h3>
 <ul>
 <li><strong>Principal and Target</strong>: Impersonation involves two identities: the authenticated principal (a developer’s user account) and the target service account.</li>
-<li><strong>Permission Check</strong>: The developer’s user account must have the roles/iam.serviceAccountTokenCreatorpermission on the target service account. This permission allows them to create short-lived credentials for that service account.</li>
+<li><strong>Permission Check</strong>: The developer’s user account must have the roles/iam.serviceAccountTokenCreator permission on the target service account. This permission allows them to create short-lived credentials for that service account.</li>
 <li><strong>Requesting Credentials</strong>: The developer’s tool (like the gcloud CLI) uses their personal credentials to request a temporary access token from GCP for the target service account.</li>
 <li><strong>Using the Token</strong>: The tool then uses this short-lived token to access GCP services, inheriting the permissions of the service account. The developer never touches a static key file.</li>
 </ul>
@@ -149,7 +149,7 @@
 </tr>
 </tbody>
 </table>
-<p>Impersonation method is the modern, more secure way to provide developers with the necessary access to services like Pub/Sub or Cloud Storage without exposing long-lived, high-risk credentials.</p>
+<p>The impersonation method is the modern, more secure way to provide developers with the necessary access to services like Pub/Sub or Cloud Storage without exposing long-lived, high-risk credentials.</p>
       </div>
 
       

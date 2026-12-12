@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Azure PIM (Privilege Identity Management) is a valuable tool, but can it truly meet the comprehensive Privileged Access Management (PAM) requirements of modern enterprises? This article explores its capabilities and limitations. Key Use Cases Azure PIM Does Not Fully Address: Here are a few examples">
+  <meta name="description" content="Azure PIM (Privileged Identity Management) is a valuable tool, but can it truly meet the comprehensive Privileged Access Management (PAM) requirements of modern enterprises? This article explores its capabilities and limitations. Key Use Cases Azure PIM Does Not Fully Address: Here are a few examples">
   <title>Azure PIM: Key Differences You Need to Know · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/azure-pim-vs-cpam-key-differences-you-need-to-know/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Azure PIM: Key Differences You Need to Know">
-  <meta property="og:description" content="Azure PIM (Privilege Identity Management) is a valuable tool, but can it truly meet the comprehensive Privileged Access Management (PAM) requirements of modern enterprises? This article explores its capabilities and limitations. Key Use Cases Azure PIM Does Not Fully Address: Here are a few examples">
+  <meta property="og:description" content="Azure PIM (Privileged Identity Management) is a valuable tool, but can it truly meet the comprehensive Privileged Access Management (PAM) requirements of modern enterprises? This article explores its capabilities and limitations. Key Use Cases Azure PIM Does Not Fully Address: Here are a few examples">
   <meta property="og:url" content="https://netjoints.com/blog/azure-pim-vs-cpam-key-differences-you-need-to-know/">
   <meta property="og:image" content="https://netjoints.com/blog/images/azure-pim-vs-cpam-key-differences-you-need-to-know/cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -91,16 +91,16 @@
       
 
       <div class="blog-content">
-        <p>Azure PIM (Privilege Identity Management) is a valuable tool, but can it truly meet the comprehensive Privileged Access Management (PAM) requirements of modern enterprises? This article explores its capabilities and limitations.</p>
+        <p>Azure PIM (Privileged Identity Management) is a valuable tool, but can it truly meet the comprehensive Privileged Access Management (PAM) requirements of modern enterprises? This article explores its capabilities and limitations.</p>
 <h2>Key Use Cases Azure PIM Does Not Fully Address:</h2>
 <p>Here are a few examples:</p>
 <ul>
-<li>Azure PIM primarily focuses on Azure AD groups and roles. It does not support non-Azure AD groups. For example Azure PIM does not support specific roles within Exchange RBAC or SharePoint RBAC. <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-roles">https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-roles</a></li>
+<li>Azure PIM primarily focuses on Azure AD groups and roles. It does not support non-Azure AD groups. For example, Azure PIM does not support specific roles within Exchange RBAC or SharePoint RBAC. <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-roles">https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-roles</a></li>
 <li>Azure PIM cannot generate ephemeral tokens for JIT sessions. This capability is often required by DevOps users who need a temporary, disposable token along with their JIT entitlement for automated tasks and scripting.</li>
-<li>Azure PIM only allows for adding or removing an existing user ID to a group. Azure PIM cannot make the User ID ephemeral.</li>
+<li>Azure PIM only allows for adding or removing an existing user ID to or from a group. Azure PIM cannot make the user ID ephemeral.</li>
 <li>Azure PIM currently lacks comprehensive management capabilities for non-human identities (like service principals or managed identities) in privileged access scenarios.</li>
 <li>A command-line interface (CLI) option is not a native feature of Azure PIM.</li>
-<li>Azure PIM’s does not work for on-prem Servers, Databases, Networking Devices, Firewalls and Kubernetes. <a href="https://www.reddit.com/r/AZURE/comments/17ha400/azure_pim_with_on_premises_server/">https://www.reddit.com/r/AZURE/comments/17ha400/azure_pim_with_on_premises_server/</a></li>
+<li>Azure PIM does not work for on-prem servers, databases, networking devices, firewalls and Kubernetes. <a href="https://www.reddit.com/r/AZURE/comments/17ha400/azure_pim_with_on_premises_server/">https://www.reddit.com/r/AZURE/comments/17ha400/azure_pim_with_on_premises_server/</a></li>
 </ul>
 <h2><strong>In Summary:</strong></h2>
 <p>While Azure PIM is excellent for managing privileged identities within a purely Azure environment, its design does not inherently extend to multi-cloud or on-premises use cases. This can present significant challenges for organizations with hybrid or multi-cloud strategies looking for a unified PAM solution as they expand beyond Azure.</p>

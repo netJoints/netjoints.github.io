@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Direct Connect (DX) DX is region specific offering It allows On-Prem physical locations to connect to a specific AWS region/location DX supports max of 50 VIFs (including Private and Public) per physical connection DX does not support Transit VIF for AWS-TGW connectivity Direct Connect Gateway (DXGW">
+  <meta name="description" content="Direct Connect (DX) DX is a region-specific offering It allows On-Prem physical locations to connect to a specific AWS region/location DX supports a maximum of 50 VIFs (including Private and Public) per physical connection DX does not support Transit VIF for AWS-TGW connectivity Direct Connect Gateway (DXGW">
   <title>AWS Direct Connect and Direct Connect Gateway Scale Limits · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/aws-direct-connect-and-direct-connect-gateway-limitations/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="AWS Direct Connect and Direct Connect Gateway Scale Limits">
-  <meta property="og:description" content="Direct Connect (DX) DX is region specific offering It allows On-Prem physical locations to connect to a specific AWS region/location DX supports max of 50 VIFs (including Private and Public) per physical connection DX does not support Transit VIF for AWS-TGW connectivity Direct Connect Gateway (DXGW">
+  <meta property="og:description" content="Direct Connect (DX) DX is a region-specific offering It allows On-Prem physical locations to connect to a specific AWS region/location DX supports a maximum of 50 VIFs (including Private and Public) per physical connection DX does not support Transit VIF for AWS-TGW connectivity Direct Connect Gateway (DXGW">
   <meta property="og:url" content="https://netjoints.com/blog/aws-direct-connect-and-direct-connect-gateway-limitations/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -91,41 +91,41 @@
       <div class="blog-content">
         <h2>Direct Connect (DX)</h2>
 <ul>
-<li>DX is region specific offering</li>
+<li>DX is a region-specific offering</li>
 <li>It allows On-Prem physical locations to connect to a specific AWS region/location</li>
-<li>DX supports max of 50 VIFs (including Private and Public) per physical connection</li>
+<li>DX supports a maximum of 50 VIFs (including Private and Public) per physical connection</li>
 <li>DX does not support Transit VIF for AWS-TGW connectivity</li>
 </ul>
 <h2>Direct Connect Gateway (DXGW)</h2>
 <ul>
 <li>Only supports Private and Transit VIFs</li>
-<li>DXGW mainly used to access private resources in VPCs</li>
+<li>DXGW is mainly used to access private resources in VPCs</li>
 <li>Does not support public VIF</li>
-<li>DXGW does not provide any benefit of Public Internet Connectivity</li>
+<li>DXGW does not provide any benefit of public Internet connectivity</li>
 <li>VGW associated with a DXGW must be “attached” to a VPC</li>
 <li>Does not support transitive routing or transit connectivity</li>
-<li>VPC in Region-1 cannot directly communicate with VPC in Region-2</li>
+<li>A VPC in Region-1 cannot directly communicate with a VPC in Region-2</li>
 <li>DX Location-1 cannot directly communicate with DX Location-2</li>
 <li>Up to 30 DX physical connections can connect to one single DXGW for physical link redundancy purposes</li>
-<li>In another words 30 DX locations/regions</li>
-<li>DX supports max of 50 VIFs (for DXGW only Private and Transit VIFs are applicable)</li>
-<li>It means one can have Max of 50 DXGW per physical DX link</li>
-<li>But one DXGW can connect to max of 10 VPCs</li>
-<li>It means Max of 500 VPCs (50 x 10 VPC) per physical DX link across accounts and regions</li>
+<li>In other words, 30 DX locations/regions</li>
+<li>DX supports a maximum of 50 VIFs (for DXGW only Private and Transit VIFs are applicable)</li>
+<li>It means one can have a maximum of 50 DXGWs per physical DX link</li>
+<li>But one DXGW can connect to a maximum of 10 VPCs</li>
+<li>It means a maximum of 500 VPCs (50 x 10 VPC) per physical DX link across accounts and regions</li>
 </ul>
 <p><img alt="" src="/blog/images/aws-direct-connect-and-direct-connect-gateway-limitations/image-35.png" /><img alt="" src="/blog/images/aws-direct-connect-and-direct-connect-gateway-limitations/image-34.png" /></p>
 <h2>DXGW with AWS-TGW Limitations</h2>
 <ul>
 <li>Transit VIF can only be attached to a DXGW</li>
 <li>Only one Transit VIF for any AWS Direct Connect 1/2/5/10 Gbps connection</li>
-<li>Less than 1G connections does not support Transit VIF</li>
-<li>Max of 3 AWS-TGW can connect to one DXGW behind one Transit VIF</li>
-<li><a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-transit-gateways.html">A single DXGW cannot attach with both Private and Transit VIF</a></li>
+<li>Less than 1G connections do not support Transit VIF</li>
+<li>A maximum of 3 AWS-TGWs can connect to one DXGW behind one Transit VIF</li>
+<li><a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-transit-gateways.html">A single DXGW cannot attach to both Private and Transit VIFs</a></li>
 <li>This could be a serious limitation for some customers</li>
-<li>I think the underline assumption is that if a customer is alreadt using AWS-TGW then why would he want to use a private VIF attached to the same DXGW?</li>
+<li>I think the underlying assumption is that if a customer is already using AWS-TGW, then why would he want to use a private VIF attached to the same DXGW?</li>
 </ul>
 <p><img alt="" src="/blog/images/aws-direct-connect-and-direct-connect-gateway-limitations/image-36.png" /></p>
-<h2>DXGW without and with AWS-TGW Comparision</h2>
+<h2>DXGW without and with AWS-TGW Comparison</h2>
 <table>
 <thead>
 <tr>
@@ -143,12 +143,12 @@
 <td>3 TGWs per DXGW</td>
 </tr>
 <tr>
-<td>50 DXGW max (b/c of 50 Private VIF)</td>
-<td>With Transit  VIF only one DXGW is possible</td>
+<td>50 DXGW max (b/c of 50 Private VIFs)</td>
+<td>With Transit VIF, only one DXGW is possible</td>
 </tr>
 <tr>
 <td>500 VPCs total</td>
-<td>5,000 VPCs per TGW 15,000 VPC per DX physical link</td>
+<td>5,000 VPCs per TGW 15,000 VPCs per DX physical link</td>
 </tr>
 <tr>
 <td>Private VIF supported on all Direct Connect connection types</td>

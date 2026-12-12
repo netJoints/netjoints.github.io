@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Draft Introduction Aviatrix Firewall Network Services (FireNet) simplify the Next Generation Firewall Insertion and Operations. FireNet is the simplest, highest performance, best scale-out architecture for next generation firewalls in the cloud. Following are some of the highlights Simple deployment">
+  <meta name="description" content="Draft Introduction Aviatrix Firewall Network Services (FireNet) simplify the Next Generation Firewall Insertion and Operations. FireNet is the simplest, highest-performance, best scale-out architecture for next-generation firewalls in the cloud. The following are some of the highlights Simple deployment">
   <title>GCP FireNet · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/gcp-firenet/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GCP FireNet">
-  <meta property="og:description" content="Draft Introduction Aviatrix Firewall Network Services (FireNet) simplify the Next Generation Firewall Insertion and Operations. FireNet is the simplest, highest performance, best scale-out architecture for next generation firewalls in the cloud. Following are some of the highlights Simple deployment">
+  <meta property="og:description" content="Draft Introduction Aviatrix Firewall Network Services (FireNet) simplify the Next Generation Firewall Insertion and Operations. FireNet is the simplest, highest-performance, best scale-out architecture for next-generation firewalls in the cloud. The following are some of the highlights Simple deployment">
   <meta property="og:url" content="https://netjoints.com/blog/gcp-firenet/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -91,57 +91,57 @@
       <div class="blog-content">
         <h2>Draft</h2>
 <h2>Introduction</h2>
-<p>Aviatrix Firewall Network Services (FireNet) simplify the Next Generation Firewall Insertion and Operations. FireNet is the simplest, highest performance, best scale-out architecture for next generation firewalls in the cloud.</p>
-<p>Following are some of the highlights</p>
+<p>Aviatrix Firewall Network Services (FireNet) simplify the Next Generation Firewall Insertion and Operations. FireNet is the simplest, highest-performance, best scale-out architecture for next-generation firewalls in the cloud.</p>
+<p>The following are some of the highlights</p>
 <ul>
 <li>Simple deployment, autoroute propagation to firewalls</li>
 <li>Advanced egress, IDS, IPS, and ingress security</li>
 <li>Maximize performance, scale, and visibility</li>
 <li>Simplified  – no IPSec tunneling or SNAT required</li>
-<li>Integration with Check Point, Fortinet, and Palo Alto Networks Firewalls</li>
+<li>Integration with Check Point, Fortinet, and Palo Alto Networks firewalls</li>
 </ul>
 <h2>FireNet for Google Cloud (GCP)</h2>
-<p>FireNet for GCP follows the same principle and provides the same benefits as in the other Cloud. It is the same architecture that is consistent across multiple clouds.</p>
-<p>Like any other cloud GCP native networking and security services are different than AWS and Azure so there are some unique requirements that engineers should be aware of but from the design, deployment, and operations perspective it is transparent to the enterprise security and networking team.</p>
-<p>Before we take a look at FireNet in GCP, we must understand the design requirement imposed by GCP that will lead us into the understanding it better later in the document.</p>
+<p>FireNet for GCP follows the same principle and provides the same benefits as in the other clouds. It is the same architecture that is consistent across multiple clouds.</p>
+<p>Like any other cloud, GCP native networking and security services are different than AWS and Azure, so there are some unique requirements that engineers should be aware of, but from the design, deployment, and operations perspective, it is transparent to the enterprise security and networking team.</p>
+<p>Before we take a look at FireNet in GCP, we must understand the design requirement imposed by GCP that will lead us into understanding it better later in the document.</p>
 <h2>GCP Networking Behavior</h2>
 <p>In this section, we will discuss the unique GCP Networking Behavior that will dictate some of the design choices needed to design a GCP FireNet solution</p>
 <h3>GCP Does Not Support Multiple Network Interfaces in the same VPC</h3>
-<p><a href="https://cloud.google.com/vpc/docs/create-use-multiple-interfaces​">GCP does not allow multi-NIC V</a>Ms to be deployed in the same VPC network. This restrictions forces Aviatrix FireNet customer to plan for additional VPCs as we will discuss later in the session</p>
-<h3>GCP Support ECMP on Routing Table</h3>
+<p><a href="https://cloud.google.com/vpc/docs/create-use-multiple-interfaces​">GCP does not allow multi-NIC V</a>Ms to be deployed in the same VPC network. This restriction forces Aviatrix FireNet customers to plan for additional VPCs, as we will discuss later in the session</p>
+<h3>GCP Supports ECMP on Routing Table</h3>
 <p>GCP has this great feature to allow <a href="https://cloud.google.com/vpc/docs/routes​">ECMP on its routing table</a>.</p>
-<h3>GCP Support Internal TCP/UDP LB IP as Next Hops</h3>
-<p>GCP networking is also better as compare to other cloud in terms of supporting <a href="https://cloud.google.com/load-balancing/docs/internal/ilb-next-hop-overview">internal TCP/UDP LB IP as next hops</a></p>
+<h3>GCP Supports Internal TCP/UDP LB IP as Next Hops</h3>
+<p>GCP networking is also better compared to other clouds in terms of supporting <a href="https://cloud.google.com/load-balancing/docs/internal/ilb-next-hop-overview">internal TCP/UDP LB IP as next hops</a></p>
 <h2>GCP FireNet Design Notes</h2>
 <p>The GCP FireNet design is applicable to GCP Shared VPC or Standard VPC designs.</p>
-<p>The GCP FireNet solution requires at least three interfaces to be deployed on the 3rd party security appliance or firewall. Some security vendors do allow Firewalls on stick design where there is only one NIC present to handle ingress, egress, east/west, and management traffic. This type of solution might be good for small deployment but poses scale and segmentation challenges in enterprise-grade security solutions.</p>
+<p>The GCP FireNet solution requires at least three interfaces to be deployed on the 3rd party security appliance or firewall. Some security vendors do allow a firewall-on-a-stick design where there is only one NIC present to handle ingress, egress, east/west, and management traffic. This type of solution might be good for small deployments but poses scale and segmentation challenges in enterprise-grade security solutions.</p>
 <p>Multi-NIC FireNet design is also more flexible and scalable and works really well with the GCP Shared VPC design.</p>
 <p>GCP Best Practices for Service Insertion</p>
-<p>If you look at the <a href="https://cloud.google.com/solutions/best-practices-vpc-design#manage_traffic_with_gcp_native_firewall_rules">GCP service insertion or NGFW insertion best practices</a>, you will notice they also recommend multiple nic design.</p>
+<p>If you look at the <a href="https://cloud.google.com/solutions/best-practices-vpc-design#manage_traffic_with_gcp_native_firewall_rules">GCP service insertion or NGFW insertion best practices</a>, you will notice they also recommend a multiple-NIC design.</p>
 <p><img alt="managing traffic with native firewall rules" src="https://cloud.google.com/solutions/images/vpc-bps-native-firewall-rules.svg" /></p>
 <h2>GCP FireNet Topology</h2>
-<p>Following shows a logical GCP FireNet topology</p>
+<p>The following shows a logical GCP FireNet topology</p>
 <p><img alt="" src="/blog/images/gcp-firenet/image-45.png" /></p>
 <ul>
 <li>Transit FireNet GW VM</li>
-<li>This GW is deployed by Aviatrix controller with two interfaces.</li>
-<li>NIC0 sits in Transit VPC (or Transit FireNet VPC). This side will be connected to Spoke GWs in their respective VPC</li>
-<li>NIC1 connects to LAN VPC facing the Firewall</li>
+<li>This GW is deployed by the Aviatrix controller with two interfaces.</li>
+<li>NIC0 sits in the Transit VPC (or Transit FireNet VPC). This side will be connected to Spoke GWs in their respective VPCs</li>
+<li>NIC1 connects to the LAN VPC facing the firewall</li>
 <li>Firewall / Security Appliance VM</li>
 <li>The Firewall is deployed by the Aviatrix Controller with 3 interfaces</li>
 <li>NIC0 has the public IP address for the egress traffic. If egress traffic is not required, one can ignore it. The Controller will build this interface regardless</li>
 <li>NIC1 is the management interface. Usually, a public IP address is assigned to this interface. In some cases, customers might want to access management via a private network (over Google Cloud Interconnect etc.) and can assign a private IP as well</li>
-<li>NIC2 is connected to LAN VPC. This will be used to communicate with the Aviatrix Transit FireNet GW</li>
+<li>NIC2 is connected to the LAN VPC. This will be used to communicate with the Aviatrix Transit FireNet GW</li>
 </ul>
 <h3>Design Recommendations and Best Practices</h3>
 <ul>
-<li>Because VPC resource quotas are set at the project level, make sure to have aggregate VPC resource needs across all VPC</li>
+<li>Because VPC resource quotas are set at the project level, make sure to aggregate VPC resource needs across all VPCs</li>
 <li>Do not deploy any workload in the Transit VPC</li>
 <li>Do not deploy any workload in the LAN VPC</li>
 <li>Do not deploy any workload in the Egress VPC</li>
 </ul>
 <h3>Aviatrix Transit FireNet Design with Standard GCP VPC</h3>
-<p>Following design shows Aviatrix Transit FireNet design with standard GCP VPC setup. This shows the Aviatrix Spokes also connected to Aviatrix Transit GW</p>
+<p>The following design shows the Aviatrix Transit FireNet design with a standard GCP VPC setup. This shows the Aviatrix Spokes also connected to the Aviatrix Transit GW</p>
       </div>
 
       

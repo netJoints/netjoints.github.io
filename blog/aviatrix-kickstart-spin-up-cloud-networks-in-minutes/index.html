@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kickstart deploys cloud and multi-cloud networks in minutes without any efforts. Once the hub/spoke transit network is built in the cloud, it will act as core networking layer on which one can add more use-cases as needed later. The light weight automation script deploys Aviatrix controller and an A">
+  <meta name="description" content="Kickstart deploys cloud and multi-cloud networks in minutes without any effort. Once the hub/spoke transit network is built in the cloud, it will act as the core networking layer on which one can add more use-cases as needed later. The lightweight automation script deploys the Aviatrix controller and an A">
   <title>Aviatrix Kickstart – Spin up Cloud Networks in Minutes – CLI Mode · NetJoints</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://netjoints.com/blog/aviatrix-kickstart-spin-up-cloud-networks-in-minutes/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aviatrix Kickstart – Spin up Cloud Networks in Minutes – CLI Mode">
-  <meta property="og:description" content="Kickstart deploys cloud and multi-cloud networks in minutes without any efforts. Once the hub/spoke transit network is built in the cloud, it will act as core networking layer on which one can add more use-cases as needed later. The light weight automation script deploys Aviatrix controller and an A">
+  <meta property="og:description" content="Kickstart deploys cloud and multi-cloud networks in minutes without any effort. Once the hub/spoke transit network is built in the cloud, it will act as the core networking layer on which one can add more use-cases as needed later. The lightweight automation script deploys the Aviatrix controller and an A">
   <meta property="og:url" content="https://netjoints.com/blog/aviatrix-kickstart-spin-up-cloud-networks-in-minutes/">
   
   <meta name="twitter:card" content="summary_large_image">
@@ -89,18 +89,18 @@
       
 
       <div class="blog-content">
-        <p>Kickstart deploys cloud and multi-cloud networks in minutes without any efforts. Once the hub/spoke transit network is built in the cloud, it will act as core networking layer on which one can add more use-cases as needed later.</p>
-<p>The light weight automation script deploys Aviatrix controller and an Aviatrix transit architecture in AWS (and optionally in Azure). Everything is self contained in a docker image. <strong>You do not need to install anything beside docker run time on your laptop/desktop/VM/instance</strong>.</p>
+        <p>Kickstart deploys cloud and multi-cloud networks in minutes without any effort. Once the hub/spoke transit network is built in the cloud, it will act as the core networking layer on which one can add more use-cases as needed later.</p>
+<p>The lightweight automation script deploys the Aviatrix controller and an Aviatrix transit architecture in AWS (and optionally in Azure). Everything is self-contained in a docker image. <strong>You do not need to install anything besides the docker runtime on your laptop/desktop/VM/instance</strong>.</p>
 <h3><strong>Cost</strong></h3>
-<p>Customer/students are responsible for paying all the cost for running the instances in the Cloud (AWS/Azure/GCP/OCI/etc) and Aviatrix tunnel cost</p>
-<p>The estimated cost for introductory lab is USD $1 per hour. Additional use-cases/labs would require additional cost depending on the instances deployed and Aviatrix tunnel build. Aviatrix cost breakdown is listed on AWS marketplace when you subscribe to the Aviatrix Controller</p>
+<p>Customers/students are responsible for paying all the costs for running the instances in the cloud (AWS/Azure/GCP/OCI/etc) and the Aviatrix tunnel cost.</p>
+<p>The estimated cost for the introductory lab is USD $1 per hour. Additional use-cases/labs would require additional cost depending on the instances deployed and the Aviatrix tunnels built. The Aviatrix cost breakdown is listed on the AWS marketplace when you subscribe to the Aviatrix Controller.</p>
 <h2><a href="https://community.aviatrix.com/t/g9hx9jh#opensource">OpenSource</a></h2>
-<p><a href="https://github.com/AviatrixSystems/terraform-solutions/tree/master/kickstart/">Code is OpenSource and available to public at https://github.com/AviatrixSystems/terraform-solutions/tree/master/kickstart/</a></p>
+<p><a href="https://github.com/AviatrixSystems/terraform-solutions/tree/master/kickstart/">Code is OpenSource and available to the public at https://github.com/AviatrixSystems/terraform-solutions/tree/master/kickstart/</a></p>
 <h2><a href="https://community.aviatrix.com/t/g9hx9jh#important-note">Important Note</a></h2>
 <ul>
-<li>This procedure works the best for brand new Aviatrix Controller deployment</li>
-<li>It is not recommended to launch the controller if one deployed already</li>
-<li>If you have previously deployed Aviatrix Controller under the AWS account, you will receive following errors. You need to manually remove those roles and policies before moving forward</li>
+<li>This procedure works best for a brand-new Aviatrix Controller deployment</li>
+<li>It is not recommended to launch the controller if one is already deployed</li>
+<li>If you have previously deployed Aviatrix Controller under the AWS account, you will receive the following errors. You need to manually remove those roles and policies before moving forward.</li>
 </ul>
 <pre><code>Error: Error creating IAM Role aviatrix-role-ec2: EntityAlreadyExists: Role with name aviatrix-role-ec2 already exists.
 
@@ -111,13 +111,13 @@ Error: Error creating IAM policy aviatrix-assume-role-policy: EntityAlreadyExist
 Error: Error creating IAM policy aviatrix-app-policy: EntityAlreadyExists: A policy called aviatrix-app-policy already exists. Duplicate names are not allowed.
 </code></pre>
 <h2><a href="https://community.aviatrix.com/t/g9hx9jh#brief-deployment-instructions">Brief Deployment Instructions</a></h2>
-<p>Before you start the deployment process, you need to have following</p>
+<p>Before you start the deployment process, you need to have the following:</p>
 <ol>
 <li>AWS accounts with root access</li>
 <li>AWS Access Key ID</li>
 <li>AWS Secret Access Key</li>
 <li>Subscribe to Aviatrix Controller software in AWS marketplace</li>
-<li>Install Dockers and make sure Docker Desktop is running in your Mac / Linux or Windows / VM / EC2 during the deployment process</li>
+<li>Install Docker and make sure Docker Desktop is running in your Mac / Linux or Windows / VM / EC2 during the deployment process</li>
 <li>Run the CLI command <strong>% docker run -it aviatrix/kickstart:latest bash</strong> on your laptop/desktop/VM/EC2</li>
 <li>Follow the prompt to deploy the Aviatrix Controller and hub-spoke transit network</li>
 </ol>
@@ -390,7 +390,7 @@ root@c6de98c3284e:~#
 </code></pre>
 <h2><a href="https://community.aviatrix.com/t/g9hx9jh#destroying-the-aws-transit-lab">Destroying the AWS Transit LAB</a></h2>
 <h3>Step#1</h3>
-<p>Inside the docker image, go inside the mana folder and terraform destroy</p>
+<p>Inside the docker image, go inside the mcna folder and run terraform destroy</p>
 <pre><code>root@fe60ea0b0ed2:~/mcna# terraform destroy
 
 data.aws_availability_zones.az_available: Refreshing state...
@@ -426,7 +426,7 @@ Destroy complete! Resources: 8 destroyed.
 root@c6de98c3284e:~/mcna#
 </code></pre>
 <h3>Step#2</h3>
-<p>In the controller folder use terraform destroy</p>
+<p>In the controller folder, use terraform destroy</p>
 <pre><code>root@c6de98c3284e:~/mcna# cd ../controller/
 root@c6de98c3284e:~/controller# terraform destroy
 module.avtx_iam_role.data.http.iam_policy_assume_role: Refreshing state...

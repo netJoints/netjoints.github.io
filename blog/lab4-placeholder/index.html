@@ -93,22 +93,22 @@
 <h2>Egress FQDN Filtering Overview</h2>
 <p>Aviatrix FQDN Egress is a highly available security service specifically designed for workloads or applications in<br />
 the public clouds.</p>
-<p>Aviatrix Egress FQDN Filtering is Centrally managed by the Aviatrix Controller and executed on Aviatrix FQDN gateway<br />
-in the VNET/VPC/VCN in the distributed or centralized architecture. All the internet bound traffic (TCP/UDP<br />
-including HTTP/HTTPS/SFTP) is first discovered and based on the results admin can create egress filters using<br />
-whitelist or blacklist model.</p>
-<p>Egress FQDN filtering allows organizations to achieve PCI compliance by limiting application’s access to<br />
+<p>Aviatrix Egress FQDN Filtering is centrally managed by the Aviatrix Controller and executed on the Aviatrix FQDN gateway<br />
+in the VNET/VPC/VCN in the distributed or centralized architecture. All the internet-bound traffic (TCP/UDP<br />
+including HTTP/HTTPS/SFTP) is first discovered, and based on the results, the admin can create egress filters using<br />
+a whitelist or blacklist model.</p>
+<p>Egress FQDN filtering allows organizations to achieve PCI compliance by limiting applications’ access to<br />
 approved FQDNs. This is a common replacement for SQUID proxy type of manual solutions. There are several<br />
 ways to deploy Egress FQDN filtering depending on requirements.</p>
-<p>This lab will use existing GCP Spoke GWs to provide filtering to protect instances that are on private subnet but require Egress Security. For more scalable solution, enterprises opt for a dedicated Egresss FQDN GW rather than using the existing Spoke GW for this function.</p>
+<p>This lab will use existing GCP Spoke GWs to provide filtering to protect instances that are on a private subnet but require Egress Security. For a more scalable solution, enterprises opt for a dedicated Egress FQDN GW rather than using the existing Spoke GW for this function.</p>
 <h2>Topology</h2>
 <p><img alt="" src="/blog/images/lab4-placeholder/Screen-Shot-2021-01-02-at-8.46.45-AM-1024x875.png" /></p>
 <ul>
-<li>The workload in gcp-spoke2-vpc will follow zero trust security model</li>
-<li>Workload/VM in gcp-spoke2-vpc will only have access to https://*.ubuntu.com and https://*.google.com FQDN.</li>
-<li>Rest of the traffic will be blocked with the base zero trust policy</li>
-<li>We will configure the gcp-spoke2-gw as Egress FQDN GW as well to enforce this security policy</li>
-<li>We will use VM in gcp-spoke3-vpc as “Jump Host” for this testing</li>
+<li>The workload in gcp-spoke2-vpc will follow the zero trust security model</li>
+<li>Workload/VM in gcp-spoke2-vpc will only have access to https://*.ubuntu.com and https://*.google.com FQDNs.</li>
+<li>The rest of the traffic will be blocked with the base zero trust policy</li>
+<li>We will configure the gcp-spoke2-gw as an Egress FQDN GW as well to enforce this security policy</li>
+<li>We will use the VM in gcp-spoke3-vpc as the “Jump Host” for this testing</li>
 </ul>
 <h2>Enable Egress FQDN Filtering</h2>
 <p>Controller –&gt; Security –&gt; Egress Control –&gt; New TAG</p>
@@ -117,11 +117,11 @@ ways to deploy Egress FQDN filtering depending on requirements.</p>
 <p><img alt="" src="/blog/images/lab4-placeholder/image-1-1024x416.png" /></p>
 <p>Now click “SAVE”, then “UPDATE” and CLOSE.</p>
 <p><img alt="" src="/blog/images/lab4-placeholder/image-3-1024x553.png" /></p>
-<p>Now make sure that the base policy is “White” which stands for “Zero Trust”. This will make sure only the FQDNs in the “Allowed List” are accessible and rest of the FQDNs are blocked.</p>
+<p>Now make sure that the base policy is “White” which stands for “Zero Trust”. This will make sure only the FQDNs in the “Allowed List” are accessible and the rest of the FQDNs are blocked.</p>
 <p><img alt="" src="/blog/images/lab4-placeholder/image-4-1024x208.png" /></p>
 <p>Now we will attach this filter policy to gcp-spoke-2-gw and then enable it.</p>
 <p><img alt="" src="/blog/images/lab4-placeholder/Screen-Shot-2021-01-02-at-9.29.10-AM-1024x393.png" /></p>
-<p>It will look like following</p>
+<p>It will look like the following:</p>
 <p><img alt="" src="/blog/images/lab4-placeholder/Screen-Shot-2021-01-02-at-9.30.10-AM-1024x536.png" /></p>
 <p>The status is still disabled and now we need to enable it.</p>
 <p><img alt="" src="/blog/images/lab4-placeholder/Screen-Shot-2021-01-02-at-9.32.16-AM-1024x537.png" /></p>
@@ -134,7 +134,7 @@ ways to deploy Egress FQDN filtering depending on requirements.</p>
 <li>Then from there ssh into the gcp-spoke2 VM using its private ip address (vm_gcp_private_ip_spoke2)</li>
 <li>User: ubuntu / pass: Password123!</li>
 <li>gcp-spoke2 is where we have enforced the Egress FQDN policy</li>
-<li>Since both spoke2 and spoke3 are in Blue segment, they can communicate to each others. If you would try to ssh into gcp-spoke2-vm from gcp-spoke1-vm, it will not work</li>
+<li>Since both spoke2 and spoke3 are in the Blue segment, they can communicate with each other. If you try to ssh into gcp-spoke2-vm from gcp-spoke1-vm, it will not work.</li>
 </ul>
 <pre><code>shahzadali@shahzad-ali ~ % ssh ubuntu@34.86.180.56
 
@@ -227,7 +227,7 @@ index.html.23 100%[=============================================================
 2021-01-02 17:48:36 (319 KB/s) - ‘index.html.23’ saved [121017/121017]
 ubuntu@vm-gcp-spoke-2:~$
 </code></pre>
-<p>Now if we try to access any other FQDN, that should fail</p>
+<p>Now if we try to access any other FQDN, that should fail.</p>
 <pre><code>ubuntu@vm-gcp-spoke-2:~$ wget https://www.espn.com
 --2021-01-02 17:49:27-- https://www.espn.com/
 Resolving www.espn.com (www.espn.com)… 13.224.10.82, 13.224.10.114, 13.224.10.88, …

@@ -95,7 +95,7 @@
 <p>Standing permissions and persistent credentials in Azure are among the leading causes of cybersecurity breaches, unauthorized access, and compliance violations. Static access methods create an ever-present risk of exploitation, often resulting in costly security incidents.</p>
 <p>The solution? Just-In-Time (JIT) Ephemeral Access—a security model that grants access only when needed and for a limited time. Although Azure Privileged Identity Management (PIM) provides a solution for JIT access, it is complex and does not operate in hybrid or multi-cloud scenarios.</p>
 <h2>Britive Approach</h2>
-<p>Britive SaaS JIT solution offer a simple, seamless, policy-driven workflow that eliminates the risks associated with Azure standing permissions. With Britive, organizations can achieve JIT ephemeral access that integrates effortlessly into their existing Azure environments.</p>
+<p>The Britive SaaS JIT solution offers a simple, seamless, policy-driven workflow that eliminates the risks associated with Azure standing permissions. With Britive, organizations can achieve JIT ephemeral access that integrates effortlessly into their existing Azure environments.</p>
 <h3><strong>Flexible Operating Models with Britive</strong></h3>
 <p>Britive’s JIT ephemeral access can be achieved through multiple methods, tailored to fit diverse operational needs:</p>
 <ol>
@@ -106,17 +106,17 @@
 <h2>JIT Checkout Workflow</h2>
 <p>Steps</p>
 <ul>
-<li>Login to <a href="https://portal.azure.com/">https://portal.azure.com/</a></li>
-<li>Make sure you have selected the right Entra directory. In my case it is called <strong>&ldquo;Britive Azure Test&rdquo;</strong></li>
-<li>Click subscription and notice your access is &ldquo;Reader&rdquo; or &ldquo;read-only&rdquo; for the subscription</li>
+<li>Log in to <a href="https://portal.azure.com/">https://portal.azure.com/</a></li>
+<li>Make sure you have selected the right Entra directory. In my case, it is called <strong>&ldquo;Britive Azure Test&rdquo;</strong></li>
+<li>Click the subscription and notice your access is &ldquo;Reader&rdquo; or &ldquo;read-only&rdquo; for the subscription</li>
 <li>Click Azure Kubernetes services or other services and notice you don&rsquo;t have any access</li>
 </ul>
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-8.png" /></p>
 <p><img alt="Read-Only Role" src="/blog/images/microsoft-azure-access-jit-checkout/image-9.png" /></p>
 <p>Read-Only Role</p>
 <ul>
-<li>Login to Britive console: <a href="https://demo.britive-app.com/my-access">https://demo.britive-app.com/my-access</a></li>
-<li>Checkout profiles called &ldquo;Azure Global Admin and &ldquo;Azure Subscription Owner&rdquo;</li>
+<li>Log in to the Britive console: <a href="https://demo.britive-app.com/my-access">https://demo.britive-app.com/my-access</a></li>
+<li>Check out the profiles called &ldquo;Azure Global Admin&rdquo; and &ldquo;Azure Subscription Owner&rdquo;</li>
 </ul>
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-1.png" /></p>
 <hr />
@@ -126,16 +126,16 @@
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-3.png" /></p>
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-4.png" /></p>
 <hr />
-<p><em>Now you should be able to see subscription and other details</em></p>
+<p><em>Now you should be able to see the subscription and other details</em></p>
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-6.png" /></p>
 <hr />
-<p><strong><em>In the following diagram notice that my Azure role is changed to &ldquo;Owner&rdquo; now.</em></strong></p>
+<p><strong><em>In the following diagram, notice that my Azure role is changed to &ldquo;Owner&rdquo; now.</em></strong></p>
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-5.png" /></p>
 <hr />
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-7.png" /></p>
 <hr />
 <h2>JIT Checking</h2>
-<p>Use can manually checkin the JIT permission or a time bound activity will automatically check those permission in so now the user will go back to read-only owner mode again</p>
+<p>The user can manually check in the JIT permission, or a time-bound activity will automatically check those permissions in, so now the user will go back to read-only owner mode again</p>
 <p><img alt="" src="/blog/images/microsoft-azure-access-jit-checkout/image-10.png" /></p>
 <h2>Conclusion</h2>
 <p>In conclusion, by leveraging Britive’s Just-In-Time (JIT) ephemeral access, organizations can significantly reduce the risks associated with standing permissions. Workloads, applications, and infrastructure are now more secure, with access granted only when necessary and within defined policy constraints.</p>
