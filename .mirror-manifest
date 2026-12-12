@@ -1175,6 +1175,7 @@ js/main.js
 js/nav-menu.js
 js/projects.js
 js/site-search.js
+js/theme.js
 kubernetes-access-security-and-iam/index.html
 kubernetes-just-in-time-access/index.html
 lab2-gcp-multi-cloud-network-transit-hub-spoke/index.html
