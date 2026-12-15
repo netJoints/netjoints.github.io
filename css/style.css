@@ -1687,22 +1687,66 @@ ul { list-style: none; }
   background-position: center;
   background-color: var(--bg2);
 }
-.bic-cover-placeholder {
-  background: linear-gradient(135deg, var(--bg2), var(--bg1));
+/* Generated cover for posts with no image: category + title on a gradient.
+   Variant (v0–v5) is picked from the slug by build_blog.py. */
+.bic-cover-gen {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 18px 20px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
 }
-.bic-cover-placeholder::after {
-  content: '[NJ]';
+.bic-cover-gen::before {
+  content: '';
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--t3);
-  font-size: 0.85rem;
-  letter-spacing: 0.15em;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(160deg, #000 10%, transparent 75%);
+  -webkit-mask-image: linear-gradient(160deg, #000 10%, transparent 75%);
 }
+.bic-cover-gen::after {
+  content: '[NJ]';
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.35);
+}
+.bic-cover-cat,
+.bic-cover-title { position: relative; }
+.bic-cover-cat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.bic-cover-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--t0);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 12px rgba(3,7,15,0.6);
+}
+.bic-cover-v0 { background: radial-gradient(circle at 85% 15%, rgba(14,165,233,0.55), transparent 55%), linear-gradient(135deg, #0c1a2e, #03070f); }
+.bic-cover-v1 { background: radial-gradient(circle at 15% 10%, rgba(139,92,246,0.55), transparent 55%), linear-gradient(135deg, #07111f, #120b2a); }
+.bic-cover-v2 { background: linear-gradient(135deg, rgba(14,165,233,0.45), rgba(139,92,246,0.45)), #07111f; }
+.bic-cover-v3 { background: radial-gradient(circle at 80% 90%, rgba(14,165,233,0.45), transparent 60%), radial-gradient(circle at 10% 10%, rgba(139,92,246,0.4), transparent 50%), #03070f; }
+.bic-cover-v4 { background: linear-gradient(160deg, #0e3a5c 0%, #0c1a2e 55%, #03070f 100%); }
+.bic-cover-v5 { background: radial-gradient(circle at 50% 0%, rgba(245,158,11,0.3), transparent 55%), linear-gradient(135deg, #0c1a2e, #1a1033); }
 
 .bic-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .bic-cat {
